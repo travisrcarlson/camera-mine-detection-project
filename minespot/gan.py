@@ -186,3 +186,40 @@ def real_vs_generated(real, fake, seed: int = 0, device: str = "cpu", epochs: in
     p = predict_proba(out["model"], np.concatenate([r_te, f_te]), device=device)
     truth = np.r_[np.zeros(len(r_te)), np.ones(len(f_te))]
     return float(np.mean((p >= 0.5) == truth))
+
+
+def match_colour(fake: np.ndarray, real: np.ndarray) -> np.ndarray:
+    """Generated tiles with each channel's mean and spread set to the real tiles'."""
+    f, r = fake.astype(np.float32), real.astype(np.float32)
+    fm, fs = f.mean(axis=(0, 1, 2)), f.std(axis=(0, 1, 2)) + 1e-6
+    rm, rs = r.mean(axis=(0, 1, 2)), r.std(axis=(0, 1, 2))
+    return np.clip(np.rint((f - fm) / fs * rs + rm), 0, 255).astype(np.uint8)
+
+
+def jpeg_quality(path) -> int:
+    """The JPEG quality (1-100) whose standard luminance table is closest to the file's first table."""
+    from PIL import Image
+    std = np.array([16, 11, 10, 16, 24, 40, 51, 61, 12, 12, 14, 19, 26, 58, 60, 55, 14, 13, 16, 24, 40, 57, 69, 56,
+                    14, 17, 22, 29, 51, 87, 80, 62, 18, 22, 37, 56, 68, 109, 103, 77, 24, 35, 55, 64, 81, 104, 113, 92,
+                    49, 64, 78, 87, 103, 121, 120, 101, 72, 92, 95, 98, 112, 100, 103, 99], dtype=float)
+    with Image.open(path) as im:
+        table = np.array(list(im.quantization[0]), dtype=float)       # compared as sorted values below
+
+    def table_for(q):
+        scale = 5000 / q if q < 50 else 200 - 2 * q
+        return np.clip(np.floor((std * scale + 50) / 100), 1, 255)
+    return int(min(range(1, 101), key=lambda q: np.abs(np.sort(table_for(q)) - np.sort(table)).sum()))
+
+
+def jpeg_roundtrip(tiles: np.ndarray, quality: int) -> np.ndarray:
+    """Tiles compressed and read back as JPEG at ``quality``, like the dataset's own frames."""
+    import io
+    from PIL import Image
+    out = np.empty_like(tiles)
+    for k, t in enumerate(tiles):
+        buf = io.BytesIO()
+        Image.fromarray(t[..., :3]).save(buf, "JPEG", quality=int(quality))
+        out[k, ..., :3] = np.asarray(Image.open(io.BytesIO(buf.getvalue())).convert("RGB"))
+        if t.shape[-1] > 3:
+            out[k, ..., 3:] = t[..., 3:]
+    return out

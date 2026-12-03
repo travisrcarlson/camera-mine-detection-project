@@ -95,12 +95,20 @@ def choose_operating_point(val_flags: pd.DataFrame, val_frames: pd.DataFrame, va
                            max_false_per_1000: float = 1.0, cell_px: float | None = None) -> dict:
     """The (threshold, k, n) with the highest detection rate at no more than ``max_false_per_1000`` false
     stops per 1,000 frames (then the most warning, the fewest false stops). Grid entries are dicts with
-    threshold, k, n and optionally cell_px. Returns the choice, whether it meets the cap, and the table."""
-    enc, rows = encounters(val_items, val_frames), []
+    threshold, k, n and optionally cell_px. ``val_flags`` is a flag table, or a function of the threshold
+    that returns the flags there. Returns the choice, whether it meets the cap, and the table."""
+    enc, rows, cache = encounters(val_items, val_frames), [], {}
+
+    def flags_at(t):                      # a function of the threshold rebuilds flags there (the CNN's groups)
+        if not callable(val_flags):
+            return val_flags
+        if t not in cache:
+            cache[t] = val_flags(t)
+        return cache[t]
     for g in grid:
         cp = g.get("cell_px", cell_px)
-        m = vehicle_metrics(stop_events(val_flags, val_frames, cp, g["threshold"], g["k"], g["n"]), enc, val_items,
-                            val_frames, cp)
+        m = vehicle_metrics(stop_events(flags_at(g["threshold"]), val_frames, cp, g["threshold"], g["k"], g["n"]), enc,
+                            val_items, val_frames, cp)
         rows.append({"threshold": g["threshold"], "k": g["k"], "n": g["n"], "cell_px": cp, **m})
     table = pd.DataFrame(rows)
     table["meets_cap"] = table.false_per_1000 <= max_false_per_1000

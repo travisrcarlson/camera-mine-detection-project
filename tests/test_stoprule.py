@@ -76,3 +76,14 @@ def test_operating_point_respects_false_stop_cap():
     assert len(op["table"]) == 6 and {"threshold", "k", "n", "pd", "false_per_1000"} <= set(op["table"].columns)
     none = choose_operating_point(_flags(noise), frames, items, [{"threshold": 0.5, "k": 2, "n": 2}], 1.0, cell_px=CELL)
     assert not none["meets_cap"]
+
+
+def test_operating_point_takes_a_flag_function():
+    frames = _frames(range(1, 201))
+    items = pd.DataFrame({"frame_id": [f"v1-{i}" for i in range(100, 106)], "cx": 50.0, "cy": 50.0})
+    table = _flags([(i, 50, 50, 0.6) for i in range(100, 106)])
+    calls = []
+    fn = lambda t: (calls.append(t), table[table.score >= t])[1]
+    op = choose_operating_point(fn, frames, items, [{"threshold": 0.5, "k": 2, "n": 2}, {"threshold": 0.5, "k": 2, "n": 3}],
+                                1.0, cell_px=CELL)
+    assert op["pd"] == 1.0 and calls == [0.5]                               # one call per threshold

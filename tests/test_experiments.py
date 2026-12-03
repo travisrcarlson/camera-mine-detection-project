@@ -53,3 +53,12 @@ def test_read_predictions_schema_and_flags(tmp_path):
     pd.DataFrame({"frame_id": ["a.jpg"], "x1": [1]}).to_csv(tmp_path / "bad.csv", index=False)
     with pytest.raises(ValueError, match="missing"):
         read_predictions(tmp_path / "bad.csv")
+
+
+def test_read_predictions_keeps_model_and_test_set(tmp_path):
+    p = tmp_path / "p.csv"
+    pd.DataFrame({"frame_id": ["a.jpg"], "x1": [0], "y1": [0], "x2": [4], "y2": [4], "conf": [0.5], "cls": [0],
+                  "head": ["nms"], "tile": ["none"], "config": ["amlid-rgb"], "seed": [0], "model": ["yolo26s"],
+                  "test_set": ["amlid-test"]}).to_csv(p, index=False)
+    df = read_predictions(p)
+    assert df.columns.tolist() == PRED_COLUMNS + ["model", "test_set"] and df.model.iloc[0] == "yolo26s"

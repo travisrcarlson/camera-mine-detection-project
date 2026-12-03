@@ -75,11 +75,13 @@ def parse_amlid_path(rel: str) -> dict:
 
 
 def find_amlid_root(path) -> Path:
-    """The folder holding Jan, May and elevation_test: the path itself or one folder below it."""
-    path = Path(path)
-    for cand in [path] + sorted(p for p in path.iterdir() if p.is_dir()):
-        if any((cand / t).is_dir() for t in _TOP):
-            return cand
+    """The folder holding Jan, May and elevation_test: the path itself or up to two folders below it."""
+    level = [Path(path)]
+    for _ in range(3):
+        for cand in level:
+            if any((cand / t).is_dir() for t in _TOP):
+                return cand
+        level = sorted(c for p in level for c in p.iterdir() if c.is_dir())
     raise FileNotFoundError(f"no AMLID folders (Jan, May, elevation_test) in or below {path}")
 
 
@@ -195,7 +197,7 @@ def altitude_from_size(frames: pd.DataFrame, items: pd.DataFrame, reference=None
     alts = sorted(reference)
     logs = np.log([reference[a] for a in alts])
     out["altitude_inferred"] = pd.array(
-        [alts[int(np.argmin(np.abs(np.log(s) - logs)))] if pd.notna(s) else pd.NA for s in out.at_median],
+        [alts[int(np.argmin(np.abs(np.log(s) - logs)))] if pd.notna(s) and alts else pd.NA for s in out.at_median],
         dtype="Int64")
     out["band_inferred"] = out.altitude_inferred.map(ALTITUDE_BANDS)
     return out.reset_index()[["base_frame", "split", "altitude", "n_at", "at_median", "altitude_inferred",
