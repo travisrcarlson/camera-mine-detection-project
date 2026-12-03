@@ -41,7 +41,7 @@ from minespot.pipeline import (Runner, ensure_amlid, frames_for_test, frames_for
                                run_name, save_json, score_path)
 from minespot.scoring import curve, evaluate, flag_outcomes, match_frame, threshold_for_fppi, threshold_grid
 from minespot.stats import bootstrap_rate, paired_bootstrap_diff
-from minespot.yolo_io import boxes_to_flags, read_predictions
+from minespot.yolo_io import boxes_to_flags, prediction_files, read_predictions
 
 AMLID_ROOT = ensure_amlid(DATA)
 R = Runner(OUT, AMLID_ROOT, None, DEVICE, SMOKE)
@@ -59,8 +59,8 @@ print("survey model:", SURVEY)
 
 # %% [markdown]
 # ## YOLO26's predictions
-# The comparison repository exports one CSV per run (boxes at a confidence floor of 0.001, for the
-# validation frames and every test set) to `yolo/` in the outputs folder. In smoke mode a stand-in
+# The comparison repository exports one gzipped CSV per run and head (boxes at a confidence floor of
+# 0.001, for the validation frames and every test set) to `yolo/` in the outputs folder. In smoke mode a stand-in
 # made from the labels with noise exercises the code; it is never used in a full run.
 
 # %%
@@ -86,9 +86,8 @@ if SMOKE:
     YOLO_DIR.mkdir(exist_ok=True)
     pd.DataFrame(rows, columns=["frame_id", "x1", "y1", "x2", "y2", "conf", "cls", "head", "tile", "config", "seed",
                                 "model", "test_set"]).to_csv(YOLO_DIR / "smoke_standin.csv", index=False)
-YOLO = pd.concat([read_predictions(p) for p in sorted(YOLO_DIR.glob("*.csv"))], ignore_index=True) \
-    if YOLO_DIR.exists() and any(YOLO_DIR.glob("*.csv")) else pd.DataFrame()
-print("YOLO26 prediction rows:", len(YOLO), YOLO.groupby(["model", "config", "seed"]).size().to_dict() if len(YOLO) else "")
+FILES = prediction_files(YOLO_DIR)                     # read one at a time below, to bound memory
+print(len(FILES), "YOLO26 prediction files:", [p.name for p in FILES])
 
 # %% [markdown]
 # ## Assess every run
@@ -159,8 +158,8 @@ for config in FILLED.values():
         for kind in ("logreg", "hgb"):
             fns, grids = tile_fns(run_name(config.name, 0, kind), config)
             assess("baseline", kind, config, 0, fns, grids)
-if len(YOLO):
-    for (model, cname, seed, head, tile), p in YOLO.groupby(["model", "config", "seed", "head", "tile"]):
+for path in FILES:
+    for (model, cname, seed, head, tile), p in read_predictions(path).groupby(["model", "config", "seed", "head", "tile"]):
         if cname not in FILLED:
             continue
         fns, grids = {}, {}

@@ -38,7 +38,7 @@ from minespot.flags import flags_for_frames
 from minespot.pipeline import Runner, load_scores, run_name, save_json, score_path
 from minespot.scoring import threshold_grid
 from minespot.vehicle.stoprule import choose_operating_point, encounters, stop_events, vehicle_metrics
-from minespot.yolo_io import boxes_to_flags, read_predictions
+from minespot.yolo_io import boxes_to_flags, default_head, prediction_files, read_predictions
 
 R = Runner(OUT, None, None, DEVICE, SMOKE)
 FRAMES, ITEMS = R.suland
@@ -77,20 +77,19 @@ for seed in SEEDS:
             run_name("amlid-rgb", seed), {"val": "suland-val" + suffix, "suland-ita": "suland-ita" + suffix,
                                           "suland-usa": "suland-usa" + suffix})
 YOLO_DIR = OUT / "yolo"
-if YOLO_DIR.exists():
-    for path in sorted(YOLO_DIR.glob("*.csv")):
-        if SMOKE and "standin" not in path.name:
+for path in prediction_files(YOLO_DIR):                 # the default head only (the headline setting)
+    if SMOKE and "standin" not in path.name:
+        continue
+    y = default_head(read_predictions(path))
+    if "test_set" not in y:
+        continue
+    for (model, cname, seed), q in y.groupby(["model", "config", "seed"]):
+        names = {"val": "val", "suland-ita": "suland-ita", "suland-usa": "suland-usa"} if cname == "suland-rgb" else None
+        if names is None:
             continue
-        y = read_predictions(path)
-        if "test_set" not in y:
-            continue
-        for (model, cname, seed), q in y.groupby(["model", "config", "seed"]):
-            names = {"val": "val", "suland-ita": "suland-ita", "suland-usa": "suland-usa"} if cname == "suland-rgb" else None
-            if names is None:
-                continue
-            SCORERS[(f"{model}, Italy-trained", int(seed))] = {
-                key: ((lambda t, g=g: boxes_to_flags(g, t)), threshold_grid(g.conf, NTH))
-                for key, g in ((k, q[q.test_set == v]) for k, v in names.items()) if len(g)}
+        SCORERS[(f"{model}, Italy-trained", int(seed))] = {
+            key: ((lambda t, g=g: boxes_to_flags(g, t)), threshold_grid(g.conf, NTH))
+            for key, g in ((k, q[q.test_set == v]) for k, v in names.items()) if len(g)}
 SCORERS = {k: v for k, v in SCORERS.items() if "val" in v}
 print(len(SCORERS), "scorers:", sorted({k[0] for k in SCORERS}))
 

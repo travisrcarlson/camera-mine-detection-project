@@ -1,8 +1,10 @@
 """YOLO26's predictions as exported by the separate (AGPL-3.0) repository, read as point flags.
 
-The main repository never imports Ultralytics: it reads one CSV per run, with a row per box at a
-confidence floor of 0.001, and turns boxes into flags at their centres, scored by confidence.
+The main repository never imports Ultralytics: it reads one gzipped CSV per run and head, with a row per
+box at a confidence floor of 0.001, and turns boxes into flags at their centres, scored by confidence.
 """
+from pathlib import Path
+
 import pandas as pd
 
 PRED_COLUMNS = ["frame_id", "x1", "y1", "x2", "y2", "conf", "cls", "head", "tile", "config", "seed"]
@@ -29,3 +31,16 @@ def boxes_to_flags(preds: pd.DataFrame, threshold: float) -> pd.DataFrame:
     p = preds[preds.conf >= threshold]
     return pd.DataFrame({"frame_id": p.frame_id.to_numpy(), "x": ((p.x1 + p.x2) / 2).to_numpy(float),
                          "y": ((p.y1 + p.y2) / 2).to_numpy(float), "score": p.conf.to_numpy(float)})
+
+
+def prediction_files(folder) -> list:
+    """The prediction files in ``folder`` (``*.csv`` and ``*.csv.gz``), sorted; none when it is missing."""
+    folder = Path(folder)
+    if not folder.is_dir():
+        return []
+    return sorted(p for p in folder.iterdir() if p.is_file() and p.name.endswith((".csv", ".csv.gz")))
+
+
+def default_head(preds: pd.DataFrame) -> pd.DataFrame:
+    """The rows of the headline setting: the default one-to-many head with NMS ("nms") on whole frames."""
+    return preds[(preds["head"] == "nms") & (preds["tile"] == "none")]

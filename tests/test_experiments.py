@@ -62,3 +62,20 @@ def test_read_predictions_keeps_model_and_test_set(tmp_path):
                   "test_set": ["amlid-test"]}).to_csv(p, index=False)
     df = read_predictions(p)
     assert df.columns.tolist() == PRED_COLUMNS + ["model", "test_set"] and df.model.iloc[0] == "yolo26s"
+
+
+def test_prediction_files_include_gzipped_csv_and_default_head(tmp_path):
+    from minespot.yolo_io import default_head, prediction_files
+    row = {"frame_id": ["a.jpg", "a.jpg", "b.jpg"], "x1": [0, 0, 1], "y1": [0, 0, 1], "x2": [4, 4, 5], "y2": [4, 4, 5],
+           "conf": [0.5, 0.4, 0.3], "cls": [0, 0, 0], "head": ["nms", "nms-free", "nms"],
+           "tile": ["none", "none", "640"], "config": ["suland-rgb"] * 3, "seed": [0] * 3, "model": ["yolo26s"] * 3,
+           "test_set": ["val"] * 3}
+    pd.DataFrame(row).to_csv(tmp_path / "b.csv.gz", index=False)
+    pd.DataFrame(row).to_csv(tmp_path / "a.csv", index=False)
+    (tmp_path / "notes.txt").write_text("not predictions")
+    files = prediction_files(tmp_path)
+    assert [p.name for p in files] == ["a.csv", "b.csv.gz"] and prediction_files(tmp_path / "missing") == []
+    df = read_predictions(files[1])                                   # gzip read by the same reader
+    assert len(df) == 3
+    d = default_head(df)
+    assert d.conf.tolist() == [0.5] and set(d["head"]) == {"nms"} and set(d.tile) == {"none"}

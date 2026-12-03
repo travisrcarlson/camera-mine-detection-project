@@ -71,8 +71,9 @@ after a disconnect.
   `models/` (the CNN's best weights), `histories/`, `runs.csv`, `checks/`, `tile_specs.json`,
   `survey_blend.json`, `gan_summary.json`, `survey/` (model cards, sheets, the reference answers, agent
   runs, registers and sign-off sheets) and `vehicle/`. Checkpoints, tile scores and the datasets stay out.
-- **YOLO26's predictions** come from the comparison repository as CSV files; put them in `outputs/yolo/`
-  before notebooks 05 and 07.
+- **YOLO26's predictions** come from the comparison repository as gzipped CSV files (`.csv.gz`, one per
+  run and head); in Colab its notebook 02 writes them to Drive's `outputs/yolo/`, which notebooks 05 and
+  07 read. Elsewhere, put them in `outputs/yolo/` before those notebooks.
 
 ### Locally, and the smoke runs
 
