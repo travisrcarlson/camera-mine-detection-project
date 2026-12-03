@@ -41,6 +41,12 @@ def prediction_files(folder) -> list:
     return sorted(p for p in folder.iterdir() if p.is_file() and p.name.endswith((".csv", ".csv.gz")))
 
 
+def headline_yolo(models) -> str | None:
+    """The YOLO26 label for headline figures: "yolo26s" when it was run, else its smoke-mode stand-in."""
+    names = set(models)
+    return next((m for m in ("yolo26s", "yolo26s-standin") if m in names), None)
+
+
 def default_head(preds: pd.DataFrame) -> pd.DataFrame:
     """The rows of the headline setting: the default one-to-many head with NMS ("nms") on whole frames."""
     return preds[(preds["head"] == "nms") & (preds["tile"] == "none")]

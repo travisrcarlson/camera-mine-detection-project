@@ -132,8 +132,18 @@ def threshold_for_fppi(curve_df: pd.DataFrame, target: float) -> float:
     return float(best.threshold)
 
 
-def threshold_grid(scores, n: int = 200) -> np.ndarray:
-    """Up to n + 1 increasing thresholds at the quantiles of ``scores``, ending above the highest score."""
+def grid_top(n_items: int, n_frames: int, max_fppi: float = 10.0, margin: float = 1.5) -> int:
+    """How many of the highest scores a threshold grid must cover to reach ``max_fppi`` false flags per
+    image: every item found plus max_fppi false flags per frame, with a margin."""
+    return int(np.ceil(margin * (n_items + max_fppi * n_frames)))
+
+
+def threshold_grid(scores, n: int = 200, top: int | None = None) -> np.ndarray:
+    """Up to n + 1 increasing thresholds at the quantiles of the ``top`` highest scores (all scores when
+    None), ending above the highest score. Quantiles of all scores waste the grid where most scores are
+    low (YOLO26's boxes at a 0.001 floor; tiles of whole frames) and cannot reach 1 false flag per image."""
     s = np.asarray(scores, float)
+    if top is not None and top < len(s):
+        s = np.partition(s, len(s) - top)[len(s) - top:]
     q = np.unique(np.quantile(s, np.linspace(0, 1, n)))
     return np.append(q, np.nextafter(s.max(), np.inf))

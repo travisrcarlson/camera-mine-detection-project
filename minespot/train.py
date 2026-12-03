@@ -2,8 +2,8 @@
 
 Class-weighted cross-entropy ("balanced" weights from each epoch's sample), AdamW, a cosine
 schedule over the epochs and fixed seeds. Each epoch keeps every positive tile and draws
-``neg_per_pos`` negatives per positive afresh, as P5 sampled background squares; ambiguous tiles
-(label -1) are left out. Tiles are flipped and turned by multiples of 90 degrees at random.
+``neg_per_pos`` negatives per positive afresh, as P5 sampled background squares (negatives include
+tiles that hold an item off-centre). Tiles are flipped and turned by multiples of 90 degrees at random.
 
 The checkpoint is written after every epoch and holds the last and the best weights (by
 validation loss, class-weighted as in training). Calling again with the same file resumes after

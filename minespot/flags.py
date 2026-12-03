@@ -1,14 +1,15 @@
-"""Flags: tiles at or above a threshold joined into groups on the tile grid.
+"""Flags: every tile at or above a threshold is one flag at its centre, scored by the tile.
 
-Tiles touching on the grid by an edge or a corner (8-connectivity) form one group; each group is
-one flag at the score-weighted centre of its tiles' centres, scored by its highest tile.
+Tiles overlap by half, and their central halves partition the frame, so each tile stands for its own
+patch of ground: a tile scores high when an item's centre lies in its central half (the classifier is
+trained with tiles that hold an item off-centre as negatives). Tiles are not joined: on AMLID's crowded
+frames, joining touching tiles into one flag merged neighbouring items, and a classifier that was right
+on every tile would have found about a quarter of the test items.
 """
 import numpy as np
 import pandas as pd
-from scipy import ndimage
 
 FLAG_COLUMNS = ["x", "y", "score", "n_tiles"]
-_EIGHT = np.ones((3, 3), dtype=int)
 
 
 def tiles_to_flags(tile_scores: pd.DataFrame, threshold: float) -> pd.DataFrame:
@@ -16,25 +17,17 @@ def tiles_to_flags(tile_scores: pd.DataFrame, threshold: float) -> pd.DataFrame:
     hot = tile_scores[tile_scores.score >= threshold]
     if hot.empty:
         return pd.DataFrame(columns=FLAG_COLUMNS)
-    rows, cols = hot.row.to_numpy(), hot["col"].to_numpy()
-    mask = np.zeros((rows.max() + 1, cols.max() + 1), dtype=bool)
-    mask[rows, cols] = True
-    labels, n = ndimage.label(mask, structure=_EIGHT)
-    group = labels[rows, cols] - 1
-    s = hot.score.to_numpy(float)
-    cx, cy = (hot.x0.to_numpy() + hot.x1.to_numpy()) / 2, (hot.y0.to_numpy() + hot.y1.to_numpy()) / 2
-    wsum = np.bincount(group, weights=s, minlength=n)
-    return pd.DataFrame({"x": np.bincount(group, weights=s * cx, minlength=n) / wsum,
-                         "y": np.bincount(group, weights=s * cy, minlength=n) / wsum,
-                         "score": [s[group == g].max() for g in range(n)],
-                         "n_tiles": np.bincount(group, minlength=n)})
+    return pd.DataFrame({"x": (hot.x0.to_numpy(float) + hot.x1.to_numpy(float)) / 2,
+                         "y": (hot.y0.to_numpy(float) + hot.y1.to_numpy(float)) / 2,
+                         "score": hot.score.to_numpy(float), "n_tiles": np.ones(len(hot), dtype=int)})
 
 
 def flags_for_frames(tile_scores: pd.DataFrame, threshold: float) -> pd.DataFrame:
     """Flags of every frame: frame_id, x, y, score, n_tiles."""
     hot = tile_scores[tile_scores.score >= threshold]
-    parts = [tiles_to_flags(g, threshold).assign(frame_id=fid) for fid, g in hot.groupby("frame_id", sort=False)]
-    parts = [p for p in parts if not p.empty]
-    if not parts:
+    if hot.empty:
         return pd.DataFrame(columns=["frame_id"] + FLAG_COLUMNS)
-    return pd.concat(parts, ignore_index=True)[["frame_id"] + FLAG_COLUMNS]
+    return pd.DataFrame({"frame_id": hot.frame_id.to_numpy(),
+                         "x": (hot.x0.to_numpy(float) + hot.x1.to_numpy(float)) / 2,
+                         "y": (hot.y0.to_numpy(float) + hot.y1.to_numpy(float)) / 2,
+                         "score": hot.score.to_numpy(float), "n_tiles": np.ones(len(hot), dtype=int)})

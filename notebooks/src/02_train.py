@@ -42,8 +42,8 @@ from minespot.data.suland import IMAGES_URL
 from minespot.experiments import CONFIGS, fill_blend
 from minespot.flags import flags_for_frames
 from minespot.pipeline import (Runner, ensure_amlid, ensure_suland_images, frames_for_training, load_json, load_scores,
-                               run_name, save_json, score_path, train_settings)
-from minespot.scoring import curve, recall_at_fppi, threshold_grid
+                               run_name, save_json, score_path, train_settings, time_estimate)
+from minespot.scoring import curve, grid_top, recall_at_fppi, threshold_grid
 from minespot.train import TrainConfig, train_tile_cnn
 
 if torch.cuda.is_available():                 # the G4's RTX PRO 6000 Blackwell is sm_120
@@ -60,6 +60,13 @@ SULAND_ZIP = RemoteZip(IMAGES_URL) if SMOKE else LocalZip(ensure_suland_images(D
 R = Runner(OUT, AMLID_ROOT, SULAND_ZIP, DEVICE, SMOKE)
 CHECKS = load_json(OUT / "checks" / "summary.json")
 SEEDS = (0, 1) if SMOKE else (0, 1, 2)
+# TIME_ONLY: train one epoch of each headline configuration's first seed (kept: the full run resumes from
+# it), estimate the other configurations from their number of training tiles, print the hours for every
+# run, and stop. Set it to False to train.
+TIME_ONLY = os.environ.get("TIME_ONLY") == "1"
+TIMING = OUT / "timing.json"
+TIMES = load_json(TIMING) if TIMING.exists() else {}
+TILES = {}
 
 
 def train_config(dataset: str, seed: int) -> TrainConfig:
@@ -85,10 +92,16 @@ def run_one(config, seed: int) -> bool:
         print(f"{run}: no positive tiles in its training or validation frames here; skipped")
         return False
     cfg = train_config(config.dataset, seed)
+    TILES.setdefault(config.name, len(x))
     if not ckpt.exists():
         first = train_tile_cnn(x, y, vx, vy, cfg, ckpt, stop_after=1)
         sec = first["history"][-1]["seconds"]
         print(f"{run}: one epoch {sec:.1f} s on {len(x):,} tiles; the full run about {sec * cfg.epochs / 60:.1f} min")
+        if config.name not in TIMES:
+            TIMES[config.name] = sec
+            save_json(TIMES, TIMING)
+    if TIME_ONLY:
+        return False
     out = train_tile_cnn(x, y, vx, vy, cfg, ckpt)
     model = out["model"]
     (OUT / "models").mkdir(exist_ok=True)
@@ -112,9 +125,21 @@ def run_one(config, seed: int) -> bool:
 
 # %%
 for name in ("amlid-rgb", "amlid-b20", "amlid-thermal", "suland-rgb"):
-    for seed in SEEDS:
+    for seed in (SEEDS[:1] if TIME_ONLY else SEEDS):
         run_one(CONFIGS[name], seed)
     R.clear()
+if TIME_ONLY:
+    stand_in = fill_blend(CONFIGS, 0)          # the shift runs' blend is chosen below; blend 0 stands in for timing
+    rest = [n for n, c in stand_in.items() if c.dataset == "amlid" and c.role in ("shift", "exploratory")
+            and n not in TIMES and (n != "amlid-stack4" or CHECKS.get("stack4_ok"))]
+    for name in rest:                          # an epoch's time grows with the number of training tiles
+        TIMES[name] = TIMES["amlid-rgb"] * len(R.tiles(stand_in[name], "train")[1]) / TILES["amlid-rgb"]
+    R.clear()
+    EST = time_estimate(TIMES, {n: train_config(stand_in[n].dataset, 0).epochs for n in TIMES}, SEEDS)
+    print(EST.round(2).to_string(index=False))
+    print(f"notebook 02 in all: about {EST.attrs['total_hours']:.1f} GPU hours (the G4 is reported at 9 to 10 Colab "
+          f"units an hour), before scoring; the GAN (notebook 04) and YOLO26 are timed in their own notebooks")
+    raise SystemExit("time-only pass done: set TIME_ONLY = False (or leave the TIME_ONLY variable unset) to train")
 
 # %% [markdown]
 # ## The survey blend
@@ -126,8 +151,8 @@ for name in ("amlid-rgb", "amlid-b20", "amlid-thermal", "suland-rgb"):
 def val_recall(config, seed, fppi=1.0):
     scores = load_scores(score_path(OUT, run_name(config.name, seed), "val"))
     f, it = frames_for_training(config, "val", R.amlid, R.suland)
-    c = curve(lambda t: flags_for_frames(scores, t), threshold_grid(scores.score, 60 if SMOKE else 200), it, f,
-              R.specs[config.dataset]["halo_min_px"])
+    grid = threshold_grid(scores.score, 60 if SMOKE else 200, top=grid_top(len(it), len(f)))
+    c = curve(lambda t: flags_for_frames(scores, t), grid, it, f, R.specs[config.dataset]["halo_min_px"])
     return recall_at_fppi(c, fppi)
 
 
@@ -138,7 +163,7 @@ save_json({"blend": SURVEY_BLEND, "validation_recall_at_1_fppi": recall, "seeds"
 print("validation recall at 1 false flag per image:", recall, "-> survey blend", SURVEY_BLEND)
 
 # %% [markdown]
-# ## Shift pairs and the four-channel try, at the survey blend
+# ## Shift pairs, the guard band and the four-channel try, at the survey blend
 # Each shift trains one model away from the test condition and one in it: altitude band (inferred
 # for training frames), season and time of day. The four-channel stack (RGB and thermal) runs only if
 # notebook 01's shift test found the thermal image on the blends' pixel grid; it is exploratory.
@@ -148,6 +173,9 @@ FILLED = fill_blend(CONFIGS, SURVEY_BLEND)
 for name in ("amlid-low", "amlid-high", "amlid-may", "amlid-january", "amlid-noon", "amlid-presunset"):
     for seed in SEEDS:
         run_one(FILLED[name], seed)
+R.clear()
+for seed in SEEDS:                             # AMLID RGB without training frames next to an evaluation frame
+    run_one(FILLED["amlid-rgb-guard"], seed)
 R.clear()
 if CHECKS.get("stack4_ok"):
     for seed in SEEDS:

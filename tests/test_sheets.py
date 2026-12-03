@@ -77,3 +77,19 @@ def test_agreement_by_hand():
     assert math.isnan(a.loc["F02", "flag_agree"])
     assert a.loc["overall", "next_step_agree"] == 0.75 and a.loc["overall", "flag_agree"] == pytest.approx(4 / 6)
     assert a.loc["overall", "runs"] == 4
+
+
+def test_reference_answers_must_match_the_current_form(tmp_path):
+    import pytest
+    from minespot.survey.sheets import check_reference
+    form = pd.DataFrame({"flight_id": ["M01", "M01"], "kind": ["next_step", "flag"], "flag_id": ["", "M01-01"],
+                         "frame_id": ["", "f1"], "x": ["", "64.0"], "y": ["", "32.0"], "score": ["", "0.9712"],
+                         "answer": ["", ""]})
+    ref = form.assign(answer=["verify flags", "verify first"])
+    check_reference(ref, form)                                         # same rows: no complaint
+    moved = ref.copy()
+    moved.loc[1, "score"] = "0.8123"                                   # a retrained model's flag in the same slot
+    with pytest.raises(ValueError, match="M01-01"):
+        check_reference(moved, form)
+    with pytest.raises(ValueError, match="rows"):
+        check_reference(ref.iloc[:1], form)

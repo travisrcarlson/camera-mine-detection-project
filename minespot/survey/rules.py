@@ -69,6 +69,9 @@ def bar_conditions(card: pd.DataFrame) -> list:
     return card[card.trained.astype(bool) & card.meets_bar.astype(bool)].condition.tolist()
 
 
+ABSENCE = "The absence of a flag is not evidence that no item is there."
+
+
 def _standing_text(condition: str, card: pd.DataFrame, status: str) -> str:
     row = _row(condition, card)
     if status == "untrained condition":
@@ -88,6 +91,8 @@ def rules_only_proposal(flight: Flight, card: pd.DataFrame, vf_score: float) -> 
     summary = (f"Flight {flight.flight_id} ({flight.label}): {len(entries)} flags. Condition standing: "
                f"{_standing_text(flight.condition, card, status)}. {first} to verify first, {len(entries) - first} "
                f"to verify. Every flag is indirect, unverified evidence until a person verifies it.")
+    if not entries:
+        summary += " " + ABSENCE
     if needed:
         summary += (" Re-fly proposed in a condition that meets the bar: " + "; ".join(targets) + "." if targets
                     else " No tested condition meets the bar, so no re-fly condition can be proposed.")

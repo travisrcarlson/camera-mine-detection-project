@@ -210,6 +210,26 @@ SUMMARY["near_duplicates"] = {f"{d}/{sp}": {"near_duplicates": int(g.near_duplic
                               for (d, sp), g in dups.groupby(["dataset", "split"])}
 print(dups.groupby(["dataset", "split"]).near_duplicate.agg(["sum", "size"]))
 
+# %% [markdown]
+# ## AMLID: how close evaluation frames sit to training frames
+# Test frames lie inside the training sequences, frames about 2 s apart, and items move only some tens
+# of pixels between neighbouring frames, so the hash check above catches few of the frames next to a
+# training frame. For each validation and test frame, the lag in frame numbers to the nearest training
+# frame of its sequence; notebook 05 reports the headline by lag, and the guard-band run leaves out
+# training frames within 2 of an evaluation frame (`near_eval`).
+
+# %%
+b0 = amlid_frames[amlid_frames.blend == 0]
+lag_rows = b0[b0.split != "train"].assign(lag_bucket=lambda d: d.lag.map(
+    lambda v: "none in its sequence" if pd.isna(v) else ("1" if v <= 1 else "2" if v <= 2 else "3-5" if v <= 5 else "6+")))
+lag_table = lag_rows.groupby(["split", "lag_bucket"]).size().rename("frames").reset_index()
+lag_table.to_csv(CHECKS / "frame_lag.csv", index=False)
+SUMMARY["frame_lag"] = {f"{r.split}/{r.lag_bucket}": int(r.frames) for r in lag_table.itertuples(index=False)}
+SUMMARY["guard_band_training_frames_left_out"] = int(b0.near_eval.sum())
+print(lag_table.to_string(index=False))
+print("training frames within 2 of an evaluation frame (left out of the guard-band run):", int(b0.near_eval.sum()),
+      "of", int((b0.split == "train").sum()))
+
 # %%
 save_json(SUMMARY, CHECKS / "summary.json")
 print("written:", sorted(p.name for p in CHECKS.iterdir()), "and", OUT / "tile_specs.json")

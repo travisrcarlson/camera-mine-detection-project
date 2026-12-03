@@ -151,3 +151,15 @@ def test_model_card_meets_bar_at_operating_point():
     card2 = model_card({MEETS: good}, trained_conditions=set())
     assert not bool(card2.set_index("condition").loc[MEETS, "trained"])
     assert not bool(card2.set_index("condition").loc[MEETS, "meets_bar"])
+
+
+def test_no_flags_is_never_read_as_absence():
+    from minespot.survey.rules import Flight, check_proposal, condition_key, rules_only_proposal
+    from minespot.survey.sheets import ABSENCE, flight_sheet, signoff_sheet
+    cond = condition_key("May", "noon", "5-10 m")
+    card = pd.DataFrame({"condition": [cond], "trained": [True], "recall": [0.9], "low": [0.85], "high": [0.95],
+                         "fppi": [0.5], "meets_bar": [True]})
+    empty = Flight("F09", cond, ["f1"], pd.DataFrame(columns=["frame_id", "x", "y", "score"]), label="May, noon, 5 m")
+    p = rules_only_proposal(empty, card, 0.9)
+    assert ABSENCE in p["summary"] and check_proposal(p, empty, card, 0.9) == []
+    assert ABSENCE in flight_sheet(empty, card, 0.9) and ABSENCE in signoff_sheet(empty, p, [])

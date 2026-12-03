@@ -7,8 +7,9 @@ the edge, and the last row and column are placed flush with it, so every centre 
 assigned to exactly one tile (the lower index where two stretched halves overlap).
 
 A tile is positive (1) when an item's centre is assigned to it, negative (0) when no item box
-overlaps it, and ambiguous (-1) when it cuts an item whose centre lies elsewhere; ambiguous tiles
-are left out of training.
+overlaps it, and off-centre (-1) when it holds part or all of an item whose centre lies elsewhere;
+the tile builder trains off-centre tiles as negatives, so that each tile scores the item centred in
+it and every tile can be its own flag.
 """
 from dataclasses import dataclass
 

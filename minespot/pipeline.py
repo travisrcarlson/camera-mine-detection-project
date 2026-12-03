@@ -18,7 +18,7 @@ import pandas as pd
 from PIL import Image
 
 from minespot.data.amlid import (ALTITUDE_BANDS, ARCHIVE_URL, altitude_from_size, assign_validation, find_amlid_root,
-                                 index_amlid)
+                                 frame_lags, index_amlid)
 from minespot.data.checks import file_digest
 from minespot.data.suland import LABELS_URL, IMAGES_URL, index_suland
 from minespot.infer import pad_frame
@@ -119,7 +119,7 @@ def ensure_suland_images(data: Path) -> Path:
 def amlid_tables(root, seed: int = 0, block: int = 5):
     """AMLID's frames (with val, the altitude band and the condition) and items; and the index report."""
     frames, items, report = index_amlid(root)
-    frames = assign_validation(frames, fraction=0.2, block=block, seed=seed)
+    frames = frame_lags(assign_validation(frames, fraction=0.2, block=block, seed=seed))
     alt = altitude_from_size(frames, items).set_index("base_frame")
     labelled = frames.altitude.notna()
     frames["band"] = np.where(labelled, frames.altitude.map(lambda a: ALTITUDE_BANDS.get(a) if pd.notna(a) else None),
@@ -209,10 +209,14 @@ def spec_from_dict(d: dict) -> TileSpec:
 
 
 def build_tiles(frames: pd.DataFrame, items: pd.DataFrame, loader, spec: TileSpec, neg_per_frame=None, seed: int = 0):
-    """Positive and negative tiles of the frames (ambiguous tiles left out), with a row of meta per tile.
+    """Positive and negative tiles of the frames, with a row of meta per tile.
 
-    neg_per_frame keeps at most that many negatives per frame, drawn with a seeded generator.
-    Returns (tiles uint8, labels, meta with frame_id, row, col, label and the positive's category).
+    A tile is positive when an item's centre is assigned to it. Tiles that hold part or all of an item
+    whose centre lies elsewhere are negatives too (``off_centre`` in the meta), so that the classifier
+    learns to score a tile by the item centred in it, which lets every tile be its own flag; they are
+    all kept. neg_per_frame keeps at most that many of the other (empty) negatives per frame, drawn
+    with a seeded generator. Returns (tiles uint8, labels 0/1, meta with frame_id, row, col, label,
+    off_centre and the positive's category).
     """
     t, tiles, labels, meta = spec.frame_tile_px, [], [], []
     by_frame = {fid: g for fid, g in items.groupby("frame_id")}
@@ -231,12 +235,13 @@ def build_tiles(frames: pd.DataFrame, items: pd.DataFrame, loader, spec: TileSpe
         neg = np.flatnonzero(lab == 0)
         if neg_per_frame is not None and len(neg) > neg_per_frame:
             neg = np.sort(np.random.default_rng([seed, k]).choice(neg, neg_per_frame, replace=False))
-        keep = np.sort(np.r_[np.flatnonzero(lab == 1), neg]).astype(int)
+        keep = np.sort(np.r_[np.flatnonzero(lab != 0), neg]).astype(int)
         if len(keep) == 0:
             continue
         tiles.append(cut_tiles(image, grid[keep], spec))
-        labels.append(lab[keep])
-        meta.append(pd.DataFrame({"frame_id": fid, "row": grid[keep, 0], "col": grid[keep, 1], "label": lab[keep],
+        labels.append((lab[keep] == 1).astype(lab.dtype))
+        meta.append(pd.DataFrame({"frame_id": fid, "row": grid[keep, 0], "col": grid[keep, 1],
+                                  "label": (lab[keep] == 1).astype(int), "off_centre": lab[keep] == -1,
                                   "category": cat[keep]}))
     if not tiles:
         raise ValueError("no tiles were cut")
@@ -296,8 +301,37 @@ def score_path(out: Path, run: str, test_name: str) -> Path:
 
 
 def save_scores(df: pd.DataFrame, path: Path) -> None:
-    Path(path).parent.mkdir(parents=True, exist_ok=True)
-    df.to_csv(path, index=False)
+    """Write a score file whole or not at all (a temporary name, then a rename), so that a disconnect
+    while writing to Drive never leaves a truncated file that the next session would take as done."""
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_name(path.name + ".part")
+    try:
+        df.to_csv(tmp, index=False, compression="gzip" if path.suffix == ".gz" else None)
+        os.replace(tmp, path)
+    finally:
+        if tmp.exists():
+            tmp.unlink()
+
+
+def survey_inputs(out: Path, survey_run: str, may_run: str) -> list:
+    """The files notebook 06 reads: the split files, tile specs, survey blend, and the tile scores of the
+    survey model and the May-only model on their validation frames and their flights' test sets."""
+    out = Path(out)
+    return ([out / "splits" / f"{n}.csv" for n in ("amlid_frames", "amlid_items", "suland_frames", "suland_items")]
+            + [out / "tile_specs.json", out / "survey_blend.json"]
+            + [score_path(out, survey_run, n) for n in ("val", "amlid-test")]
+            + [score_path(out, may_run, n) for n in ("val", "amlid-test-january")])
+
+
+def time_estimate(epoch_seconds: dict, epochs: dict, seeds=(0, 1, 2)) -> pd.DataFrame:
+    """Hours of training per configuration from one timed epoch: seconds x epochs x seeds; the total is in
+    ``attrs["total_hours"]``."""
+    rows = [{"config": c, "seeds": len(seeds), "epoch_seconds": float(s), "epochs": int(epochs[c]),
+             "hours": float(s) * int(epochs[c]) * len(seeds) / 3600} for c, s in epoch_seconds.items()]
+    out = pd.DataFrame(rows, columns=["config", "seeds", "epoch_seconds", "epochs", "hours"])
+    out.attrs["total_hours"] = float(out.hours.sum())
+    return out
 
 
 def load_scores(path: Path) -> pd.DataFrame:

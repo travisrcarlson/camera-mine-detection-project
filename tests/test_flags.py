@@ -25,17 +25,36 @@ def test_two_regions_two_flags():
     assert f.score.tolist() == [0.9, 0.7] and f.n_tiles.tolist() == [1, 1]
 
 
-def test_adjacent_tiles_one_weighted_flag():
+def test_each_tile_at_or_above_threshold_is_a_flag():
     g = tile_grid(24, 16, TileSpec(8, 4, 8, 1.0))
     s = np.zeros(len(g))
     s[(g[:, 0] == 0) & (g[:, 1] == 1)] = 0.9                             # centre (8, 4)
     s[(g[:, 0] == 1) & (g[:, 1] == 2)] = 0.6                             # centre (12, 8), touching by a corner
-    f = tiles_to_flags(_scores(g, s), threshold=0.5)
-    assert len(f) == 1
-    assert f.x.iloc[0] == pytest.approx((0.9 * 8 + 0.6 * 12) / 1.5)
-    assert f.y.iloc[0] == pytest.approx((0.9 * 4 + 0.6 * 8) / 1.5)
-    assert (f.score.iloc[0], f.n_tiles.iloc[0]) == (0.9, 2)
-    assert len(tiles_to_flags(_scores(g, s), threshold=0.6)) == 1        # at the threshold counts
+    f = tiles_to_flags(_scores(g, s), threshold=0.5).sort_values("score", ascending=False)
+    assert f[["x", "y"]].to_numpy() == pytest.approx(np.array([[8.0, 4.0], [12.0, 8.0]]))   # not joined
+    assert f.score.tolist() == [0.9, 0.6] and f.n_tiles.tolist() == [1, 1]
+    assert len(tiles_to_flags(_scores(g, s), threshold=0.6)) == 2        # at the threshold counts
+    assert len(tiles_to_flags(_scores(g, s), threshold=0.61)) == 1
+
+
+def test_crowded_items_each_found_by_a_perfect_classifier():
+    # AMLID-like: 640 x 512 frames, 128 px tiles, items about 70 px apart. A classifier that is right
+    # on every tile must find every item whose centre has a tile of its own (joining touching tiles
+    # into one flag found about a quarter of AMLID's test items this way).
+    from minespot.scoring import evaluate
+    from minespot.tiles import assign_centres
+    spec = TileSpec(128, 64, 128, 1.0)
+    g = tile_grid(640, 512, spec)
+    xs, ys = np.meshgrid(np.arange(60, 600, 70.0), np.arange(60, 480, 70.0))
+    cx, cy = xs.ravel() + 5, ys.ravel() + 3
+    items = pd.DataFrame({"frame_id": "f", "x1": cx - 15, "y1": cy - 15, "x2": cx + 15, "y2": cy + 15,
+                          "category": "AP-metal", "cx": cx, "cy": cy})
+    own = np.zeros(len(g))
+    own[assign_centres(g, cx, cy)] = 1.0
+    flags = flags_for_frames(_scores(g, own).assign(frame_id="f"), threshold=0.5)
+    ev = evaluate(flags, items, pd.DataFrame({"frame_id": ["f"]}), 64)
+    distinct = len(np.unique(assign_centres(g, cx, cy)))
+    assert int(ev.hits.sum()) == distinct and distinct >= 0.85 * len(items) and int(ev.false_flags.sum()) == 0
 
 
 def test_threshold_above_max_no_flags():

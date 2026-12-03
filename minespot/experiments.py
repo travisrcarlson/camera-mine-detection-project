@@ -64,6 +64,7 @@ CONFIGS = {c.name: c for c in [
            (_suland("test"), _suland("usa"), _amlid(0), _amlid(0, rescale=True))),
     *[Config(n, "amlid", None, f, "shift", (t,)) for n, (f, t) in _SHIFTS.items()],
     Config("amlid-stack4", "amlid", "stack4", {}, "exploratory", (_amlid("stack4"),)),
+    Config("amlid-rgb-guard", "amlid", 0, {"near_eval": False}, "exploratory", (_amlid(0),)),
     Config("amlid-gan", "amlid", None, {}, "gan", (_amlid(None),)),
 ]}
 

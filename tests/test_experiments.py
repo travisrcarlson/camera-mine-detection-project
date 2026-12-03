@@ -79,3 +79,18 @@ def test_prediction_files_include_gzipped_csv_and_default_head(tmp_path):
     assert len(df) == 3
     d = default_head(df)
     assert d.conf.tolist() == [0.5] and set(d["head"]) == {"nms"} and set(d.tile) == {"none"}
+
+
+def test_guard_band_config():
+    c = CONFIGS["amlid-rgb-guard"]
+    assert (c.dataset, c.blend, c.role, c.train_filters) == ("amlid", 0, "exploratory", {"near_eval": False})
+    assert [t.name for t in c.tests] == ["amlid-test"] and c.tests[0].blend == 0
+    frames = pd.DataFrame({"near_eval": [True, False, False], "split": ["train"] * 3})
+    assert len(select(frames, c.train_filters)) == 2
+
+
+def test_headline_yolo_label():
+    from minespot.yolo_io import headline_yolo
+    assert headline_yolo(["yolo26m", "yolo26s (nms-free, none)", "yolo26s", "yolo26s-p2"]) == "yolo26s"
+    assert headline_yolo(["yolo26m", "yolo26s-standin"]) == "yolo26s-standin"
+    assert headline_yolo(["yolo26m"]) is None

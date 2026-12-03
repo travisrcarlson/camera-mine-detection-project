@@ -157,3 +157,16 @@ def test_altitude_from_size_recovers_altitude():
     assert out.loc[["A", "C", "E"], "band_inferred"].tolist() == ["5-10 m", "15-20 m", "5-10 m"]
     assert out.loc["A", "at_median"] == 40 and out.loc["E", "n_at"] == 3
     assert pd.isna(out.loc["F", "altitude_inferred"]) and pd.isna(out.loc["F", "band_inferred"])
+
+
+def test_frame_lags_and_guard_band():
+    from minespot.data.amlid import frame_lags
+    base = pd.DataFrame({"frame_id": [f"b{i}" for i in range(7)],
+                         "split": ["train", "train", "test", "train", "val", "train", "train"],
+                         "sequence": ["s"] * 6 + ["t"], "frame_number": [1, 2, 3, 6, 8, 12, 5]})
+    frames = pd.concat([base.assign(blend=0), base.assign(blend=20, frame_id=base.frame_id + "x")], ignore_index=True)
+    out = frame_lags(frames, guard=2)
+    lag = out[out.blend == 0].lag.tolist()
+    assert lag[:6] == [2, 1, 1, 2, 2, 4] and pd.isna(lag[6])                 # no evaluation frame in sequence t
+    assert out[out.blend == 0].near_eval.tolist() == [True, True, False, True, False, False, False]
+    assert out[out.blend == 20].lag.tolist()[:6] == lag[:6]                  # every blend of a frame alike

@@ -21,20 +21,23 @@ performance.
 
 1. **Tiles.** Each frame is cut into overlapping square tiles (stride half a tile), sized from the
    items' measured boxes. A tile is positive when an item's centre falls in its central half; tiles that
-   cut an item without its centre are left out of training.
+   hold an item off-centre are negatives, so the classifier learns to score the item centred in it.
 2. **Tile classifier.** A CNN written in full in PyTorch, of P4's design (blocks of convolution, batch
    normalisation, ReLU and pooling, then global pooling, dropout and a linear layer), trained from scratch
    with class-weighted loss, a cosine schedule and fixed seeds (0, 1, 2).
-3. **Flags.** Tiles above a threshold are joined into groups; each group is one flag at its
-   score-weighted centre, scored by its best tile.
+3. **Flags.** Every tile at or above a threshold is one flag at its centre, scored by the tile. Tiles
+   are not joined: on AMLID's crowded frames, joining touching tiles merged neighbouring items, so that a
+   classifier right on every tile would have found about a quarter of the test items.
 4. **Scoring.** One measure for every system: an item is found when a flag falls within its halo
    (1.5 times its half-diagonal, never less than the tile stride), at most once; other flags are false
-   flags. Recall is reported at 0.1 and 1 false flag per image, with thresholds frozen on validation data.
+   flags. Recall is reported at 0.1 and 1 false flag per image, with thresholds frozen on validation data
+   and searched among the highest scores, where those operating points lie.
 5. **Survey use.** A model card by condition (season, time of day and altitude band), condition rules,
    a priority floor, a coded veto, the agent (OpenAI tool calling, a step limit and a fallback), the
    register and a sign-off sheet.
-6. **Vehicle use.** The STOP rule (k of the last n frames, per coarse image cell), with its operating
-   point chosen on the Italian validation sequences at no more than 1 false stop per 1,000 frames.
+6. **Vehicle use.** The STOP rule (k of the last n frames, per coarse image cell of one tile stride),
+   with its operating point chosen on the Italian validation sequences at no more than 1 false stop per
+   1,000 frames. Detection is counted per item encounter, items being linked from frame to frame.
 
 A baseline floor (logistic regression and boosted trees on simple tile features), a class-conditional
 GAN for extra anti-personnel tiles, and RGB, 20% and thermal inputs complete the comparisons.
@@ -49,7 +52,7 @@ after a disconnect.
 | Notebook | Where | What it does |
 |---|---|---|
 | `01_data_checks` | Colab | Downloads and checks both datasets (MD5 and SHA-256), indexes them, fixes the splits, and runs the checks: blend structure and alignment, item sizes, tile sizes and halos, the altitude band of training frames, near-duplicates |
-| `02_train` | Colab, GPU | Trains the CNN for every configuration and seed with checkpoints, chooses the survey blend on validation, and scores every test set |
+| `02_train` | Colab, GPU | Trains the CNN for every configuration and seed with checkpoints (the headline, the shift pairs, a guard-band run and the four-channel try), chooses the survey blend on validation, and scores every test set |
 | `03_baseline` | Colab or CPU | The baseline floor on the headline configurations |
 | `04_gan` | Colab, GPU | The GAN, its generated-against-real check, and the real-plus-generated run at the same number of steps |
 | `05_evaluate` | CPU | Every table and figure: the camera move, blends, shifts, GAN, baselines, the survey model's breakdown, paired differences with YOLO26, results without near-duplicates |
@@ -59,14 +62,22 @@ after a disconnect.
 - **GPU check.** Notebook 02 prints the GPU and PyTorch's CUDA build, and asserts that this PyTorch has
   kernels for the GPU's architecture (sm_120 for the RTX PRO 6000 Blackwell). Packages are never
   reinstalled over Colab's own PyTorch.
-- **Budget.** Each configuration is trained for one epoch and timed first, and the full run's time is
-  printed, so the total can be checked against the month's Colab compute units before it is spent. If the
-  runs will not fit, parts are cut in this order: the GAN; YOLO26's tiling and P2-head ablations;
+- **Budget.** Run notebook 02 first with `TIME_ONLY = True` (or the environment variable `TIME_ONLY=1`): it
+  trains one epoch of each headline configuration's first seed (kept, so the full run resumes from it),
+  estimates the other configurations from their number of training tiles, prints the hours of every run
+  and stops. Check the total against the month's Colab compute units, then run it again with
+  `TIME_ONLY = False`; each run also prints its first epoch's time. YOLO26's notebook has the same switch.
+  If the runs will not fit, parts are cut in this order: the GAN; YOLO26's tiling and P2-head ablations;
   YOLO26m; the CNN's four-channel try; YOLO26's models for AMLID's shifts; then one seed instead of three
   for the side tests. The headline is never cut.
 - **The agent** (notebook 06) needs an OpenAI key in the `OPENAI_API_KEY` environment variable; it is
   never written to a file or the repository. The model is set at the top of the notebook (`gpt-6-luna`
-  at medium reasoning effort, as in P6).
+  at medium reasoning effort, as in P6). A call that fails for a passing reason is retried; any other
+  failure stops the notebook without saving that run. Try one flight first. On Travis's computer it needs
+  from Drive's `outputs/`: `splits/`, `tile_specs.json`, `survey_blend.json`, and `scores/<survey run>/`
+  (`val` and `amlid-test`) and `scores/amlid-may-seed0/` (`val` and `amlid-test-january`), the survey run
+  being `amlid-rgb-seed0`, `amlid-b20-seed0` or `amlid-thermal-seed0` as `survey_blend.json` says; it lists
+  any that are missing. Reference answers filled for an earlier model's flags are refused.
 - **What to copy back.** From Drive's `outputs/` into this repository's `outputs/`: `tables/`, `figures/`,
   `models/` (the CNN's best weights), `histories/`, `runs.csv`, `checks/`, `tile_specs.json`,
   `survey_blend.json`, `gan_summary.json`, `survey/` (model cards, sheets, the reference answers, agent
@@ -126,6 +137,9 @@ statement on the use of AI tools says the same.
 - The vehicle use is emulated on ground-level video, not filmed from a vehicle.
 - The altitude band of AMLID's training frames is inferred, not labelled; the model card's conditions are
   season, time of day and altitude band.
+- AMLID's test frames sit inside the training sequences, about 2 s apart: notebook 01 reports each
+  evaluation frame's distance to the nearest training frame, notebook 05 the headline by that distance,
+  and a guard-band run leaves out training frames within 2 frames of an evaluation frame.
 - The four-channel stack (RGB with thermal) is exploratory: in a check of 40 AMLID frames, the four from
   one sequence had the thermal image offset from the RGB image by 2 to 5 pixels (notebook 01 repeats the
   check and lists offset sequences).

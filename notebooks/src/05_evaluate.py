@@ -39,9 +39,9 @@ from minespot.experiments import CONFIGS, fill_blend
 from minespot.flags import flags_for_frames
 from minespot.pipeline import (Runner, ensure_amlid, frames_for_test, frames_for_training, load_json, load_scores,
                                run_name, save_json, score_path)
-from minespot.scoring import curve, evaluate, flag_outcomes, match_frame, threshold_for_fppi, threshold_grid
+from minespot.scoring import curve, evaluate, flag_outcomes, grid_top, match_frame, threshold_for_fppi, threshold_grid
 from minespot.stats import bootstrap_rate, paired_bootstrap_diff
-from minespot.yolo_io import boxes_to_flags, prediction_files, read_predictions
+from minespot.yolo_io import boxes_to_flags, headline_yolo, prediction_files, read_predictions
 
 AMLID_ROOT = ensure_amlid(DATA)
 R = Runner(OUT, AMLID_ROOT, None, DEVICE, SMOKE)
@@ -140,13 +140,19 @@ def assess(system, model, config, seed, fns, grids, keep_curves=False):
             CURVES[(system, model, config.name, seed, name)] = curve(fns[name], grids[name], it, f, R.specs[ds]["halo_min_px"])
 
 
+def grid_for(scores, sets, name):
+    """Thresholds over the scores that can reach 10 false flags per image on this set (scoring.grid_top)."""
+    f, it, _ = sets[name]
+    return threshold_grid(scores, NTH, top=grid_top(len(it), len(f)))
+
+
 def tile_fns(run, config):
-    fns, grids = {}, {}
+    fns, grids, sets = {}, {}, sets_of(config)
     for name in ["val"] + [t.name for t in config.tests]:
         p = score_path(OUT, run, name)
         if p.exists():
             s = load_scores(p)
-            fns[name], grids[name] = (lambda t, s=s: flags_for_frames(s, t)), threshold_grid(s.score, NTH)
+            fns[name], grids[name] = (lambda t, s=s: flags_for_frames(s, t)), grid_for(s.score, sets, name)
     return fns, grids
 
 
@@ -162,9 +168,10 @@ for path in FILES:
     for (model, cname, seed, head, tile), p in read_predictions(path).groupby(["model", "config", "seed", "head", "tile"]):
         if cname not in FILLED:
             continue
-        fns, grids = {}, {}
+        fns, grids, sets = {}, {}, sets_of(FILLED[cname])
         for name, q in p.groupby("test_set"):
-            fns[name], grids[name] = (lambda t, q=q: boxes_to_flags(q, t)), threshold_grid(q.conf, NTH)
+            if name in sets:
+                fns[name], grids[name] = (lambda t, q=q: boxes_to_flags(q, t)), grid_for(q.conf, sets, name)
         label = model if (head, tile) == ("nms", "none") else f"{model} ({head}, {tile})"
         assess("yolo26", label, FILLED[cname], int(seed), fns, grids, keep_curves=(int(seed) == 0))
 RES = pd.DataFrame(ROWS)
@@ -201,6 +208,8 @@ SHIFTS = pick([n for n, c in FILLED.items() if c.role == "shift"])
 SHIFTS.to_csv(TABLES / "shifts.csv", index=False)
 GAN = pick(["amlid-gan", SURVEY], ["amlid-test"])
 GAN.to_csv(TABLES / "gan.csv", index=False)
+GUARD = pick(["amlid-rgb", "amlid-rgb-guard"], ["amlid-test"])
+GUARD.to_csv(TABLES / "guard_band.csv", index=False)
 BASE = pick([n for n, c in FILLED.items() if c.role == "headline"])
 BASE[BASE.system.isin(["cnn", "baseline"])].to_csv(TABLES / "baselines.csv", index=False)
 print(HEAD[["system", "model", "config", "test_set", "recall_mean", "recall_min", "recall_max", "fppi_mean"]]
@@ -282,18 +291,42 @@ pd.DataFrame(rows).to_csv(TABLES / "headline_without_near_duplicates.csv", index
 print(f"{len(dup_base)} AMLID test frames dropped as near-duplicates")
 
 # %% [markdown]
+# ## AMLID's headline by distance to the nearest training frame
+# AMLID's test frames sit inside the training sequences, about 2 s apart, so many have a training frame
+# one or two frame numbers away. Recall at the frozen thresholds by that lag (notebook 01's `lag`), and
+# the guard-band run (`amlid-rgb-guard`: no training frame within 2 of a validation or test frame) in
+# `guard_band.csv`.
+
+# %%
+lag = R.amlid[0][["frame_id", "lag"]]
+bucket = lambda v: "none in its sequence" if pd.isna(v) else ("1" if v <= 1 else "2" if v <= 2 else "3-5" if v <= 5 else "6+")
+rows = []
+for (system, model, cname, seed, name, target), ev in EVS.items():
+    if name == "amlid-test" and (FILLED[cname].role == "headline" or cname == "amlid-rgb-guard"):
+        e = ev.merge(lag, on="frame_id").assign(lag_bucket=lambda d: d.lag.map(bucket))
+        for b, g in e.groupby("lag_bucket"):
+            rows.append({"system": system, "model": model, "config": cname, "seed": seed, "target_fppi": target,
+                         "lag": b, **summary(g, "amlid", seed)})
+BY_LAG = pd.DataFrame(rows)
+BY_LAG.to_csv(TABLES / "headline_by_lag.csv", index=False)
+if len(BY_LAG):
+    print(BY_LAG[BY_LAG.target_fppi == 1.0].groupby(["system", "model", "config", "lag"])
+          .agg(frames=("frames", "first"), recall=("recall", "mean")).round(3).to_string())
+
+# %% [markdown]
 # ## Figures
 # Recall against false flags on AMLID's test frames (seed 0), and the camera move: recall at the
 # frozen 1-false-flag threshold, mean over seeds, for each system (the numbers are in the tables).
 
 # %%
 blends, versus = {}, {}
+YOLO_LABEL = headline_yolo(RES[RES.system == "yolo26"].model.unique()) if len(RES) else None   # YOLO26s, not 26m
 for (system, model, cname, seed, name), c in CURVES.items():
     if name != "amlid-test" or seed != 0:
         continue
     if system == "cnn" and cname in ("amlid-rgb", "amlid-b20", "amlid-thermal"):
         blends[{"amlid-rgb": "RGB (0%)", "amlid-b20": "20% thermal", "amlid-thermal": "thermal (100%)"}[cname]] = c
-    if cname == "amlid-rgb" and ((system == "cnn") or (system == "yolo26" and len(versus) < 2)):
+    if cname == "amlid-rgb" and (system == "cnn" or (system == "yolo26" and model == YOLO_LABEL)):
         versus["own CNN" if system == "cnn" else model] = c
 if blends:
     plots.recall_fppi(blends, FIGS / "recall_fppi_blends.png", "AMLID test frames, own CNN by blend (seed 0)")
@@ -302,14 +335,10 @@ if len(versus) == 2:
 TESTS = ["amlid-test", "amlid-test-rescaled", "suland-ita", "suland-ita-rescaled", "suland-usa", "suland-usa-rescaled"]
 TEST_LABELS = ["AMLID\ntest", "AMLID test\nrescaled", "SULAND\nItaly", "SULAND Italy\nrescaled", "SULAND\nUS",
                "SULAND US\nrescaled"]
-for system, label in (("cnn", "own CNN"), ("yolo26", None)):
-    d = HEAD[HEAD.system == system]
-    if label:
-        d = d[d.model == label]
-    if d.empty:
+for system, model in (("cnn", "own CNN"), ("yolo26", YOLO_LABEL)):
+    d = HEAD[(HEAD.system == system) & (HEAD.model == model)]
+    if model is None or d.empty:
         continue
-    model = d.model.iloc[0]
-    d = d[d.model == model]
     grid = [[d[(d.config == r) & (d.test_set == t)].recall_mean.mean() for t in TESTS] for r in ("amlid-rgb", "suland-rgb")]
     plots.matrix(grid, ["AMLID RGB\n(drone)", "SULAND Italy\n(ground)"], TEST_LABELS, FIGS / f"camera_move_{system}.png",
                  f"The camera move: {model} (mean over seeds)")

@@ -9,7 +9,7 @@ import math
 
 import pandas as pd
 
-from minespot.survey.rules import PRIORITIES, Flight, condition_status, floor
+from minespot.survey.rules import ABSENCE, PRIORITIES, Flight, condition_status, floor
 
 NEXT_STEPS = ("verify flags", "re-fly and verify flags")
 FORM_COLUMNS = ["flight_id", "kind", "flag_id", "frame_id", "x", "y", "score", "answer"]
@@ -34,7 +34,7 @@ def flight_sheet(flight: Flight, card: pd.DataFrame, vf_score: float) -> str:
              f"- Condition on the model card: {flight.condition}",
              f"- Standing: {_standing(flight, card)}",
              f"- Verify-first band: {band}, and only in a condition that meets the bar",
-             f"- Frames: {len(flight.frames)}; flags: {len(flight.flags)}", "",
+             f"- Frames: {len(flight.frames)}; flags: {len(flight.flags)}", "", ABSENCE, "",
              "| Flag | Frame | x | y | Score | Floor |", "|---|---|---|---|---|---|"]
     for f in flight.flags.itertuples(index=False):
         lines.append(f"| {f.flag_id} | {f.frame_id} | {f.x:.1f} | {f.y:.1f} | {f.score:.3f} | "
@@ -48,7 +48,8 @@ def signoff_sheet(flight: Flight, proposal: dict, vetoes: list, model_version: s
     source = {"agent": "the survey agent", "rules": "the rules alone",
               "fallback": "the fallback at the floor"}.get(proposal.get("source"), str(proposal.get("source", "")))
     lines = [f"# Sign-off sheet: flight {flight.flight_id} ({flight.label})", "",
-             f"Model version: {model_version or 'not given'}. Prepared by {source}.", "", "## Register", "",
+             f"Model version: {model_version or 'not given'}. Prepared by {source}.", "", ABSENCE, "",
+             "## Register", "",
              "| Flag | Frame | x | y | Score | Priority | Evidence class | Condition mark | Group | Note |",
              "|---|---|---|---|---|---|---|---|---|---|"]
     for f in flight.flags.itertuples(index=False):
@@ -131,3 +132,19 @@ def agreement(runs: pd.DataFrame, reference: pd.DataFrame) -> pd.DataFrame:
                          "flag_decisions": df.flag_total.astype(int),
                          "flag_agree": [a / t if t else math.nan for a, t in zip(df.flag_agree, df.flag_total)],
                          "flag_under": df.under.astype(int), "flag_over": df.over.astype(int)})
+
+
+def check_reference(ref: pd.DataFrame, form: pd.DataFrame) -> None:
+    """ValueError unless the reference answers were given on the current form: the same rows, flights,
+    flags, frames, positions and scores. Flag ids are positions in a flight, so answers given for an
+    earlier model's flags would otherwise be compared with other flags."""
+    cols = [c for c in FORM_COLUMNS if c != "answer"]
+    a = ref[cols].astype(str).reset_index(drop=True)
+    b = form[cols].astype(str).reset_index(drop=True)
+    if len(a) != len(b):
+        raise ValueError(f"the reference answers have {len(a)} rows and the current form {len(b)}: fill the form again")
+    bad = (a != b).any(axis=1)
+    if bad.any():
+        rows = [f"{r.flight_id} {r.flag_id or r.kind}" for r in a[bad].itertuples(index=False)]
+        raise ValueError(f"{int(bad.sum())} rows differ from the current form (for example {', '.join(rows[:3])}): "
+                         "the answers belong to another model's flags; fill the form again")

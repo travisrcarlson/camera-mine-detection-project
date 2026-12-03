@@ -85,10 +85,13 @@ def test_tool_errors_do_not_crash():
 def test_tools_are_strict_and_named_as_designed():
     tools = tools_schema()
     assert [t["name"] for t in tools] == ["read_flight_record", "list_flags", "lookup_rules", "log_entry",
-                                          "check_proposal", "submit"]
+                                          "log_entries", "check_proposal", "submit"]
     for t in tools:
         p = t["parameters"]
         assert t["strict"] is True and p["additionalProperties"] is False and set(p["required"]) == set(p["properties"])
+    item = [t for t in tools if t["name"] == "log_entries"][0]["parameters"]["properties"]["entries"]["items"]
+    single = [t for t in tools if t["name"] == "log_entry"][0]["parameters"]
+    assert item == single                                   # the same strict entry, one or many at a time
 
 
 def test_openai_client_builds_responses_request():
@@ -111,3 +114,67 @@ def test_openai_client_builds_responses_request():
     assert seen["model"] == "gpt-6-luna" and seen["store"] is False and seen["instructions"] == "rules"
     assert seen["reasoning"] == {"effort": "medium"} and seen["include"] == ["reasoning.encrypted_content"]
     assert turn.usage["reasoning_tokens"] == 3 and len(turn.items) == 2
+
+
+class _Status(Exception):
+    def __init__(self, code):
+        super().__init__(f"error code {code}")
+        self.status_code = code
+
+
+class APIConnectionError(Exception):                 # named as the openai library names it, with no status
+    pass
+
+
+class _Failing:
+    """Raises the given errors on its first calls, then answers as ``then`` does."""
+
+    def __init__(self, errors, then=None):
+        self.errors, self.then, self.calls = list(errors), then, 0
+
+    def respond(self, messages, tools, instructions=None):
+        self.calls += 1
+        if self.errors:
+            raise self.errors.pop(0)
+        return self.then.respond(messages, tools, instructions)
+
+
+def _valid_turns():
+    return [[_log("F01-01", "verify first"), _log("F01-02", "verify"), _log("F01-03", "verify")], [_submit()]]
+
+
+def test_api_errors_stop_the_notebook_or_are_retried(monkeypatch):
+    import pytest
+    from minespot.survey import agent as A
+    waits = []
+    monkeypatch.setattr(A.time, "sleep", waits.append)
+    with pytest.raises(A.AgentAPIError, match="401"):                 # a bad key or no access: stop, save nothing
+        run_agent(_flight(), CARD, 0.9, _Failing([_Status(401)]))
+    with pytest.raises(A.AgentAPIError, match="404"):
+        run_agent(_flight(), CARD, 0.9, _Failing([_Status(404)]))
+    ok = _Failing([_Status(429), APIConnectionError("reset"), _Status(503)], then=ScriptedClient(_valid_turns()))
+    run = run_agent(_flight(), CARD, 0.9, ok)                          # rate limits and outages are retried
+    assert not run.fallback_used and run.steps == 2 and ok.calls == 5 and len(waits) == 3
+    assert [e["event"] for e in run.transcript].count("retry") == 3
+    with pytest.raises(A.AgentAPIError, match="429"):
+        run_agent(_flight(), CARD, 0.9, _Failing([_Status(429)] * 20))
+
+
+def test_log_entries_logs_many_flags_in_one_call():
+    batch = ("log_entries", {"entries": [
+        {"flag_id": "F01-01", "priority": "verify first", "evidence_class": "indirect, unverified",
+         "condition_mark": "meets bar", "group": "", "note": ""},
+        {"flag_id": "F01-02", "priority": "verify", "evidence_class": "indirect, unverified",
+         "condition_mark": "meets bar", "group": "G1", "note": "same place as F01-03"},
+        {"flag_id": "F01-03", "priority": "verify", "evidence_class": "indirect, unverified",
+         "condition_mark": "meets bar", "group": "G1", "note": ""},
+        {"flag_id": "F01-99", "priority": "verify", "evidence_class": "indirect, unverified",
+         "condition_mark": "meets bar", "group": "", "note": ""}]})
+    run = run_agent(_flight(), CARD, 0.9, ScriptedClient([[batch], [_submit()]]), max_steps=3)
+    assert not run.fallback_used and run.steps == 2
+    result = [e["result"] for e in run.transcript if e["event"] == "tool" and e["name"] == "log_entries"][0]
+    assert result["logged"] == ["F01-01", "F01-02", "F01-03"] and result["unknown"] == ["F01-99"]
+    assert result["flags_without_entry"] == []
+    assert [e["group"] for e in run.proposal["entries"]] == [None, "G1", "G1"]
+    names = [t["name"] for t in tools_schema()]
+    assert "log_entries" in names and "log_entry" in names

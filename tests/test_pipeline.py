@@ -56,9 +56,12 @@ def test_build_tiles_labels_and_negatives(tmp_path):
     tiles, labels, meta = build_tiles(frames, items, lambda f: img, spec, neg_per_frame=None, seed=0)
     assert tiles.shape[1:] == (32, 32, 3) and len(tiles) == len(labels) == len(meta)
     assert (labels == 1).sum() == 1 and meta[meta.label == 1].category.tolist() == ["AP-metal"]
-    assert (labels == -1).sum() == 0                                                 # ambiguous tiles are dropped
+    assert set(np.unique(labels)) == {0, 1}                     # tiles holding an item off-centre are negatives
+    assert int(meta.off_centre.sum()) == 8 and (labels == 0).sum() == 8 + 6 + 15     # 8 off-centre, 21 empty
+    assert not meta[meta.label == 1].off_centre.any()
     few = build_tiles(frames, items, lambda f: img, spec, neg_per_frame=2, seed=0)
-    assert (few[1] == 0).sum() == 4 and (few[1] == 1).sum() == 1
+    assert (few[1] == 0).sum() == 8 + 2 + 2 and (few[1] == 1).sum() == 1           # the cap is on empty tiles only
+    assert int(few[2].off_centre.sum()) == 8
 
 
 def test_score_frames_pads_small_frames():
@@ -169,3 +172,37 @@ def test_runner_tiles_filter_and_score(tmp_path):
     paths = r.score("m", lambda t: np.full(len(t), 0.5), may)
     assert [p.name for p in paths] == ["val.csv.gz", "amlid-test-january.csv.gz"] and all(p.exists() for p in paths)
     assert pd.read_csv(paths[1]).frame_id.str.startswith("elevation_test/Jan_Noon").all()
+
+
+def test_save_scores_writes_whole_files_only(tmp_path, monkeypatch):
+    from pathlib import Path
+    from minespot.pipeline import load_scores, save_scores
+    df = pd.DataFrame({"frame_id": ["a", "b"], "row": [0, 1], "col": [0, 0], "x0": [0, 0], "y0": [0, 64],
+                       "x1": [128, 128], "y1": [128, 192], "score": [0.25, 0.75]})
+    save_scores(df, tmp_path / "s" / "val.csv.gz")
+    assert load_scores(tmp_path / "s" / "val.csv.gz").score.tolist() == [0.25, 0.75]
+
+    def cut_off(self, target, *args, **kwargs):              # a disconnect while writing
+        Path(target).write_bytes(b"partial")
+        raise OSError("disconnected")
+    monkeypatch.setattr(pd.DataFrame, "to_csv", cut_off)
+    with pytest.raises(OSError):
+        save_scores(df, tmp_path / "s" / "test.csv.gz")
+    assert not (tmp_path / "s" / "test.csv.gz").exists()     # so the next session scores the set again
+
+
+def test_survey_inputs_list_what_notebook_06_reads(tmp_path):
+    from minespot.pipeline import survey_inputs
+    names = sorted(p.relative_to(tmp_path).as_posix() for p in survey_inputs(tmp_path, "amlid-rgb-seed0", "amlid-may-seed0"))
+    assert names == ["scores/amlid-may-seed0/amlid-test-january.csv.gz", "scores/amlid-may-seed0/val.csv.gz",
+                     "scores/amlid-rgb-seed0/amlid-test.csv.gz", "scores/amlid-rgb-seed0/val.csv.gz",
+                     "splits/amlid_frames.csv", "splits/amlid_items.csv", "splits/suland_frames.csv",
+                     "splits/suland_items.csv", "survey_blend.json", "tile_specs.json"]
+
+
+def test_time_estimate_adds_up_runs():
+    from minespot.pipeline import time_estimate
+    est = time_estimate({"amlid-rgb": 30.0, "suland-rgb": 600.0}, {"amlid-rgb": 40, "suland-rgb": 20}, seeds=(0, 1, 2))
+    assert est.columns.tolist() == ["config", "seeds", "epoch_seconds", "epochs", "hours"]
+    assert est.set_index("config").hours.to_dict() == pytest.approx({"amlid-rgb": 1.0, "suland-rgb": 10.0})
+    assert est.attrs["total_hours"] == pytest.approx(11.0)

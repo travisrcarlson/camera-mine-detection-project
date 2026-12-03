@@ -16,7 +16,10 @@
 # 4. The agent, three runs per flight (OpenAI's `gpt-6-luna` at medium reasoning effort, as P6), the
 #    rules alone, sign-off sheets, the register, and agreement with Travis's answers.
 #
-# The key is read from the `OPENAI_API_KEY` environment variable, never written here.
+# The key is read from the `OPENAI_API_KEY` environment variable, never written here. On Travis's
+# computer the notebook reads, from Drive's outputs: `splits/`, `tile_specs.json`, `survey_blend.json` and
+# the tile scores of the survey model and the May-only model (seed 0) on their validation frames and
+# flights; it lists any that are missing.
 
 # %%
 import os, sys, subprocess
@@ -43,14 +46,23 @@ import pandas as pd
 
 from minespot.experiments import CONFIGS, fill_blend
 from minespot.flags import flags_for_frames
-from minespot.pipeline import Runner, frames_for_test, frames_for_training, load_json, load_scores, run_name, save_json, score_path
-from minespot.scoring import curve, evaluate, flag_outcomes, threshold_for_fppi, threshold_grid
+from minespot.pipeline import (Runner, frames_for_test, frames_for_training, load_json, load_scores, run_name, save_json,
+                               score_path, survey_inputs)
+from minespot.scoring import curve, evaluate, flag_outcomes, grid_top, threshold_for_fppi, threshold_grid
 from minespot.survey.agent import OpenAIClient, ScriptedClient, run_agent
 from minespot.survey.modelcard import model_card, verify_first_score
 from minespot.survey.register import register_rows
 from minespot.survey.rules import Flight, check_proposal, condition_key, rules_only_proposal
-from minespot.survey.sheets import NEXT_STEPS, agreement, flight_sheet, read_reference, signoff_sheet, write_reference_form
+from minespot.survey.sheets import (NEXT_STEPS, agreement, check_reference, flight_sheet, read_reference, signoff_sheet,
+                                    write_reference_form)
 
+_blend = load_json(OUT / "survey_blend.json")["blend"] if (OUT / "survey_blend.json").exists() else 0
+_need = survey_inputs(OUT, run_name({0: "amlid-rgb", 20: "amlid-b20", 100: "amlid-thermal"}[_blend], 0),
+                      run_name("amlid-may", 0))
+_missing = [p.relative_to(OUT).as_posix() for p in _need if not p.exists()]
+if _missing:
+    raise FileNotFoundError("copy these from Drive's camera-mine-detection/outputs into " + str(OUT) + ": "
+                            + ", ".join(_missing))
 R = Runner(OUT, None, None, DEVICE, SMOKE)
 SURVEY_BLEND = load_json(OUT / "survey_blend.json")["blend"]
 FILLED = fill_blend(CONFIGS, SURVEY_BLEND)
@@ -69,7 +81,8 @@ MODEL_ID, EFFORT, RUNS_PER_FLIGHT = "gpt-6-luna", "medium", 3
 def operating(config, run):
     vs = load_scores(score_path(OUT, run, "val"))
     fv, itv = frames_for_training(config, "val", R.amlid, R.suland)
-    cv = curve(lambda t: flags_for_frames(vs, t), threshold_grid(vs.score, 40 if SMOKE else 150), itv, fv, HALO)
+    grid = threshold_grid(vs.score, 40 if SMOKE else 150, top=grid_top(len(itv), len(fv)))
+    cv = curve(lambda t: flags_for_frames(vs, t), grid, itv, fv, HALO)
     th = threshold_for_fppi(cv, 1.0)
     vflags = flags_for_frames(vs, th)
     ev = evaluate(vflags, itv, fv, HALO).merge(fv[["frame_id", "condition"]], on="frame_id")
@@ -134,11 +147,15 @@ if not REF_PATH.exists():
                       for r in form.itertuples(index=False)]
     form.to_csv(REF_PATH, index=False)
 REF = read_reference(REF_PATH)
+check_reference(REF, pd.read_csv(SV / "reference_form.csv", keep_default_na=False, dtype=str))   # same flags as now
 print(REF.groupby(["kind", "answer"]).size())
 
 # %% [markdown]
 # ## The agent: three runs per flight
-# Runs already saved in `survey/runs/` are kept, so the notebook can stop and resume.
+# Runs already saved in `survey/runs/` are kept, so the notebook can stop and resume. A model call that
+# fails for a passing reason (a rate limit, an outage) is retried after a wait; any other failure (the
+# key, access to the model) stops the notebook with nothing saved for that run, so running it again
+# picks up there. Try one flight first: the first run's record shows the steps and tokens it took.
 
 # %%
 def scripted(flight, key):
@@ -172,7 +189,8 @@ bad = [(x["flight_id"], x["run"]) for x in RUNS
        if check_proposal(x["proposal"], FLIGHTS[x["flight_id"]][0], MODELS[FLIGHTS[x["flight_id"]][1]]["card"],
                          MODELS[FLIGHTS[x["flight_id"]][1]]["vf_score"])]
 assert not bad, f"a final proposal breaks the rules: {bad}"
-print(f"{len(RUNS)} runs; fallbacks {sum(x['fallback_used'] for x in RUNS)}; vetoed proposals {sum(len(x['vetoes']) for x in RUNS)}; "
+print(f"{len(RUNS)} runs; fallbacks at the step limit {sum(x['fallback_used'] for x in RUNS)}; "
+      f"vetoed proposals {sum(len(x['vetoes']) for x in RUNS)}; "
       f"tokens in {sum(x['usage']['input_tokens'] for x in RUNS):,}, out {sum(x['usage']['output_tokens'] for x in RUNS):,}")
 
 # %% [markdown]

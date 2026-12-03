@@ -81,3 +81,32 @@ def test_threshold_grid_spans_scores():
     s = np.random.default_rng(1).uniform(0, 1, 10_000)
     g = threshold_grid(s, n=50)
     assert (np.diff(g) > 0).all() and g[0] <= s.min() and g[-1] > s.max() and len(g) <= 52
+
+
+def test_threshold_grid_resolves_the_top_scores():
+    # 300 low-confidence boxes per frame at the 0.001 floor (as YOLO26 exports) and one item per frame,
+    # found with a high confidence 90% of the time: the grid must reach the 1 false-flag point.
+    from minespot.scoring import grid_top
+    from minespot.yolo_io import boxes_to_flags
+    rng = np.random.default_rng(0)
+    nf = 800
+    frames = pd.DataFrame({"frame_id": [f"f{i}" for i in range(nf)]})
+    cx, cy = rng.uniform(100, 1300, nf), rng.uniform(100, 1800, nf)
+    items = pd.DataFrame({"frame_id": frames.frame_id, "x1": cx - 80, "y1": cy - 80, "x2": cx + 80, "y2": cy + 80,
+                          "category": "PFM-1", "cx": cx, "cy": cy})
+    found = rng.random(nf) < 0.9
+    good = pd.DataFrame({"frame_id": frames.frame_id[found], "x1": cx[found] - 80, "y1": cy[found] - 80,
+                         "x2": cx[found] + 80, "y2": cy[found] + 80, "conf": rng.uniform(0.4, 0.95, found.sum())})
+    bx, by = rng.uniform(0, 1300, (nf, 300)), rng.uniform(0, 1800, (nf, 300))
+    low = pd.DataFrame({"frame_id": np.repeat(frames.frame_id.to_numpy(), 300), "x1": bx.ravel(), "y1": by.ravel(),
+                        "x2": bx.ravel() + 60, "y2": by.ravel() + 60,
+                        "conf": np.minimum(0.001 + rng.exponential(0.01, nf * 300), 0.3)})
+    preds = pd.concat([good, low], ignore_index=True)
+    top = grid_top(len(items), len(frames))
+    assert top == int(np.ceil(1.5 * (len(items) + 10 * len(frames))))
+    g = threshold_grid(preds.conf, 40, top=top)
+    assert (np.diff(g) > 0).all() and g[-1] > preds.conf.max() and len(g) <= 41
+    assert g[0] >= np.sort(preds.conf.to_numpy())[-top]                      # all within the top scores
+    c = curve(lambda t: boxes_to_flags(preds, t), g, items, frames, 176)
+    assert recall_at_fppi(c, 1.0) >= 0.85
+    assert len(threshold_grid(preds.conf, 40, top=10 ** 9)) <= 41            # a top above the count is all scores

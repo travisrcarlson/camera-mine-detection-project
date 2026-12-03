@@ -164,6 +164,31 @@ def assign_validation(frames: pd.DataFrame, fraction: float = 0.2, block: int = 
     return out
 
 
+def frame_lags(frames: pd.DataFrame, guard: int = 2) -> pd.DataFrame:
+    """A copy of ``frames`` with ``lag`` and ``near_eval``.
+
+    AMLID's test frames sit inside the training sequences, frames about 2 s apart. ``lag`` is, for a
+    validation or test frame, the distance in frame numbers to the nearest training frame of the same
+    sequence, and for a training frame the distance to the nearest validation or test frame (NaN where
+    the sequence holds none). ``near_eval`` marks training frames within ``guard`` of one; every blend of
+    a frame gets the same values.
+    """
+    out = frames.copy()
+    lag = np.full(len(out), np.nan)
+    for _, idx in out.groupby("sequence", sort=False).indices.items():
+        g = out.iloc[idx]
+        train = (g.split == "train").to_numpy()
+        num = g.frame_number.to_numpy(float)
+        sets = {True: np.unique(num[~train]), False: np.unique(num[train])}
+        for j, (is_train, n) in enumerate(zip(train, num)):
+            other = sets[bool(is_train)]
+            if len(other):
+                lag[idx[j]] = np.abs(other - n).min()
+    out["lag"] = lag
+    out["near_eval"] = (out.split == "train").to_numpy() & (lag <= guard)
+    return out
+
+
 def check_structure(frames: pd.DataFrame) -> dict:
     """Counts of images and base frames, blends per base frame and split overlaps."""
     by_base = frames.groupby("base_frame")

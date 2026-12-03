@@ -51,7 +51,7 @@ def test_encounters_join_short_gaps():
     frames = _frames(range(1, 15))
     items = pd.DataFrame({"frame_id": [f"v1-{i}" for i in (3, 4, 6, 10, 11)], "cx": 50.0, "cy": 50.0})
     e = encounters(items, frames, gap=2)
-    assert e.values.tolist() == [["v1", 3, 6], ["v1", 10, 11]]
+    assert e[["video", "start", "end"]].values.tolist() == [["v1", 3, 6], ["v1", 10, 11]]
 
 
 def test_false_stop_counted_without_item():
@@ -87,3 +87,36 @@ def test_operating_point_takes_a_flag_function():
     op = choose_operating_point(fn, frames, items, [{"threshold": 0.5, "k": 2, "n": 2}, {"threshold": 0.5, "k": 2, "n": 3}],
                                 1.0, cell_px=CELL)
     assert op["pd"] == 1.0 and calls == [0.5]                               # one call per threshold
+
+
+def test_stop_cell_is_the_tile_stride():
+    from minespot.vehicle.stoprule import cell_from_spec
+    assert cell_from_spec({"frame_tile_px": 768, "halo_min_px": 384}) == 384
+    assert cell_from_spec({"frame_tile_px": 352}) == 176
+
+
+def _boxes(rows):                                   # rows: (index, cx, cy, half side)
+    return pd.DataFrame([(f"v1-{i}", x - h, y - h, x + h, y + h, x, y) for i, x, y, h in rows],
+                        columns=["frame_id", "x1", "y1", "x2", "y2", "cx", "cy"])
+
+
+def test_encounters_follow_each_item():
+    from minespot.vehicle.stoprule import item_tracks
+    frames = _frames(range(1, 15))
+    a = [(i, 50 + 10 * (i - 3), 50, 10) for i in range(3, 8)]              # drifts right, frames 3-7
+    b = [(i, 450, 350, 10) for i in range(4, 7)]                            # far away, frames 4-6
+    a2 = [(i, 300, 60, 10) for i in (12, 13)]                               # a later encounter
+    items = _boxes(a + b + a2)
+    t = item_tracks(items, frames)
+    assert t.groupby("track").size().sort_values().tolist() == [2, 3, 5]
+    e = encounters(items, frames)
+    assert list(e.columns) == ["video", "track", "start", "end"]
+    assert sorted(e[["start", "end"]].values.tolist()) == [[3, 7], [4, 6], [12, 13]]
+
+
+def test_detection_counted_per_item():
+    frames = _frames(range(1, 15))
+    items = _boxes([(i, 50, 50, 10) for i in range(3, 9)] + [(i, 450, 350, 10) for i in range(3, 9)])
+    stops = stop_events(_flags([(i, 52, 50, 0.9) for i in (4, 5)]), frames, CELL, 0.5, 2, 2)   # only near the first
+    m = vehicle_metrics(stops, encounters(items, frames), items, frames, CELL)
+    assert (m["encounters"], m["detected"], m["pd"]) == (2, 1, 0.5) and m["false_stops"] == 0
