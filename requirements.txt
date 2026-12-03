@@ -1,0 +1,11 @@
+# The system's libraries, all used in P1 to P6. In Colab, keep Colab's own PyTorch:
+# install the rest with `pip install -r requirements.txt --no-deps` only if one is missing.
+torch>=2.7          # CUDA 12.8 builds or later support the RTX PRO 6000 Blackwell (sm_120)
+numpy==2.5.3
+pandas==3.0.5
+scipy==1.18.1
+scikit-learn==1.9.1
+pillow==12.3.0
+matplotlib==3.11.2
+openai==3.63.0
+pytest==9.1.1
