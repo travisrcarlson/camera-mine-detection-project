@@ -27,11 +27,12 @@ def _centres(items: pd.DataFrame):
 
 
 def _match(fx, fy, fs, cx, cy, r):
-    hit = np.zeros(len(cx), dtype=bool)
+    """(hit per item, false flags, hit per flag in the flags' own order)."""
+    hit, flag_hit = np.zeros(len(cx), dtype=bool), np.zeros(len(fx), dtype=bool)
     if len(fx) == 0:
-        return hit, 0
+        return hit, 0, flag_hit
     if len(cx) == 0:
-        return hit, len(fx)
+        return hit, len(fx), flag_hit
     order = np.argsort(-np.asarray(fs, float), kind="stable")
     d = np.hypot(fx[order][:, None] - cx[None, :], fy[order][:, None] - cy[None, :])
     within, false = d <= r[None, :], 0
@@ -39,16 +40,18 @@ def _match(fx, fy, fs, cx, cy, r):
         cand = np.flatnonzero(within[k] & ~hit)
         if len(cand):
             hit[cand[np.argmin(d[k, cand])]] = True
+            flag_hit[order[k]] = True
         else:
             false += 1
-    return hit, false
+    return hit, false, flag_hit
 
 
 def match_frame(flags: pd.DataFrame, items: pd.DataFrame, min_px: float):
     """(hit per item, number of false flags) for one frame."""
     cx, cy = _centres(items)
-    return _match(flags.x.to_numpy(float), flags.y.to_numpy(float), flags.score.to_numpy(float), cx, cy,
-                  halo_radius(items, min_px))
+    hit, false, _ = _match(flags.x.to_numpy(float), flags.y.to_numpy(float), flags.score.to_numpy(float), cx, cy,
+                           halo_radius(items, min_px))
+    return hit, false
 
 
 class _Truth:
@@ -73,7 +76,7 @@ class _Truth:
             if g is None:
                 hit, false = np.zeros(len(cx), dtype=bool), 0
             else:
-                hit, false = _match(g.x.to_numpy(float), g.y.to_numpy(float), g.score.to_numpy(float), cx, cy, r)
+                hit, false, _ = _match(g.x.to_numpy(float), g.y.to_numpy(float), g.score.to_numpy(float), cx, cy, r)
             row = {"frame_id": fid, "frames": 1, "items": len(cx), "hits": int(hit.sum()), "false_flags": int(false)}
             for c in self.cats:
                 m = cat == c
@@ -86,6 +89,18 @@ class _Truth:
 def evaluate(flags: pd.DataFrame, items: pd.DataFrame, frames: pd.DataFrame, min_px: float) -> pd.DataFrame:
     """Per frame of ``frames``: frames (1), items, hits, false_flags, and items_<category>, hits_<category>."""
     return _Truth(items, frames, min_px).evaluate(flags)
+
+
+def flag_outcomes(flags: pd.DataFrame, items: pd.DataFrame, frames: pd.DataFrame, min_px: float) -> pd.DataFrame:
+    """A copy of ``flags`` with ``hit``: whether each flag found an item under the same matching."""
+    truth, out = _Truth(items, frames, min_px), flags.copy()
+    out["hit"] = False
+    for fid, g in flags.groupby("frame_id", sort=False):
+        cx, cy, r, _ = truth.by_frame.get(fid, truth.empty)
+        _, _, flag_hit = _match(g.x.to_numpy(float), g.y.to_numpy(float), g.score.to_numpy(float), cx, cy, r)
+        out.loc[g.index, "hit"] = flag_hit
+    out["hit"] = out["hit"].astype(bool)
+    return out
 
 
 def curve(flag_fn, thresholds, items: pd.DataFrame, frames: pd.DataFrame, min_px: float) -> pd.DataFrame:
