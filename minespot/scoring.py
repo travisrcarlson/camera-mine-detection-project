@@ -1,0 +1,124 @@
+"""One measure for both systems: point flags against items, with a halo around each item.
+
+Every detection is a point flag (a box's centre or a flag's centre). Flags are taken in falling
+order of score; each goes to the nearest item not yet found whose halo it falls in, so an item
+counts once and every other flag is a false flag. The halo is 1.5 times the item box's
+half-diagonal, and never less than ``min_px`` (the dataset's tile stride), fixed before results.
+Recall is found items over items; FPPI is false flags per image.
+"""
+import math
+
+import numpy as np
+import pandas as pd
+
+EVAL_COLUMNS = ["frame_id", "frames", "items", "hits", "false_flags"]
+
+
+def halo_radius(items: pd.DataFrame, min_px: float) -> np.ndarray:
+    half_diag = np.hypot(items.x2.to_numpy(float) - items.x1.to_numpy(float),
+                         items.y2.to_numpy(float) - items.y1.to_numpy(float)) / 2
+    return np.maximum(1.5 * half_diag, float(min_px))
+
+
+def _centres(items: pd.DataFrame):
+    if "cx" in items and "cy" in items:
+        return items.cx.to_numpy(float), items.cy.to_numpy(float)
+    return (items.x1.to_numpy(float) + items.x2.to_numpy(float)) / 2, (items.y1.to_numpy(float) + items.y2.to_numpy(float)) / 2
+
+
+def _match(fx, fy, fs, cx, cy, r):
+    hit = np.zeros(len(cx), dtype=bool)
+    if len(fx) == 0:
+        return hit, 0
+    if len(cx) == 0:
+        return hit, len(fx)
+    order = np.argsort(-np.asarray(fs, float), kind="stable")
+    d = np.hypot(fx[order][:, None] - cx[None, :], fy[order][:, None] - cy[None, :])
+    within, false = d <= r[None, :], 0
+    for k in range(len(order)):
+        cand = np.flatnonzero(within[k] & ~hit)
+        if len(cand):
+            hit[cand[np.argmin(d[k, cand])]] = True
+        else:
+            false += 1
+    return hit, false
+
+
+def match_frame(flags: pd.DataFrame, items: pd.DataFrame, min_px: float):
+    """(hit per item, number of false flags) for one frame."""
+    cx, cy = _centres(items)
+    return _match(flags.x.to_numpy(float), flags.y.to_numpy(float), flags.score.to_numpy(float), cx, cy,
+                  halo_radius(items, min_px))
+
+
+class _Truth:
+    """Items of each frame as arrays, prepared once for many sets of flags."""
+
+    def __init__(self, items: pd.DataFrame, frames: pd.DataFrame, min_px: float):
+        self.frame_ids = frames.frame_id.tolist()
+        self.cats = sorted(items.category.unique()) if "category" in items and len(items) else []
+        self.by_frame = {}
+        for fid, g in items.groupby("frame_id", sort=False):
+            cx, cy = _centres(g)
+            cat = g.category.to_numpy() if "category" in g else np.array([], dtype=object)
+            self.by_frame[fid] = (cx, cy, halo_radius(g, min_px), cat)
+        self.empty = (np.empty(0), np.empty(0), np.empty(0), np.array([], dtype=object))
+
+    def evaluate(self, flags: pd.DataFrame) -> pd.DataFrame:
+        groups = {fid: g for fid, g in flags.groupby("frame_id", sort=False)} if len(flags) else {}
+        rows = []
+        for fid in self.frame_ids:
+            cx, cy, r, cat = self.by_frame.get(fid, self.empty)
+            g = groups.get(fid)
+            if g is None:
+                hit, false = np.zeros(len(cx), dtype=bool), 0
+            else:
+                hit, false = _match(g.x.to_numpy(float), g.y.to_numpy(float), g.score.to_numpy(float), cx, cy, r)
+            row = {"frame_id": fid, "frames": 1, "items": len(cx), "hits": int(hit.sum()), "false_flags": int(false)}
+            for c in self.cats:
+                m = cat == c
+                row[f"items_{c}"], row[f"hits_{c}"] = int(m.sum()), int(hit[m].sum())
+            rows.append(row)
+        cols = EVAL_COLUMNS + [f"{k}_{c}" for c in self.cats for k in ("items", "hits")]
+        return pd.DataFrame(rows, columns=cols)
+
+
+def evaluate(flags: pd.DataFrame, items: pd.DataFrame, frames: pd.DataFrame, min_px: float) -> pd.DataFrame:
+    """Per frame of ``frames``: frames (1), items, hits, false_flags, and items_<category>, hits_<category>."""
+    return _Truth(items, frames, min_px).evaluate(flags)
+
+
+def curve(flag_fn, thresholds, items: pd.DataFrame, frames: pd.DataFrame, min_px: float) -> pd.DataFrame:
+    """Recall and false flags per image at each threshold; ``flag_fn(t)`` returns the flags at t."""
+    truth, rows = _Truth(items, frames, min_px), []
+    for t in thresholds:
+        ev = truth.evaluate(flag_fn(t))
+        n_items = ev["items"].sum()
+        rows.append({"threshold": float(t), "recall": ev.hits.sum() / n_items if n_items else float("nan"),
+                     "fppi": ev.false_flags.sum() / len(ev) if len(ev) else float("nan")})
+    return pd.DataFrame(rows, columns=["threshold", "recall", "fppi"])
+
+
+def recall_at_fppi(curve_df: pd.DataFrame, target: float) -> float:
+    """Highest recall with FPPI at or below ``target``; 0 if only "no flags" meets it; NaN with no items."""
+    if curve_df.recall.isna().all():
+        return float("nan")
+    ok = curve_df[curve_df.fppi <= target]
+    return float(ok.recall.max()) if len(ok) else 0.0
+
+
+def threshold_for_fppi(curve_df: pd.DataFrame, target: float) -> float:
+    """The threshold with the highest recall at FPPI <= target (then lower FPPI, then higher threshold);
+    infinity, meaning no flags, when no threshold meets the target."""
+    ok = curve_df[(curve_df.fppi <= target) & curve_df.recall.notna()]
+    if ok.empty:
+        return math.inf
+    best = ok.sort_values(["recall", "fppi", "threshold"], ascending=[False, True, False]).iloc[0]
+    return float(best.threshold)
+
+
+def threshold_grid(scores, n: int = 200) -> np.ndarray:
+    """Up to n + 1 increasing thresholds at the quantiles of ``scores``, ending above the highest score."""
+    s = np.asarray(scores, float)
+    q = np.unique(np.quantile(s, np.linspace(0, 1, n)))
+    return np.append(q, np.nextafter(s.max(), np.inf))
