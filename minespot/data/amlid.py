@@ -34,6 +34,7 @@ ARCHIVE_URL = "https://zenodo.org/api/records/18001447/files/landmine_final%20-%
 SEASONS = {"Jan": "January", "May": "May"}
 TIMES = {"Morning": "post-sunrise", "Noon": "noon", "Afternoon": "pre-sunset"}
 ALTITUDES = {"5m": 5, "10m": 10, "15m": 15, "20m": 20}
+ALTITUDE_BANDS = {5: "5-10 m", 10: "5-10 m", 15: "15-20 m", 20: "15-20 m"}
 BLENDS = tuple(range(0, 101, 10))
 CATEGORIES = {"ap_metal": "AP-metal", "ap_plastic": "AP-plastic", "at_metal": "AT-metal", "at_plastic": "AT-plastic"}
 FRAME_COLUMNS = ["frame_id", "split", "season", "time", "altitude", "blend", "sequence", "frame_number",
@@ -171,3 +172,31 @@ def check_structure(frames: pd.DataFrame) -> dict:
             "duplicate_images": int((images - blends).sum()),
             "base_frames_by_split": {str(k): int(v) for k, v in frames.groupby("split").base_frame.nunique().items()},
             "base_frames_in_two_splits": int((by_base.split.nunique() > 1).sum())}
+
+
+def altitude_from_size(frames: pd.DataFrame, items: pd.DataFrame, reference=None) -> pd.DataFrame:
+    """The altitude a frame's item sizes imply, for frames whose folders carry no altitude.
+
+    Per base frame, at the 0% blend: n_at and at_median, the median longer side of its anti-tank
+    items in pixels; altitude_inferred, the altitude whose reference size is nearest on a log
+    scale; and band_inferred (ALTITUDE_BANDS). ``reference`` ({altitude: pixels}) defaults to the
+    median of at_median over the frames that carry an altitude (the published test split). Frames
+    without anti-tank items get no inferred altitude.
+    """
+    f0 = frames[frames.blend == 0][["frame_id", "base_frame", "split", "altitude"]]
+    at = items[items.category.str.startswith("AT")].merge(f0[["frame_id", "base_frame"]], on="frame_id")
+    per = (at.assign(side=np.maximum(at.x2 - at.x1, at.y2 - at.y1))
+             .groupby("base_frame").side.agg(n_at="size", at_median="median"))
+    out = f0.drop(columns="frame_id").set_index("base_frame").join(per)
+    out["n_at"] = out.n_at.fillna(0).astype(int)
+    if reference is None:
+        known = out[out.altitude.notna() & out.at_median.notna()]
+        reference = {int(k): float(v) for k, v in known.groupby("altitude").at_median.median().items()}
+    alts = sorted(reference)
+    logs = np.log([reference[a] for a in alts])
+    out["altitude_inferred"] = pd.array(
+        [alts[int(np.argmin(np.abs(np.log(s) - logs)))] if pd.notna(s) else pd.NA for s in out.at_median],
+        dtype="Int64")
+    out["band_inferred"] = out.altitude_inferred.map(ALTITUDE_BANDS)
+    return out.reset_index()[["base_frame", "split", "altitude", "n_at", "at_median", "altitude_inferred",
+                              "band_inferred"]]

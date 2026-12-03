@@ -137,3 +137,23 @@ def test_find_amlid_root(tmp_path):
     assert find_amlid_root(top) == top
     with pytest.raises(FileNotFoundError):
         find_amlid_root(top / "Jan")
+
+
+def test_altitude_from_size_recovers_altitude():
+    from minespot.data.amlid import altitude_from_size
+    spec = {"A": ("test", 5, 40), "B": ("test", 10, 24), "C": ("test", 15, 19), "D": ("test", 20, 15),
+            "E": ("train", None, 23), "F": ("train", None, None)}
+    frames = pd.DataFrame([{"frame_id": f"{k}.jpg", "base_frame": k, "blend": 0, "split": s, "altitude": a}
+                           for k, (s, a, _) in spec.items()])
+    frames["altitude"] = frames["altitude"].astype("Int64")
+    rows = []
+    for k, (_, _, side) in spec.items():
+        if side:
+            rows += [{"frame_id": f"{k}.jpg", "x1": 0, "y1": 0, "x2": side + d, "y2": 5, "category": "AT-plastic"}
+                     for d in (-1, 0, 1)]
+        rows.append({"frame_id": f"{k}.jpg", "x1": 0, "y1": 0, "x2": 6, "y2": 6, "category": "AP-metal"})
+    out = altitude_from_size(frames, pd.DataFrame(rows)).set_index("base_frame")
+    assert out.loc[["A", "B", "C", "D", "E"], "altitude_inferred"].tolist() == [5, 10, 15, 20, 10]
+    assert out.loc[["A", "C", "E"], "band_inferred"].tolist() == ["5-10 m", "15-20 m", "5-10 m"]
+    assert out.loc["A", "at_median"] == 40 and out.loc["E", "n_at"] == 3
+    assert pd.isna(out.loc["F", "altitude_inferred"]) and pd.isna(out.loc["F", "band_inferred"])
