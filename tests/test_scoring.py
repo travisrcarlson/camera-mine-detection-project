@@ -110,3 +110,22 @@ def test_threshold_grid_resolves_the_top_scores():
     c = curve(lambda t: boxes_to_flags(preds, t), g, items, frames, 176)
     assert recall_at_fppi(c, 1.0) >= 0.85
     assert len(threshold_grid(preds.conf, 40, top=10 ** 9)) <= 41            # a top above the count is all scores
+
+
+def test_refine_top_adds_the_highest_scores_to_a_coarse_grid():
+    # A coarse grid that jumps from 0.9 to the highest score (0.99). The refined grid keeps every coarse
+    # threshold and adds the three highest scores and the three quantiles (0, 0.5, 1) of the scores at or
+    # above the grid's fourth-highest step, 0.5: their median is 0.85 (0.8 and 0.9 averaged).
+    from minespot.scoring import refine_top
+    s = [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 0.95, 0.97, 0.99]
+    above = np.nextafter(0.99, np.inf)
+    r = refine_top(s, np.array([0.1, 0.5, 0.9, 0.99, above]), n_top=3, n_region=3)
+    assert r.tolist() == pytest.approx([0.1, 0.5, 0.85, 0.9, 0.95, 0.97, 0.99, above], abs=1e-12)
+
+
+def test_refine_top_on_a_grid_shorter_than_its_step():
+    # Scores tied at the top (the drone-trained CNN gives exactly 1.0 to many SULAND tiles) can leave a
+    # grid of two thresholds; refining it must not fail, and adds nothing new.
+    from minespot.scoring import refine_top
+    above = np.nextafter(1.0, np.inf)
+    assert refine_top([1.0, 1.0, 1.0], np.array([1.0, above])).tolist() == [1.0, above]

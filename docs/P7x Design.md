@@ -124,7 +124,7 @@ One pipeline, two uses:
 ### The vehicle use: stop rule
 - Each SULAND sequence is played in frame order (frames ordered by the index in the file name, with uneven gaps checked).
 - **Rule:** STOP when a flag above the threshold falls in the same coarse image cell in at least k of the last n frames. No language model: in P6 an agent's run took about 37 seconds on average (42 runs in 26 minutes), and a stop has to be immediate and the same every time ([[P6 Design of Autonomous and Semi-Autonomous Agentic Workflows]]). The same rule runs on YOLO26's per-frame outputs, so only the per-frame scorer differs.
-- **Operating point** (Travis, 2026-12-02; `P7x interview.md`, question 14): threshold, k and n chosen on the Italian validation sequences only, then frozen for every test: the highest detection rate with at most 1 false stop per 1,000 frames, about one every three minutes at 6 frames per second. The full trade-off curve is reported as well.
+- **Operating point** (Travis, 2026-12-02; `P7x interview.md`, question 14): threshold, k and n chosen on the Italian validation sequences only, then frozen for every test: the highest detection rate with at most 1 false stop per 1,000 frames, about one every three minutes at 6 frames per second. The full trade-off curve is reported as well. The threshold grid is refined near the top scores (Travis, 2026-12-09, question 29): the first run's grid, 40 quantiles of all validation scores, left no threshold between the 873rd-highest validation tile and the highest.
 - **Stop log:** each STOP with its frame, cell and score, for review after the drive.
 
 ### The comparison: YOLO26

@@ -37,7 +37,8 @@ performance.
    register and a sign-off sheet.
 6. **Vehicle use.** The STOP rule (k of the last n frames, per coarse image cell of one tile stride),
    with its operating point chosen on the Italian validation sequences at no more than 1 false stop per
-   1,000 frames. Detection is counted per item encounter, items being linked from frame to frame.
+   1,000 frames, from thresholds refined among the highest scores. Detection is counted per item
+   encounter, items being linked from frame to frame.
 
 A baseline floor (logistic regression and boosted trees on simple tile features), a class-conditional
 GAN for extra anti-personnel tiles, and RGB, 20% and thermal inputs complete the comparisons.

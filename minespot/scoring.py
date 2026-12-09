@@ -147,3 +147,20 @@ def threshold_grid(scores, n: int = 200, top: int | None = None) -> np.ndarray:
         s = np.partition(s, len(s) - top)[len(s) - top:]
     q = np.unique(np.quantile(s, np.linspace(0, 1, n)))
     return np.append(q, np.nextafter(s.max(), np.inf))
+
+
+def refine_top(scores, grid, n_top: int = 80, n_region: int = 120, from_step: int = 4) -> np.ndarray:
+    """``grid`` with thresholds added among the highest scores: every distinct value of the ``n_top``
+    highest scores and ``n_region`` quantiles of the scores at or above the grid's ``from_step``-th highest
+    threshold. A cap of a few false stops per 1,000 frames is met there, between steps that a quantile grid
+    of all scores leaves far apart (notebook 07's first run: from the 873rd-highest validation tile to the
+    highest)."""
+    g = np.asarray(grid, float)
+    s = np.asarray(scores, float)
+    if not len(s) or not len(g):
+        return g
+    region = s[s >= g[max(len(g) - from_step, 0)]]
+    parts = [g, np.sort(s)[::-1][:n_top]]
+    if len(region):
+        parts.append(np.quantile(region, np.linspace(0, 1, n_region)))
+    return np.unique(np.concatenate(parts))

@@ -7,7 +7,10 @@
 # immediate and the same every time. Threshold, k and n are chosen on the Italian validation
 # sequences only, for the highest detection rate with at most 1 false stop per 1,000 frames (about
 # one every three minutes at 6 frames per second), then frozen for every test: Italy's test
-# sequences, the US sequences, and the drone-trained model on the same video.
+# sequences, the US sequences, and the drone-trained model on the same video. The thresholds tried
+# are 40 quantiles of the validation scores, refined among the highest scores (every distinct value
+# of the 80 highest, and 120 quantiles from the grid's fourth-highest step), where such a cap is met:
+# the first run's grid had no threshold between the 873rd-highest validation tile and the highest.
 #
 # Outputs (in `vehicle/`): the trade-off tables and figures, the results, and the stop logs.
 
@@ -36,7 +39,7 @@ from minespot import plots
 from minespot.experiments import CONFIGS
 from minespot.flags import flags_for_frames
 from minespot.pipeline import Runner, load_scores, run_name, save_json, score_path
-from minespot.scoring import grid_top, threshold_grid
+from minespot.scoring import grid_top, refine_top, threshold_grid
 from minespot.vehicle.stoprule import cell_from_spec, choose_operating_point, encounters, stop_events, vehicle_metrics
 from minespot.yolo_io import boxes_to_flags, default_head, prediction_files, read_predictions
 
@@ -47,6 +50,7 @@ VEH = OUT / "vehicle"
 VEH.mkdir(exist_ok=True)
 SEEDS = (0, 1) if SMOKE else (0, 1, 2)
 NTH = 8 if SMOKE else 40
+TOP_N, REGION_N = (8, 12) if SMOKE else (80, 120)   # thresholds added among the highest scores
 KN = [(k, n) for n in (3, 5, 8) for k in (1, 2, 3) if k <= n]
 SETS = {"val": FRAMES[FRAMES.split == "val"], "suland-ita": FRAMES[FRAMES.split == "test"],
         "suland-usa": FRAMES[FRAMES.split == "usa"]}
@@ -65,7 +69,8 @@ def tile_scorer(run, names):
         p = score_path(OUT, run, name)
         if p.exists():
             s = load_scores(p)
-            out[key] = ((lambda t, s=s: flags_for_frames(s, t)), threshold_grid(s.score, NTH, top=TOPS[key]))
+            out[key] = ((lambda t, s=s: flags_for_frames(s, t)),
+                        refine_top(s.score, threshold_grid(s.score, NTH, top=TOPS[key]), TOP_N, REGION_N))
     return out
 
 
@@ -89,7 +94,8 @@ for path in prediction_files(YOLO_DIR):                 # the default head only 
         if names is None:
             continue
         SCORERS[(f"{model}, Italy-trained", int(seed))] = {
-            key: ((lambda t, g=g: boxes_to_flags(g, t)), threshold_grid(g.conf, NTH, top=TOPS[key]))
+            key: ((lambda t, g=g: boxes_to_flags(g, t)),
+                  refine_top(g.conf, threshold_grid(g.conf, NTH, top=TOPS[key]), TOP_N, REGION_N))
             for key, g in ((k, q[q.test_set == v]) for k, v in names.items()) if len(g)}
 SCORERS = {k: v for k, v in SCORERS.items() if "val" in v}
 print(len(SCORERS), "scorers:", sorted({k[0] for k in SCORERS}))

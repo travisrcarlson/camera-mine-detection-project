@@ -120,3 +120,22 @@ def test_detection_counted_per_item():
     stops = stop_events(_flags([(i, 52, 50, 0.9) for i in (4, 5)]), frames, CELL, 0.5, 2, 2)   # only near the first
     m = vehicle_metrics(stops, encounters(items, frames), items, frames, CELL)
     assert (m["encounters"], m["detected"], m["pd"]) == (2, 1, 0.5) and m["false_stops"] == 0
+
+
+def test_refined_grid_finds_a_point_the_coarse_grid_misses():
+    # 1,000 frames: noise in one cell at 0.1 for 300 frames, an item flagged at 0.7 for six frames, and one
+    # false burst at 0.99. A 4-step quantile grid goes from 0.1 (hundreds of false stops) straight to 0.99
+    # (one false stop, the item missed); the refined grid adds 0.7, where the item is stopped for with the
+    # same single false stop, within the cap of 1 per 1,000 frames.
+    from minespot.scoring import refine_top, threshold_grid
+    frames = _frames(range(1, 1001))
+    items = pd.DataFrame({"frame_id": [f"v1-{i}" for i in range(100, 106)], "cx": 50.0, "cy": 50.0})
+    flags = _flags([(i, 450, 350, 0.1) for i in range(300, 600)] + [(i, 50, 50, 0.7) for i in range(100, 106)]
+                   + [(i, 450, 350, 0.99) for i in (700, 701)])
+    coarse = threshold_grid(flags.score, n=4)
+    rows = lambda ths: [{"threshold": t, "k": 2, "n": 2} for t in ths]
+    before = choose_operating_point(flags, frames, items, rows(coarse), max_false_per_1000=1.0, cell_px=CELL)
+    after = choose_operating_point(flags, frames, items, rows(refine_top(flags.score, coarse)), max_false_per_1000=1.0,
+                                   cell_px=CELL)
+    assert before["pd"] == 0.0
+    assert after["threshold"] == 0.7 and after["pd"] == 1.0 and after["false_per_1000"] == 1.0 and after["meets_cap"]
