@@ -104,10 +104,17 @@ after a disconnect.
   run and head); in Colab its notebook 02 writes them to Drive's `outputs/yolo/`, which notebooks 05 and
   07 read. Elsewhere, put them in `outputs/yolo/` before those notebooks.
 
+**Environments.** `requirements.txt` is `pip freeze` of the Colab runtime that ran notebook 07 on
+2026-12-10 (Python 3.13.18, CPU), the image the Colab notebooks ran in; Colab's GPU runtimes carry its CUDA
+build of PyTorch, and the GPU runs recorded only the GPU's name. In Colab the notebooks use Colab's own
+packages. `requirements-local.txt` is `pip freeze` of the environment on Travis's computer that ran
+notebook 06 (Windows, Python 3.13.5); install that one outside Colab, since the first names packages only
+Colab has.
+
 ### Locally, and the smoke runs
 
 ```bash
-python -m pip install -r requirements.txt     # Python 3.13 was used
+python -m pip install -r requirements-local.txt   # the environment that ran notebook 06 (Python 3.13.5)
 python -m pytest -q                            # the package's tests
 SMOKE=1 python tools/run_smoke.py              # every notebook on a few real frames, one epoch, on CPU
 python tools/build_notebooks.py                # rebuild notebooks/*.ipynb from notebooks/src/*.py
