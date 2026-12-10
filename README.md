@@ -17,7 +17,24 @@ Neither use ever says that ground is clear or safe. A flag is indirect evidence 
 it, and the absence of flags is not evidence of absence. Scores on these public datasets are not field
 performance.
 
+## The earlier projects in this one
+
+All six earlier projects of the capstone contribute; P4, P6 and P2 shape the system most (the paper's
+Integration Rationale). The code here is written for this project; what each earlier project gives is a
+method, a check or a lesson.
+
+| Project | Udacity title | What 7x takes | Where it is here |
+|---|---|---|---|
+| P1 | AI Programming Foundations Project | Checked data: checksums, manifests and counts before any model | `minespot/data/checks.py`; `01_data_checks` |
+| P2 | Conduct a Statistical Analysis Using Python | Comparisons, tests and intervals fixed before the runs | `minespot/stats.py`; `05_evaluate` |
+| P3 | Applied Machine Learning: Model Design, Training, and Performance Evaluation | The baseline floor, baseline-first practice and group splits | `minespot/baseline.py`; `03_baseline` |
+| P4 | Deep Learning Systems | The tile classifier: a CNN written in full in PyTorch, its training practice, resampled intervals and the near-duplicate check | `minespot/model.py`, `minespot/train.py`; `02_train` |
+| P5 | Generative AI Applications | The GAN for rare anti-personnel tiles, and the check that a classifier can tell generated tiles from real ones | `minespot/gan.py`; `04_gan` |
+| P6 | Design of Autonomous and Semi-Autonomous Agentic Workflows | The agent, its tools, the evidence register, the coded veto and the sign-off sheet; and where an agent does not belong, so the vehicle runs a coded rule | `minespot/survey/`; `06_survey` |
+
 ## How it works
+
+Figure 1 of the paper, [`figures/architecture.png`](figures/architecture.png), shows the pipeline and its two uses.
 
 1. **Tiles.** Each frame is cut into overlapping square tiles (stride half a tile), sized from the
    items' measured boxes. A tile is positive when an item's centre falls in its central half; tiles that
