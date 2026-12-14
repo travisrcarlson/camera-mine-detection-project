@@ -140,6 +140,14 @@ and reference answers from the rules. Its numbers mean nothing; it shows that th
   at revision `36f054cd593804decac44666a7c721b2106b7cff`; CC BY 4.0. Ground-level video frames of PFM-1
   and PMA-2 surrogates; Italy for training, validation and testing, the US sequences as the shifted test.
 
+Downloads are checked by size and checksum. After a passing failure (a server error, a refusal for too many
+requests, a dropped or timed-out connection) they wait and try again, up to five times over about 12 minutes,
+resuming where they stopped. SULAND's 16.7 GB image archive is copied first from a cache folder when one holds
+it: `MINESPOT_CACHE` if set, else `camera-mine-detection/cache/` on Drive in Colab; Hugging Face is the fallback,
+and so is a cached copy that fails its SHA-256 check. On 2026-12-07 Hugging Face answered "502 Bad Gateway"
+partway through notebook 03's download, so notebook 03 and the comparison's notebook 02 read a checked copy
+from Drive's cache: the same archive, by its SHA-256.
+
 The datasets, tiles and checkpoints are not in this repository.
 
 ## The comparison: YOLO26
