@@ -1,0 +1,1 @@
+Line chart, AMLID test frames, own CNN by blend (seed 0). Recall (0 to 1) against false flags per image on a log scale, one line per system, with reference lines at 0.1 and 1 false flags per image. RGB (0%): recall 0.83 at up to 1 false flag per image; 20% thermal: recall 0.81 at up to 1 false flag per image; thermal (100%): recall 0.36 at up to 1 false flag per image.

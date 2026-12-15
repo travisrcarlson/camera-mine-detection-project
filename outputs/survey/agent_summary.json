@@ -1,0 +1,35 @@
+{
+  "model": "gpt-6-luna",
+  "flights": 36,
+  "runs": 108,
+  "agent_overall": {
+    "flight_id": "overall",
+    "runs": 108,
+    "next_step_agree": 0.2222222222222222,
+    "next_step_under": 0,
+    "flag_decisions": 216,
+    "flag_agree": 0.3333333333333333,
+    "flag_under": 144,
+    "flag_over": 0
+  },
+  "rules_overall": {
+    "flight_id": "overall",
+    "runs": 36,
+    "next_step_agree": 0.2222222222222222,
+    "next_step_under": 0,
+    "flag_decisions": 72,
+    "flag_agree": 0.3333333333333333,
+    "flag_under": 48,
+    "flag_over": 0
+  },
+  "flights_with_identical_runs": 36,
+  "fallbacks": 0,
+  "vetoes": 0,
+  "groups_named": 4984,
+  "tokens": {
+    "input_tokens": 4820057,
+    "output_tokens": 555216,
+    "reasoning_tokens": 75741
+  },
+  "seconds": 3081.39
+}

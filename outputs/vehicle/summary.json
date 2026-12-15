@@ -1,0 +1,122 @@
+{
+  "cell_px": 384,
+  "operating_points": {
+    "own CNN, Italy-trained seed 0": {
+      "threshold": 0.9998870000000001,
+      "k": 1,
+      "n": 3,
+      "cell_px": "384",
+      "pd": 0.0,
+      "false_per_1000": 0.0,
+      "meets_cap": true
+    },
+    "own CNN, drone-trained, as filmed seed 0": {
+      "threshold": 1.0000000000000002,
+      "k": 1,
+      "n": 3,
+      "cell_px": "384",
+      "pd": 0.0,
+      "false_per_1000": 0.0,
+      "meets_cap": true
+    },
+    "own CNN, drone-trained, rescaled seed 0": {
+      "threshold": 1.0000000000000002,
+      "k": 1,
+      "n": 3,
+      "cell_px": "384",
+      "pd": 0.0,
+      "false_per_1000": 0.0,
+      "meets_cap": true
+    },
+    "own CNN, Italy-trained seed 1": {
+      "threshold": 0.95410776,
+      "k": 3,
+      "n": 5,
+      "cell_px": "384",
+      "pd": 0.10101010101010101,
+      "false_per_1000": 0.7052186177715092,
+      "meets_cap": true
+    },
+    "own CNN, drone-trained, as filmed seed 1": {
+      "threshold": 1.0000000000000002,
+      "k": 1,
+      "n": 3,
+      "cell_px": "384",
+      "pd": 0.0,
+      "false_per_1000": 0.0,
+      "meets_cap": true
+    },
+    "own CNN, drone-trained, rescaled seed 1": {
+      "threshold": 1.0000000000000002,
+      "k": 1,
+      "n": 3,
+      "cell_px": "384",
+      "pd": 0.0,
+      "false_per_1000": 0.0,
+      "meets_cap": true
+    },
+    "own CNN, Italy-trained seed 2": {
+      "threshold": 0.9958352,
+      "k": 1,
+      "n": 3,
+      "cell_px": "384",
+      "pd": 0.10101010101010101,
+      "false_per_1000": 0.3526093088857546,
+      "meets_cap": true
+    },
+    "own CNN, drone-trained, as filmed seed 2": {
+      "threshold": 1.0000000000000002,
+      "k": 1,
+      "n": 3,
+      "cell_px": "384",
+      "pd": 0.0,
+      "false_per_1000": 0.0,
+      "meets_cap": true
+    },
+    "own CNN, drone-trained, rescaled seed 2": {
+      "threshold": 1.0000000000000002,
+      "k": 1,
+      "n": 3,
+      "cell_px": "384",
+      "pd": 0.0,
+      "false_per_1000": 0.0,
+      "meets_cap": true
+    },
+    "yolo26s-2cls, Italy-trained seed 42": {
+      "threshold": 0.5993026923076922,
+      "k": 2,
+      "n": 3,
+      "cell_px": "384",
+      "pd": 0.47474747474747475,
+      "false_per_1000": 0.3526093088857546,
+      "meets_cap": true
+    },
+    "yolo26s, Italy-trained seed 0": {
+      "threshold": 0.6824683846153845,
+      "k": 1,
+      "n": 3,
+      "cell_px": "384",
+      "pd": 0.4444444444444444,
+      "false_per_1000": 0.0,
+      "meets_cap": true
+    },
+    "yolo26s, Italy-trained seed 1": {
+      "threshold": 0.6254842307692307,
+      "k": 1,
+      "n": 3,
+      "cell_px": "384",
+      "pd": 0.4444444444444444,
+      "false_per_1000": 0.3526093088857546,
+      "meets_cap": true
+    },
+    "yolo26s, Italy-trained seed 2": {
+      "threshold": 0.651007,
+      "k": 1,
+      "n": 3,
+      "cell_px": "384",
+      "pd": 0.47474747474747475,
+      "false_per_1000": 0.0,
+      "meets_cap": true
+    }
+  }
+}

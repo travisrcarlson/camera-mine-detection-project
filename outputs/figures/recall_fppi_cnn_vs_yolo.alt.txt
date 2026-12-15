@@ -1,0 +1,1 @@
+Line chart, AMLID test frames, RGB: own CNN and YOLO26 (seed 0). Recall (0 to 1) against false flags per image on a log scale, one line per system, with reference lines at 0.1 and 1 false flags per image. own CNN: recall 0.83 at up to 1 false flag per image; yolo26s: recall 0.98 at up to 1 false flag per image.

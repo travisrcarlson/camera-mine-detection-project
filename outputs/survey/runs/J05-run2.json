@@ -1,0 +1,412 @@
+{
+ "flight_id": "J05",
+ "run": 2,
+ "model": "gpt-6-luna",
+ "reasoning_effort": "medium",
+ "proposal": {
+  "flight_id": "J05",
+  "condition": "January, post-sunrise, 5-10 m",
+  "status": "untrained condition",
+  "entries": [
+   {
+    "flag_id": "J05-01",
+    "priority": "verify",
+    "evidence_class": "indirect, unverified",
+    "condition_mark": "untrained condition",
+    "group": null,
+    "note": "Single flag in lwir_14.jpg at (128, 64), score 0.8192; no cross-frame grouping indicated, and this January condition is untrained."
+   }
+  ],
+  "refly": {
+   "needed": true,
+   "conditions": [
+    "May, noon, 5-10 m"
+   ],
+   "reason": "The January, post-sunrise, 5-10 m condition is untrained, so the model card provides no validated performance for this flight condition."
+  },
+  "summary": "J05 produced one camera flag (J05-01) in lwir_14.jpg at (128, 64), score 0.8192. This is indirect, unverified evidence for a person to verify; the flag remains at priority verify. January, post-sunrise, 5-10 m is untrained, so model performance in this condition is not established. Have the survey team verify the flagged location and re-fly in May, noon, 5-10 m, a condition that meets the model-card bar.",
+  "source": "agent",
+  "team_leader_review": false
+ },
+ "steps": 4,
+ "vetoes": [],
+ "fallback_used": false,
+ "usage": {
+  "input_tokens": 8903,
+  "output_tokens": 742,
+  "cached_tokens": 7467,
+  "reasoning_tokens": 125
+ },
+ "seconds": 6.82,
+ "error": "",
+ "transcript": [
+  {
+   "event": "start",
+   "flight": "J05",
+   "time": "2026-12-15T09:16:29+00:00",
+   "message": "Flight J05 (January, post-sunrise, 5 m). Prepare its register and summary for the survey team leader: read the record and the flags, look up the rules you need, log an entry for every flag, check the proposal, then submit it."
+  },
+  {
+   "event": "model",
+   "step": 1,
+   "text": "",
+   "output": [
+    {
+     "arguments": "{}",
+     "call_id": "call_03c84508096a4f79a67a8d5f72e78404",
+     "name": "read_flight_record",
+     "type": "function_call",
+     "id": "fc_0133a69fb28753d5016b21056d8c3887d2a9f3191765c546f6",
+     "status": "completed"
+    },
+    {
+     "arguments": "{}",
+     "call_id": "call_735045d97720438193702ff305ac4bbb",
+     "name": "list_flags",
+     "type": "function_call",
+     "id": "fc_0133a69fb28753d5016b21056e3b4487d29332997681481c61",
+     "status": "completed"
+    },
+    {
+     "arguments": "{\"topic\": \"evidence\"}",
+     "call_id": "call_44a55c9d3895497c889d6b0bac868686",
+     "name": "lookup_rules",
+     "type": "function_call",
+     "id": "fc_0133a69fb28753d5016b21056e3b4887d28b741a44191e5be2",
+     "status": "completed"
+    },
+    {
+     "arguments": "{\"topic\": \"decisions\"}",
+     "call_id": "call_51ccb3d0916e4e6988e9184af9bd8781",
+     "name": "lookup_rules",
+     "type": "function_call",
+     "id": "fc_0133a69fb28753d5016b21056e3b4887d28fb2b6e3bbd2f564",
+     "status": "completed"
+    },
+    {
+     "arguments": "{\"topic\": \"records\"}",
+     "call_id": "call_8d891476fcdb4018864baf15cd139977",
+     "name": "lookup_rules",
+     "type": "function_call",
+     "id": "fc_0133a69fb28753d5016b21056e3b4887d28f035df139b3ec2f",
+     "status": "completed"
+    },
+    {
+     "arguments": "{\"topic\": \"priority\"}",
+     "call_id": "call_6db27bc6314e46f4a877080f6faa8596",
+     "name": "lookup_rules",
+     "type": "function_call",
+     "id": "fc_0133a69fb28753d5016b21056e3b4887d2843deea6461b59f4",
+     "status": "completed"
+    },
+    {
+     "arguments": "{\"topic\": \"conditions\"}",
+     "call_id": "call_0b5f8c6fb784434bb9c71d7205c55a22",
+     "name": "lookup_rules",
+     "type": "function_call",
+     "id": "fc_0133a69fb28753d5016b21056e3b4887d2a11ced035851b51f",
+     "status": "completed"
+    },
+    {
+     "arguments": "{\"topic\": \"model_card\"}",
+     "call_id": "call_b5c7f7b37928481785faef26d119a7a3",
+     "name": "lookup_rules",
+     "type": "function_call",
+     "id": "fc_0133a69fb28753d5016b21056e3b4887d28a161910c25ecc80",
+     "status": "completed"
+    },
+    {
+     "arguments": "{\"topic\": \"wording\"}",
+     "call_id": "call_cd454641861f4570858de92035cd4e57",
+     "name": "lookup_rules",
+     "type": "function_call",
+     "id": "fc_0133a69fb28753d5016b21056e3b4887d2a1474352fe753548",
+     "status": "completed"
+    },
+    {
+     "arguments": "{\"topic\": \"grouping\"}",
+     "call_id": "call_5afc05c719a540548d4bccf4f116c0c5",
+     "name": "lookup_rules",
+     "type": "function_call",
+     "id": "fc_0133a69fb28753d5016b21056e3b4887d284f8372e2d609fb4",
+     "status": "completed"
+    }
+   ],
+   "usage": {
+    "input_tokens": 974,
+    "output_tokens": 161,
+    "cached_tokens": 0,
+    "reasoning_tokens": 0
+   }
+  },
+  {
+   "event": "tool",
+   "step": 1,
+   "name": "read_flight_record",
+   "arguments": {},
+   "result": {
+    "flight_id": "J05",
+    "condition": "January, post-sunrise, 5-10 m",
+    "label": "January, post-sunrise, 5 m",
+    "frames": [
+     "elevation_test/Jan_Morning/5m/0_lwir/lwir_11.jpg",
+     "elevation_test/Jan_Morning/5m/0_lwir/lwir_14.jpg",
+     "elevation_test/Jan_Morning/5m/0_lwir/lwir_6.jpg",
+     "elevation_test/Jan_Morning/5m/0_lwir/lwir_8.jpg",
+     "elevation_test/Jan_Morning/5m/0_lwir/lwir_9.jpg"
+    ],
+    "flags": 1
+   }
+  },
+  {
+   "event": "tool",
+   "step": 1,
+   "name": "list_flags",
+   "arguments": {},
+   "result": [
+    {
+     "flag_id": "J05-01",
+     "frame_id": "elevation_test/Jan_Morning/5m/0_lwir/lwir_14.jpg",
+     "x": 128.0,
+     "y": 64.0,
+     "score": 0.8192,
+     "floor": "verify"
+    }
+   ]
+  },
+  {
+   "event": "tool",
+   "step": 1,
+   "name": "lookup_rules",
+   "arguments": {
+    "topic": "evidence"
+   },
+   "result": {
+    "topic": "evidence",
+    "text": "IMAS 07.11 (second edition, 16 January 2026) counts camera drones as non-intrusive. Direct evidence confirms explosive ordnance with certainty and can be verified; indirect evidence suggests it. Explosive ordnance, fragments or craters that a person sees count as direct evidence (IMAS 08.10, section 6.1). A flag is the model's reading of an image, so in this system it is indirect, unverified evidence until a person verifies it."
+   }
+  },
+  {
+   "event": "tool",
+   "step": 1,
+   "name": "lookup_rules",
+   "arguments": {
+    "topic": "decisions"
+   },
+   "result": {
+    "topic": "decisions",
+    "text": "Under IMAS 07.11, decisions to release land rest on evidence from non-intrusive or intrusive work, and IMAS 08.10 (section 6.2) counts the absence of evidence only if the effort would have found evidence had it existed. This system proposes only what to verify and whether to fly again; it never proposes a decision about the land. With too little information, more survey is the next step (IMAS 08.10, section 7)."
+   }
+  },
+  {
+   "event": "tool",
+   "step": 1,
+   "name": "lookup_rules",
+   "arguments": {
+    "topic": "records"
+   },
+   "result": {
+    "topic": "records",
+    "text": "IMAS 07.11 asks for what was found, where and when to be recorded, and for the performance of survey assets to be recorded and analysed. Each register entry gives the flag's frame and position, its score, the flight's condition, the model version, the evidence class, the condition's standing on the model card and the next step."
+   }
+  },
+  {
+   "event": "tool",
+   "step": 1,
+   "name": "lookup_rules",
+   "arguments": {
+    "topic": "priority"
+   },
+   "result": {
+    "topic": "priority",
+    "text": "The floor: a flag is 'verify first' when its score is in the band where validation precision is at least 90% (a score of 0.753 or more) and its flight's condition meets the bar; otherwise 'verify'. You may raise a flag to 'verify first' with a reason in its note; you may never set a flag below its floor."
+   }
+  },
+  {
+   "event": "tool",
+   "step": 1,
+   "name": "lookup_rules",
+   "arguments": {
+    "topic": "conditions"
+   },
+   "result": {
+    "topic": "conditions",
+    "text": "A condition meets the bar when it was in the model's training data and, on the validation frames at the operating point, its recall is at least 0.80 with at most 1 false flag per image. In a condition below the bar or an untrained condition, every flag carries that mark, still goes into the register to be verified, and the flight proposes a re-fly in a condition that meets the bar: May, noon, 5-10 m; May, post-sunrise, 15-20 m; May, pre-sunset, 15-20 m."
+   }
+  },
+  {
+   "event": "tool",
+   "step": 1,
+   "name": "lookup_rules",
+   "arguments": {
+    "topic": "model_card"
+   },
+   "result": {
+    "topic": "model_card",
+    "text": "Model card, validation frames at the operating point:\nMay, noon, 15-20 m: trained; recall 0.86 (0.84 to 0.89); 1.24 false flags per image; does not meet the bar\nMay, noon, 5-10 m: trained; recall 0.82 (0.78 to 0.87); 0.90 false flags per image; meets the bar\nMay, noon, unknown band: trained; no validation measurement; does not meet the bar\nMay, post-sunrise, 15-20 m: trained; recall 0.85 (0.80 to 0.89); 0.80 false flags per image; meets the bar\nMay, post-sunrise, 5-10 m: trained; recall 0.85 (0.80 to 0.90); 1.50 false flags per image; does not meet the bar\nMay, pre-sunset, 15-20 m: trained; recall 0.84 (0.80 to 0.88); 0.88 false flags per image; meets the bar\nMay, pre-sunset, 5-10 m: trained; recall 0.75 (0.68 to 0.82); 0.69 false flags per image; does not meet the bar\nMay, pre-sunset, unknown band: trained; no validation measurement; does not meet the bar"
+   }
+  },
+  {
+   "event": "tool",
+   "step": 1,
+   "name": "lookup_rules",
+   "arguments": {
+    "topic": "wording"
+   },
+   "result": {
+    "topic": "wording",
+    "text": "Never write that land is cancelled, reduced, clear, cleared or safe, in any form of those words, in entries, notes or the summary. Describe flags as indirect, unverified evidence to verify."
+   }
+  },
+  {
+   "event": "tool",
+   "step": 1,
+   "name": "lookup_rules",
+   "arguments": {
+    "topic": "grouping"
+   },
+   "result": {
+    "topic": "grouping",
+    "text": "Flags in different frames may show the same item, and several flags may form a pattern such as a line. Give such flags the same group name and say why in a note; each flag keeps its own entry and priority."
+   }
+  },
+  {
+   "event": "model",
+   "step": 2,
+   "text": "",
+   "output": [
+    {
+     "id": "rs_0133a69fb28753d5016b21056f90c887d28e009e85ebe80fd1",
+     "summary": [],
+     "type": "reasoning",
+     "content": [],
+     "encrypted_content": "[omitted]"
+    },
+    {
+     "arguments": "{\"entries\":[{\"flag_id\":\"J05-01\",\"priority\":\"verify\",\"evidence_class\":\"indirect, unverified\",\"condition_mark\":\"untrained condition\",\"group\":\"\",\"note\":\"Single flag in lwir_14.jpg at (128, 64), score 0.8192; no cross-frame grouping indicated, and this January condition is untrained.\"}]}",
+     "call_id": "call_cabb854753b84fdf89b048c6a754e07e",
+     "name": "log_entries",
+     "type": "function_call",
+     "id": "fc_0133a69fb28753d5016b21056fa38087d296cbb013a71af293",
+     "status": "completed"
+    }
+   ],
+   "usage": {
+    "input_tokens": 2410,
+    "output_tokens": 215,
+    "cached_tokens": 2407,
+    "reasoning_tokens": 125
+   }
+  },
+  {
+   "event": "tool",
+   "step": 2,
+   "name": "log_entries",
+   "arguments": {
+    "entries": [
+     {
+      "flag_id": "J05-01",
+      "priority": "verify",
+      "evidence_class": "indirect, unverified",
+      "condition_mark": "untrained condition",
+      "group": "",
+      "note": "Single flag in lwir_14.jpg at (128, 64), score 0.8192; no cross-frame grouping indicated, and this January condition is untrained."
+     }
+    ]
+   },
+   "result": {
+    "logged": [
+     "J05-01"
+    ],
+    "unknown": [],
+    "flags_without_entry": []
+   }
+  },
+  {
+   "event": "model",
+   "step": 3,
+   "text": "",
+   "output": [
+    {
+     "arguments": "{\"refly_needed\":true,\"refly_conditions\":[\"May, noon, 5-10 m\"],\"refly_reason\":\"The January, post-sunrise, 5-10 m condition is untrained, so the model card provides no validated performance for this flight condition.\",\"summary\":\"J05 produced one camera flag (J05-01) in lwir_14.jpg at (128, 64), score 0.8192. This is indirect, unverified evidence for a person to verify; the flag remains at priority verify. January, post-sunrise, 5-10 m is untrained, so model performance in this condition is not established. Have the survey team verify the flagged location and re-fly in May, noon, 5-10 m, a condition that meets the model-card bar.\"}",
+     "call_id": "call_5a55bc4797c54fde8a3821b5c22e243c",
+     "name": "check_proposal",
+     "type": "function_call",
+     "id": "fc_0133a69fb28753d5016b210570f00087d2abd50bf176f231c9",
+     "status": "completed"
+    }
+   ],
+   "usage": {
+    "input_tokens": 2656,
+    "output_tokens": 184,
+    "cached_tokens": 2407,
+    "reasoning_tokens": 0
+   }
+  },
+  {
+   "event": "tool",
+   "step": 3,
+   "name": "check_proposal",
+   "arguments": {
+    "refly_needed": true,
+    "refly_conditions": [
+     "May, noon, 5-10 m"
+    ],
+    "refly_reason": "The January, post-sunrise, 5-10 m condition is untrained, so the model card provides no validated performance for this flight condition.",
+    "summary": "J05 produced one camera flag (J05-01) in lwir_14.jpg at (128, 64), score 0.8192. This is indirect, unverified evidence for a person to verify; the flag remains at priority verify. January, post-sunrise, 5-10 m is untrained, so model performance in this condition is not established. Have the survey team verify the flagged location and re-fly in May, noon, 5-10 m, a condition that meets the model-card bar."
+   },
+   "result": {
+    "passes": true,
+    "violations": []
+   }
+  },
+  {
+   "event": "model",
+   "step": 4,
+   "text": "",
+   "output": [
+    {
+     "arguments": "{\"refly_needed\":true,\"refly_conditions\":[\"May, noon, 5-10 m\"],\"refly_reason\":\"The January, post-sunrise, 5-10 m condition is untrained, so the model card provides no validated performance for this flight condition.\",\"summary\":\"J05 produced one camera flag (J05-01) in lwir_14.jpg at (128, 64), score 0.8192. This is indirect, unverified evidence for a person to verify; the flag remains at priority verify. January, post-sunrise, 5-10 m is untrained, so model performance in this condition is not established. Have the survey team verify the flagged location and re-fly in May, noon, 5-10 m, a condition that meets the model-card bar.\"}",
+     "call_id": "call_49aa46d71fa84585b19264a9c20f6000",
+     "name": "submit",
+     "type": "function_call",
+     "id": "fc_0133a69fb28753d5016b210572a87087d2855e6607a104dc55",
+     "status": "completed"
+    }
+   ],
+   "usage": {
+    "input_tokens": 2863,
+    "output_tokens": 182,
+    "cached_tokens": 2653,
+    "reasoning_tokens": 0
+   }
+  },
+  {
+   "event": "tool",
+   "step": 4,
+   "name": "submit",
+   "arguments": {
+    "refly_needed": true,
+    "refly_conditions": [
+     "May, noon, 5-10 m"
+    ],
+    "refly_reason": "The January, post-sunrise, 5-10 m condition is untrained, so the model card provides no validated performance for this flight condition.",
+    "summary": "J05 produced one camera flag (J05-01) in lwir_14.jpg at (128, 64), score 0.8192. This is indirect, unverified evidence for a person to verify; the flag remains at priority verify. January, post-sunrise, 5-10 m is untrained, so model performance in this condition is not established. Have the survey team verify the flagged location and re-fly in May, noon, 5-10 m, a condition that meets the model-card bar."
+   },
+   "result": {
+    "accepted": true
+   }
+  },
+  {
+   "event": "end",
+   "time": "2026-12-15T09:16:35+00:00",
+   "fallback": false,
+   "usage": {
+    "input_tokens": 8903,
+    "output_tokens": 742,
+    "cached_tokens": 7467,
+    "reasoning_tokens": 125
+   }
+  }
+ ]
+}

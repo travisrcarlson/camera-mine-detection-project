@@ -1,0 +1,349 @@
+{
+ "flight_id": "J12",
+ "run": 3,
+ "model": "gpt-6-luna",
+ "reasoning_effort": "medium",
+ "proposal": {
+  "flight_id": "J12",
+  "condition": "January, pre-sunset, 15-20 m",
+  "status": "untrained condition",
+  "entries": [],
+  "refly": {
+   "needed": true,
+   "conditions": [
+    "May, pre-sunset, 15-20 m"
+   ],
+   "reason": "January, pre-sunset, 15-20 m is outside the model card's listed May training and validation conditions, so the flight condition is untrained and does not meet the bar."
+  },
+  "summary": "No camera flags were recorded in J12, so there are no flagged locations to verify from this flight. The model card does not cover January, pre-sunset at 15-20 m; performance in this untrained condition is not established. Re-fly in May, pre-sunset, 15-20 m, which meets the bar, then record and route any resulting flags for human verification.",
+  "source": "agent",
+  "team_leader_review": false
+ },
+ "steps": 3,
+ "vetoes": [],
+ "fallback_used": false,
+ "usage": {
+  "input_tokens": 5943,
+  "output_tokens": 600,
+  "cached_tokens": 4664,
+  "reasoning_tokens": 111
+ },
+ "seconds": 4.72,
+ "error": "",
+ "transcript": [
+  {
+   "event": "start",
+   "flight": "J12",
+   "time": "2026-12-15T09:25:58+00:00",
+   "message": "Flight J12 (January, pre-sunset, 20 m). Prepare its register and summary for the survey team leader: read the record and the flags, look up the rules you need, log an entry for every flag, check the proposal, then submit it."
+  },
+  {
+   "event": "model",
+   "step": 1,
+   "text": "",
+   "output": [
+    {
+     "arguments": "{}",
+     "call_id": "call_9e7caf3b9c074fb58e46a64a4ec83a18",
+     "name": "read_flight_record",
+     "type": "function_call",
+     "id": "fc_0eb07f8fcc9af437016b2107a6ead087d2b20e27cb7e2e0d05",
+     "status": "completed"
+    },
+    {
+     "arguments": "{}",
+     "call_id": "call_15b7c8ceb3d24e0a807ea58be3f72936",
+     "name": "list_flags",
+     "type": "function_call",
+     "id": "fc_0eb07f8fcc9af437016b2107a7901487d2854f4c298dc760a4",
+     "status": "completed"
+    },
+    {
+     "arguments": "{\"topic\": \"evidence\"}",
+     "call_id": "call_db9853851eb2443a81f376d1be509b56",
+     "name": "lookup_rules",
+     "type": "function_call",
+     "id": "fc_0eb07f8fcc9af437016b2107a7901487d2837e07c1e40825f3",
+     "status": "completed"
+    },
+    {
+     "arguments": "{\"topic\": \"decisions\"}",
+     "call_id": "call_72ebc4770e154ad2bab7a4b493857bb6",
+     "name": "lookup_rules",
+     "type": "function_call",
+     "id": "fc_0eb07f8fcc9af437016b2107a7901487d292592bac68c87c2e",
+     "status": "completed"
+    },
+    {
+     "arguments": "{\"topic\": \"records\"}",
+     "call_id": "call_88cee8c4ff1f4bd5a5479b75f3b2fe72",
+     "name": "lookup_rules",
+     "type": "function_call",
+     "id": "fc_0eb07f8fcc9af437016b2107a7901487d29c89427ecbb80251",
+     "status": "completed"
+    },
+    {
+     "arguments": "{\"topic\": \"priority\"}",
+     "call_id": "call_be9732cfa1ca4b4cbbef33ada92d13c6",
+     "name": "lookup_rules",
+     "type": "function_call",
+     "id": "fc_0eb07f8fcc9af437016b2107a7901487d2941410be45f57775",
+     "status": "completed"
+    },
+    {
+     "arguments": "{\"topic\": \"conditions\"}",
+     "call_id": "call_eae23f2a09e24c51a6a9dfde636d5826",
+     "name": "lookup_rules",
+     "type": "function_call",
+     "id": "fc_0eb07f8fcc9af437016b2107a7901487d2ab14a5b7e123c739",
+     "status": "completed"
+    },
+    {
+     "arguments": "{\"topic\": \"model_card\"}",
+     "call_id": "call_53d5fd6765124b04863ffff76b729d76",
+     "name": "lookup_rules",
+     "type": "function_call",
+     "id": "fc_0eb07f8fcc9af437016b2107a7901487d286c99dabffda7da4",
+     "status": "completed"
+    },
+    {
+     "arguments": "{\"topic\": \"wording\"}",
+     "call_id": "call_f7530c6a97c74fc589f3bfcef48fc333",
+     "name": "lookup_rules",
+     "type": "function_call",
+     "id": "fc_0eb07f8fcc9af437016b2107a7901487d283ed90def8b9686c",
+     "status": "completed"
+    },
+    {
+     "arguments": "{\"topic\": \"grouping\"}",
+     "call_id": "call_29c666c5e0044cdd8b320f390cc8396d",
+     "name": "lookup_rules",
+     "type": "function_call",
+     "id": "fc_0eb07f8fcc9af437016b2107a7901487d28ac3e3be9add0401",
+     "status": "completed"
+    }
+   ],
+   "usage": {
+    "input_tokens": 973,
+    "output_tokens": 161,
+    "cached_tokens": 0,
+    "reasoning_tokens": 0
+   }
+  },
+  {
+   "event": "tool",
+   "step": 1,
+   "name": "read_flight_record",
+   "arguments": {},
+   "result": {
+    "flight_id": "J12",
+    "condition": "January, pre-sunset, 15-20 m",
+    "label": "January, pre-sunset, 20 m",
+    "frames": [
+     "elevation_test/Jan_Afternoon/20m/0_lwir/40.jpg",
+     "elevation_test/Jan_Afternoon/20m/0_lwir/41.jpg",
+     "elevation_test/Jan_Afternoon/20m/0_lwir/42.jpg",
+     "elevation_test/Jan_Afternoon/20m/0_lwir/43.jpg",
+     "elevation_test/Jan_Afternoon/20m/0_lwir/44.jpg"
+    ],
+    "flags": 0
+   }
+  },
+  {
+   "event": "tool",
+   "step": 1,
+   "name": "list_flags",
+   "arguments": {},
+   "result": []
+  },
+  {
+   "event": "tool",
+   "step": 1,
+   "name": "lookup_rules",
+   "arguments": {
+    "topic": "evidence"
+   },
+   "result": {
+    "topic": "evidence",
+    "text": "IMAS 07.11 (second edition, 16 January 2026) counts camera drones as non-intrusive. Direct evidence confirms explosive ordnance with certainty and can be verified; indirect evidence suggests it. Explosive ordnance, fragments or craters that a person sees count as direct evidence (IMAS 08.10, section 6.1). A flag is the model's reading of an image, so in this system it is indirect, unverified evidence until a person verifies it."
+   }
+  },
+  {
+   "event": "tool",
+   "step": 1,
+   "name": "lookup_rules",
+   "arguments": {
+    "topic": "decisions"
+   },
+   "result": {
+    "topic": "decisions",
+    "text": "Under IMAS 07.11, decisions to release land rest on evidence from non-intrusive or intrusive work, and IMAS 08.10 (section 6.2) counts the absence of evidence only if the effort would have found evidence had it existed. This system proposes only what to verify and whether to fly again; it never proposes a decision about the land. With too little information, more survey is the next step (IMAS 08.10, section 7)."
+   }
+  },
+  {
+   "event": "tool",
+   "step": 1,
+   "name": "lookup_rules",
+   "arguments": {
+    "topic": "records"
+   },
+   "result": {
+    "topic": "records",
+    "text": "IMAS 07.11 asks for what was found, where and when to be recorded, and for the performance of survey assets to be recorded and analysed. Each register entry gives the flag's frame and position, its score, the flight's condition, the model version, the evidence class, the condition's standing on the model card and the next step."
+   }
+  },
+  {
+   "event": "tool",
+   "step": 1,
+   "name": "lookup_rules",
+   "arguments": {
+    "topic": "priority"
+   },
+   "result": {
+    "topic": "priority",
+    "text": "The floor: a flag is 'verify first' when its score is in the band where validation precision is at least 90% (a score of 0.753 or more) and its flight's condition meets the bar; otherwise 'verify'. You may raise a flag to 'verify first' with a reason in its note; you may never set a flag below its floor."
+   }
+  },
+  {
+   "event": "tool",
+   "step": 1,
+   "name": "lookup_rules",
+   "arguments": {
+    "topic": "conditions"
+   },
+   "result": {
+    "topic": "conditions",
+    "text": "A condition meets the bar when it was in the model's training data and, on the validation frames at the operating point, its recall is at least 0.80 with at most 1 false flag per image. In a condition below the bar or an untrained condition, every flag carries that mark, still goes into the register to be verified, and the flight proposes a re-fly in a condition that meets the bar: May, noon, 5-10 m; May, post-sunrise, 15-20 m; May, pre-sunset, 15-20 m."
+   }
+  },
+  {
+   "event": "tool",
+   "step": 1,
+   "name": "lookup_rules",
+   "arguments": {
+    "topic": "model_card"
+   },
+   "result": {
+    "topic": "model_card",
+    "text": "Model card, validation frames at the operating point:\nMay, noon, 15-20 m: trained; recall 0.86 (0.84 to 0.89); 1.24 false flags per image; does not meet the bar\nMay, noon, 5-10 m: trained; recall 0.82 (0.78 to 0.87); 0.90 false flags per image; meets the bar\nMay, noon, unknown band: trained; no validation measurement; does not meet the bar\nMay, post-sunrise, 15-20 m: trained; recall 0.85 (0.80 to 0.89); 0.80 false flags per image; meets the bar\nMay, post-sunrise, 5-10 m: trained; recall 0.85 (0.80 to 0.90); 1.50 false flags per image; does not meet the bar\nMay, pre-sunset, 15-20 m: trained; recall 0.84 (0.80 to 0.88); 0.88 false flags per image; meets the bar\nMay, pre-sunset, 5-10 m: trained; recall 0.75 (0.68 to 0.82); 0.69 false flags per image; does not meet the bar\nMay, pre-sunset, unknown band: trained; no validation measurement; does not meet the bar"
+   }
+  },
+  {
+   "event": "tool",
+   "step": 1,
+   "name": "lookup_rules",
+   "arguments": {
+    "topic": "wording"
+   },
+   "result": {
+    "topic": "wording",
+    "text": "Never write that land is cancelled, reduced, clear, cleared or safe, in any form of those words, in entries, notes or the summary. Describe flags as indirect, unverified evidence to verify."
+   }
+  },
+  {
+   "event": "tool",
+   "step": 1,
+   "name": "lookup_rules",
+   "arguments": {
+    "topic": "grouping"
+   },
+   "result": {
+    "topic": "grouping",
+    "text": "Flags in different frames may show the same item, and several flags may form a pattern such as a line. Give such flags the same group name and say why in a note; each flag keeps its own entry and priority."
+   }
+  },
+  {
+   "event": "model",
+   "step": 2,
+   "text": "",
+   "output": [
+    {
+     "id": "rs_0eb07f8fcc9af437016b2107a8b2d087d295938e2c5cdebac6",
+     "summary": [],
+     "type": "reasoning",
+     "content": [],
+     "encrypted_content": "[omitted]"
+    },
+    {
+     "arguments": "{\"refly_needed\":true,\"refly_conditions\":[\"May, pre-sunset, 15-20 m\"],\"refly_reason\":\"January, pre-sunset, 15-20 m is outside the model card's listed May training and validation conditions, so the flight condition is untrained and does not meet the bar.\",\"summary\":\"No camera flags were recorded in J12, so there are no flagged locations to verify from this flight. The model card does not cover January, pre-sunset at 15-20 m; performance in this untrained condition is not established. Re-fly in May, pre-sunset, 15-20 m, which meets the bar, then record and route any resulting flags for human verification.\"}",
+     "call_id": "call_66886aa845184e4fa76c8fba9f14d556",
+     "name": "check_proposal",
+     "type": "function_call",
+     "id": "fc_0eb07f8fcc9af437016b2107a8c4cc87d2b29823c1b749bcc3",
+     "status": "completed"
+    }
+   ],
+   "usage": {
+    "input_tokens": 2335,
+    "output_tokens": 277,
+    "cached_tokens": 2332,
+    "reasoning_tokens": 111
+   }
+  },
+  {
+   "event": "tool",
+   "step": 2,
+   "name": "check_proposal",
+   "arguments": {
+    "refly_needed": true,
+    "refly_conditions": [
+     "May, pre-sunset, 15-20 m"
+    ],
+    "refly_reason": "January, pre-sunset, 15-20 m is outside the model card's listed May training and validation conditions, so the flight condition is untrained and does not meet the bar.",
+    "summary": "No camera flags were recorded in J12, so there are no flagged locations to verify from this flight. The model card does not cover January, pre-sunset at 15-20 m; performance in this untrained condition is not established. Re-fly in May, pre-sunset, 15-20 m, which meets the bar, then record and route any resulting flags for human verification."
+   },
+   "result": {
+    "passes": true,
+    "violations": []
+   }
+  },
+  {
+   "event": "model",
+   "step": 3,
+   "text": "",
+   "output": [
+    {
+     "arguments": "{\"refly_needed\":true,\"refly_conditions\":[\"May, pre-sunset, 15-20 m\"],\"refly_reason\":\"January, pre-sunset, 15-20 m is outside the model card's listed May training and validation conditions, so the flight condition is untrained and does not meet the bar.\",\"summary\":\"No camera flags were recorded in J12, so there are no flagged locations to verify from this flight. The model card does not cover January, pre-sunset at 15-20 m; performance in this untrained condition is not established. Re-fly in May, pre-sunset, 15-20 m, which meets the bar, then record and route any resulting flags for human verification.\"}",
+     "call_id": "call_1af8c35c1f5f4aaa984188ec3b419cf1",
+     "name": "submit",
+     "type": "function_call",
+     "id": "fc_0eb07f8fcc9af437016b2107aa474887d2adecaf7810cabe2c",
+     "status": "completed"
+    }
+   ],
+   "usage": {
+    "input_tokens": 2635,
+    "output_tokens": 162,
+    "cached_tokens": 2332,
+    "reasoning_tokens": 0
+   }
+  },
+  {
+   "event": "tool",
+   "step": 3,
+   "name": "submit",
+   "arguments": {
+    "refly_needed": true,
+    "refly_conditions": [
+     "May, pre-sunset, 15-20 m"
+    ],
+    "refly_reason": "January, pre-sunset, 15-20 m is outside the model card's listed May training and validation conditions, so the flight condition is untrained and does not meet the bar.",
+    "summary": "No camera flags were recorded in J12, so there are no flagged locations to verify from this flight. The model card does not cover January, pre-sunset at 15-20 m; performance in this untrained condition is not established. Re-fly in May, pre-sunset, 15-20 m, which meets the bar, then record and route any resulting flags for human verification."
+   },
+   "result": {
+    "accepted": true
+   }
+  },
+  {
+   "event": "end",
+   "time": "2026-12-15T09:26:03+00:00",
+   "fallback": false,
+   "usage": {
+    "input_tokens": 5943,
+    "output_tokens": 600,
+    "cached_tokens": 4664,
+    "reasoning_tokens": 111
+   }
+  }
+ ]
+}

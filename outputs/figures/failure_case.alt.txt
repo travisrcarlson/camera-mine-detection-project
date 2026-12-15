@@ -1,0 +1,1 @@
+Drone frame, elevation_test/Jan_Noon/20m/0_lwir/lwir_96.jpg: 7 of 16 items missed. 16 items are outlined: 9 found (solid boxes) and 7 missed (dashed boxes); 9 flags, 0 of them false (crosses).

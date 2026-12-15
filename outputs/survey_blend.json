@@ -1,0 +1,13 @@
+{
+  "blend": 0,
+  "validation_recall_at_1_fppi": {
+    "amlid-rgb": 0.8286283025696707,
+    "amlid-b20": 0.7989504162142599,
+    "amlid-thermal": 0.3867173362287369
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ]
+}

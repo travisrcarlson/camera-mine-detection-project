@@ -1,0 +1,20 @@
+{
+  "amlid": {
+    "tile_px": 128,
+    "stride_px": 64,
+    "input_px": 128,
+    "scale": 1.0,
+    "frame_tile_px": 128,
+    "halo_min_px": 64,
+    "median_px": 18.0
+  },
+  "suland": {
+    "tile_px": 128,
+    "stride_px": 64,
+    "input_px": 128,
+    "scale": 0.16666666666666666,
+    "frame_tile_px": 768,
+    "halo_min_px": 384,
+    "median_px": 102.18
+  }
+}

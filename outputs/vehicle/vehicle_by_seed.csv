@@ -1,0 +1,11 @@
+scorer,test_set,seeds,pd_mean,pd_min,pd_max,false_per_1000,warning_median
+"own CNN, Italy-trained",suland-ita,3,0.04670912951167728,0.0,0.07006369426751592,1.2467717517143113,9.0
+"own CNN, Italy-trained",suland-usa,3,0.03600823045267489,0.0,0.06172839506172839,0.9017132551848513,25.25
+"own CNN, drone-trained, as filmed",suland-ita,3,0.0,0.0,0.0,0.0,
+"own CNN, drone-trained, as filmed",suland-usa,3,0.0,0.0,0.0,0.0,
+"own CNN, drone-trained, rescaled",suland-ita,3,0.0,0.0,0.0,0.0,
+"own CNN, drone-trained, rescaled",suland-usa,3,0.0,0.0,0.0,0.0,
+"yolo26s, Italy-trained",suland-ita,3,0.48832271762208074,0.4840764331210191,0.4968152866242038,0.44527562561225403,7.166666666666667
+"yolo26s, Italy-trained",suland-usa,3,0.13580246913580246,0.11419753086419752,0.16666666666666666,0.07514277126540427,26.333333333333332
+"yolo26s-2cls, Italy-trained",suland-ita,1,0.4713375796178344,0.4713375796178344,0.4713375796178344,0.5343307507347048,8.0
+"yolo26s-2cls, Italy-trained",suland-usa,1,0.11419753086419752,0.11419753086419752,0.11419753086419752,0.0,27.0

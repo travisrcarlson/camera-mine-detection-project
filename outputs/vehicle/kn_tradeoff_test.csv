@@ -1,0 +1,73 @@
+scorer,test_set,k,n,stops,false_stops,encounters,detected,pd,warning_frames_q25,warning_frames_median,warning_frames_q75,false_per_1000,frames
+"own CNN, Italy-trained",suland-ita,1,3,0,0,157,0,0.0,,,,0.0,3743
+"own CNN, Italy-trained",suland-ita,2,3,0,0,157,0,0.0,,,,0.0,3743
+"own CNN, Italy-trained",suland-ita,3,3,0,0,157,0,0.0,,,,0.0,3743
+"own CNN, Italy-trained",suland-ita,1,5,0,0,157,0,0.0,,,,0.0,3743
+"own CNN, Italy-trained",suland-ita,2,5,0,0,157,0,0.0,,,,0.0,3743
+"own CNN, Italy-trained",suland-ita,3,5,0,0,157,0,0.0,,,,0.0,3743
+"own CNN, Italy-trained",suland-ita,1,8,0,0,157,0,0.0,,,,0.0,3743
+"own CNN, Italy-trained",suland-ita,2,8,0,0,157,0,0.0,,,,0.0,3743
+"own CNN, Italy-trained",suland-ita,3,8,0,0,157,0,0.0,,,,0.0,3743
+"own CNN, Italy-trained",suland-usa,1,3,0,0,324,0,0.0,,,,0.0,4436
+"own CNN, Italy-trained",suland-usa,2,3,0,0,324,0,0.0,,,,0.0,4436
+"own CNN, Italy-trained",suland-usa,3,3,0,0,324,0,0.0,,,,0.0,4436
+"own CNN, Italy-trained",suland-usa,1,5,0,0,324,0,0.0,,,,0.0,4436
+"own CNN, Italy-trained",suland-usa,2,5,0,0,324,0,0.0,,,,0.0,4436
+"own CNN, Italy-trained",suland-usa,3,5,0,0,324,0,0.0,,,,0.0,4436
+"own CNN, Italy-trained",suland-usa,1,8,0,0,324,0,0.0,,,,0.0,4436
+"own CNN, Italy-trained",suland-usa,2,8,0,0,324,0,0.0,,,,0.0,4436
+"own CNN, Italy-trained",suland-usa,3,8,0,0,324,0,0.0,,,,0.0,4436
+"own CNN, drone-trained, as filmed",suland-ita,1,3,0,0,157,0,0.0,,,,0.0,3743
+"own CNN, drone-trained, as filmed",suland-ita,2,3,0,0,157,0,0.0,,,,0.0,3743
+"own CNN, drone-trained, as filmed",suland-ita,3,3,0,0,157,0,0.0,,,,0.0,3743
+"own CNN, drone-trained, as filmed",suland-ita,1,5,0,0,157,0,0.0,,,,0.0,3743
+"own CNN, drone-trained, as filmed",suland-ita,2,5,0,0,157,0,0.0,,,,0.0,3743
+"own CNN, drone-trained, as filmed",suland-ita,3,5,0,0,157,0,0.0,,,,0.0,3743
+"own CNN, drone-trained, as filmed",suland-ita,1,8,0,0,157,0,0.0,,,,0.0,3743
+"own CNN, drone-trained, as filmed",suland-ita,2,8,0,0,157,0,0.0,,,,0.0,3743
+"own CNN, drone-trained, as filmed",suland-ita,3,8,0,0,157,0,0.0,,,,0.0,3743
+"own CNN, drone-trained, as filmed",suland-usa,1,3,0,0,324,0,0.0,,,,0.0,4436
+"own CNN, drone-trained, as filmed",suland-usa,2,3,0,0,324,0,0.0,,,,0.0,4436
+"own CNN, drone-trained, as filmed",suland-usa,3,3,0,0,324,0,0.0,,,,0.0,4436
+"own CNN, drone-trained, as filmed",suland-usa,1,5,0,0,324,0,0.0,,,,0.0,4436
+"own CNN, drone-trained, as filmed",suland-usa,2,5,0,0,324,0,0.0,,,,0.0,4436
+"own CNN, drone-trained, as filmed",suland-usa,3,5,0,0,324,0,0.0,,,,0.0,4436
+"own CNN, drone-trained, as filmed",suland-usa,1,8,0,0,324,0,0.0,,,,0.0,4436
+"own CNN, drone-trained, as filmed",suland-usa,2,8,0,0,324,0,0.0,,,,0.0,4436
+"own CNN, drone-trained, as filmed",suland-usa,3,8,0,0,324,0,0.0,,,,0.0,4436
+"own CNN, drone-trained, rescaled",suland-ita,1,3,0,0,157,0,0.0,,,,0.0,3743
+"own CNN, drone-trained, rescaled",suland-ita,2,3,0,0,157,0,0.0,,,,0.0,3743
+"own CNN, drone-trained, rescaled",suland-ita,3,3,0,0,157,0,0.0,,,,0.0,3743
+"own CNN, drone-trained, rescaled",suland-ita,1,5,0,0,157,0,0.0,,,,0.0,3743
+"own CNN, drone-trained, rescaled",suland-ita,2,5,0,0,157,0,0.0,,,,0.0,3743
+"own CNN, drone-trained, rescaled",suland-ita,3,5,0,0,157,0,0.0,,,,0.0,3743
+"own CNN, drone-trained, rescaled",suland-ita,1,8,0,0,157,0,0.0,,,,0.0,3743
+"own CNN, drone-trained, rescaled",suland-ita,2,8,0,0,157,0,0.0,,,,0.0,3743
+"own CNN, drone-trained, rescaled",suland-ita,3,8,0,0,157,0,0.0,,,,0.0,3743
+"own CNN, drone-trained, rescaled",suland-usa,1,3,0,0,324,0,0.0,,,,0.0,4436
+"own CNN, drone-trained, rescaled",suland-usa,2,3,0,0,324,0,0.0,,,,0.0,4436
+"own CNN, drone-trained, rescaled",suland-usa,3,3,0,0,324,0,0.0,,,,0.0,4436
+"own CNN, drone-trained, rescaled",suland-usa,1,5,0,0,324,0,0.0,,,,0.0,4436
+"own CNN, drone-trained, rescaled",suland-usa,2,5,0,0,324,0,0.0,,,,0.0,4436
+"own CNN, drone-trained, rescaled",suland-usa,3,5,0,0,324,0,0.0,,,,0.0,4436
+"own CNN, drone-trained, rescaled",suland-usa,1,8,0,0,324,0,0.0,,,,0.0,4436
+"own CNN, drone-trained, rescaled",suland-usa,2,8,0,0,324,0,0.0,,,,0.0,4436
+"own CNN, drone-trained, rescaled",suland-usa,3,8,0,0,324,0,0.0,,,,0.0,4436
+"yolo26s, Italy-trained",suland-ita,1,3,261,1,157,76,0.4840764331210191,1.0,8.0,15.0,0.2671653753673524,3743
+"yolo26s, Italy-trained",suland-ita,2,3,242,1,157,72,0.4585987261146497,1.0,7.5,14.0,0.2671653753673524,3743
+"yolo26s, Italy-trained",suland-ita,3,3,220,0,157,64,0.40764331210191085,2.0,8.0,13.5,0.0,3743
+"yolo26s, Italy-trained",suland-ita,1,5,167,1,157,68,0.43312101910828027,1.75,9.0,15.0,0.2671653753673524,3743
+"yolo26s, Italy-trained",suland-ita,2,5,159,1,157,68,0.43312101910828027,1.75,8.0,14.0,0.2671653753673524,3743
+"yolo26s, Italy-trained",suland-ita,3,5,146,0,157,62,0.39490445859872614,2.0,9.0,13.75,0.0,3743
+"yolo26s, Italy-trained",suland-ita,1,8,124,1,157,65,0.4140127388535032,2.0,8.0,15.0,0.2671653753673524,3743
+"yolo26s, Italy-trained",suland-ita,2,8,118,1,157,60,0.3821656050955414,3.75,10.0,15.0,0.2671653753673524,3743
+"yolo26s, Italy-trained",suland-ita,3,8,112,0,157,58,0.36942675159235666,3.0,9.0,14.0,0.0,3743
+"yolo26s, Italy-trained",suland-usa,1,3,277,0,324,41,0.12654320987654322,11.0,28.0,37.0,0.0,4436
+"yolo26s, Italy-trained",suland-usa,2,3,251,0,324,35,0.10802469135802469,12.5,29.0,37.5,0.0,4436
+"yolo26s, Italy-trained",suland-usa,3,3,230,0,324,28,0.08641975308641975,19.5,29.0,39.5,0.0,4436
+"yolo26s, Italy-trained",suland-usa,1,5,179,0,324,41,0.12654320987654322,11.0,26.0,36.0,0.0,4436
+"yolo26s, Italy-trained",suland-usa,2,5,166,0,324,35,0.10802469135802469,12.5,29.0,37.0,0.0,4436
+"yolo26s, Italy-trained",suland-usa,3,5,153,0,324,31,0.09567901234567901,15.5,29.0,38.5,0.0,4436
+"yolo26s, Italy-trained",suland-usa,1,8,128,0,324,40,0.12345679012345678,11.0,25.5,35.25,0.0,4436
+"yolo26s, Italy-trained",suland-usa,2,8,118,0,324,35,0.10802469135802469,12.5,29.0,37.0,0.0,4436
+"yolo26s, Italy-trained",suland-usa,3,8,113,0,324,32,0.09876543209876543,17.0,29.0,39.5,0.0,4436

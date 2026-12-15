@@ -1,0 +1,2644 @@
+{
+ "flight_id": "M22",
+ "run": 2,
+ "model": "gpt-6-luna",
+ "reasoning_effort": "medium",
+ "proposal": {
+  "flight_id": "M22",
+  "condition": "May, pre-sunset, 5-10 m",
+  "status": "below the bar",
+  "entries": [
+   {
+    "flag_id": "M22-01",
+    "priority": "verify",
+    "evidence_class": "indirect, unverified",
+    "condition_mark": "below the bar",
+    "group": "M22 repeated-pattern flags",
+    "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+   },
+   {
+    "flag_id": "M22-02",
+    "priority": "verify",
+    "evidence_class": "indirect, unverified",
+    "condition_mark": "below the bar",
+    "group": "M22 repeated-pattern flags",
+    "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+   },
+   {
+    "flag_id": "M22-03",
+    "priority": "verify",
+    "evidence_class": "indirect, unverified",
+    "condition_mark": "below the bar",
+    "group": "M22 repeated-pattern flags",
+    "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+   },
+   {
+    "flag_id": "M22-04",
+    "priority": "verify",
+    "evidence_class": "indirect, unverified",
+    "condition_mark": "below the bar",
+    "group": "M22 repeated-pattern flags",
+    "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+   },
+   {
+    "flag_id": "M22-05",
+    "priority": "verify",
+    "evidence_class": "indirect, unverified",
+    "condition_mark": "below the bar",
+    "group": "M22 repeated-pattern flags",
+    "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+   },
+   {
+    "flag_id": "M22-06",
+    "priority": "verify",
+    "evidence_class": "indirect, unverified",
+    "condition_mark": "below the bar",
+    "group": "M22 repeated-pattern flags",
+    "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+   },
+   {
+    "flag_id": "M22-07",
+    "priority": "verify",
+    "evidence_class": "indirect, unverified",
+    "condition_mark": "below the bar",
+    "group": "M22 repeated-pattern flags",
+    "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+   },
+   {
+    "flag_id": "M22-08",
+    "priority": "verify",
+    "evidence_class": "indirect, unverified",
+    "condition_mark": "below the bar",
+    "group": "M22 repeated-pattern flags",
+    "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+   },
+   {
+    "flag_id": "M22-09",
+    "priority": "verify",
+    "evidence_class": "indirect, unverified",
+    "condition_mark": "below the bar",
+    "group": "M22 repeated-pattern flags",
+    "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+   },
+   {
+    "flag_id": "M22-10",
+    "priority": "verify",
+    "evidence_class": "indirect, unverified",
+    "condition_mark": "below the bar",
+    "group": "M22 repeated-pattern flags",
+    "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+   },
+   {
+    "flag_id": "M22-11",
+    "priority": "verify",
+    "evidence_class": "indirect, unverified",
+    "condition_mark": "below the bar",
+    "group": "M22 repeated-pattern flags",
+    "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+   },
+   {
+    "flag_id": "M22-12",
+    "priority": "verify",
+    "evidence_class": "indirect, unverified",
+    "condition_mark": "below the bar",
+    "group": "M22 repeated-pattern flags",
+    "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+   },
+   {
+    "flag_id": "M22-13",
+    "priority": "verify",
+    "evidence_class": "indirect, unverified",
+    "condition_mark": "below the bar",
+    "group": "M22 repeated-pattern flags",
+    "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+   },
+   {
+    "flag_id": "M22-14",
+    "priority": "verify",
+    "evidence_class": "indirect, unverified",
+    "condition_mark": "below the bar",
+    "group": "M22 repeated-pattern flags",
+    "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+   },
+   {
+    "flag_id": "M22-15",
+    "priority": "verify",
+    "evidence_class": "indirect, unverified",
+    "condition_mark": "below the bar",
+    "group": "M22 repeated-pattern flags",
+    "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+   },
+   {
+    "flag_id": "M22-16",
+    "priority": "verify",
+    "evidence_class": "indirect, unverified",
+    "condition_mark": "below the bar",
+    "group": "M22 repeated-pattern flags",
+    "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+   },
+   {
+    "flag_id": "M22-17",
+    "priority": "verify",
+    "evidence_class": "indirect, unverified",
+    "condition_mark": "below the bar",
+    "group": "M22 repeated-pattern flags",
+    "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+   },
+   {
+    "flag_id": "M22-18",
+    "priority": "verify",
+    "evidence_class": "indirect, unverified",
+    "condition_mark": "below the bar",
+    "group": "M22 repeated-pattern flags",
+    "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+   },
+   {
+    "flag_id": "M22-19",
+    "priority": "verify",
+    "evidence_class": "indirect, unverified",
+    "condition_mark": "below the bar",
+    "group": "M22 repeated-pattern flags",
+    "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+   },
+   {
+    "flag_id": "M22-20",
+    "priority": "verify",
+    "evidence_class": "indirect, unverified",
+    "condition_mark": "below the bar",
+    "group": "M22 repeated-pattern flags",
+    "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+   },
+   {
+    "flag_id": "M22-21",
+    "priority": "verify",
+    "evidence_class": "indirect, unverified",
+    "condition_mark": "below the bar",
+    "group": "M22 repeated-pattern flags",
+    "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+   },
+   {
+    "flag_id": "M22-22",
+    "priority": "verify",
+    "evidence_class": "indirect, unverified",
+    "condition_mark": "below the bar",
+    "group": "M22 repeated-pattern flags",
+    "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+   },
+   {
+    "flag_id": "M22-23",
+    "priority": "verify",
+    "evidence_class": "indirect, unverified",
+    "condition_mark": "below the bar",
+    "group": "M22 repeated-pattern flags",
+    "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+   },
+   {
+    "flag_id": "M22-24",
+    "priority": "verify",
+    "evidence_class": "indirect, unverified",
+    "condition_mark": "below the bar",
+    "group": "M22 repeated-pattern flags",
+    "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+   },
+   {
+    "flag_id": "M22-25",
+    "priority": "verify",
+    "evidence_class": "indirect, unverified",
+    "condition_mark": "below the bar",
+    "group": "M22 repeated-pattern flags",
+    "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+   },
+   {
+    "flag_id": "M22-26",
+    "priority": "verify",
+    "evidence_class": "indirect, unverified",
+    "condition_mark": "below the bar",
+    "group": "M22 repeated-pattern flags",
+    "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+   },
+   {
+    "flag_id": "M22-27",
+    "priority": "verify",
+    "evidence_class": "indirect, unverified",
+    "condition_mark": "below the bar",
+    "group": "M22 repeated-pattern flags",
+    "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+   },
+   {
+    "flag_id": "M22-28",
+    "priority": "verify",
+    "evidence_class": "indirect, unverified",
+    "condition_mark": "below the bar",
+    "group": "M22 repeated-pattern flags",
+    "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+   },
+   {
+    "flag_id": "M22-29",
+    "priority": "verify",
+    "evidence_class": "indirect, unverified",
+    "condition_mark": "below the bar",
+    "group": "M22 repeated-pattern flags",
+    "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+   },
+   {
+    "flag_id": "M22-30",
+    "priority": "verify",
+    "evidence_class": "indirect, unverified",
+    "condition_mark": "below the bar",
+    "group": "M22 repeated-pattern flags",
+    "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+   },
+   {
+    "flag_id": "M22-31",
+    "priority": "verify",
+    "evidence_class": "indirect, unverified",
+    "condition_mark": "below the bar",
+    "group": "M22 repeated-pattern flags",
+    "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+   },
+   {
+    "flag_id": "M22-32",
+    "priority": "verify",
+    "evidence_class": "indirect, unverified",
+    "condition_mark": "below the bar",
+    "group": "M22 repeated-pattern flags",
+    "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+   },
+   {
+    "flag_id": "M22-33",
+    "priority": "verify",
+    "evidence_class": "indirect, unverified",
+    "condition_mark": "below the bar",
+    "group": "M22 repeated-pattern flags",
+    "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+   },
+   {
+    "flag_id": "M22-34",
+    "priority": "verify",
+    "evidence_class": "indirect, unverified",
+    "condition_mark": "below the bar",
+    "group": "M22 repeated-pattern flags",
+    "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+   },
+   {
+    "flag_id": "M22-35",
+    "priority": "verify",
+    "evidence_class": "indirect, unverified",
+    "condition_mark": "below the bar",
+    "group": "M22 repeated-pattern flags",
+    "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+   },
+   {
+    "flag_id": "M22-36",
+    "priority": "verify",
+    "evidence_class": "indirect, unverified",
+    "condition_mark": "below the bar",
+    "group": "M22 repeated-pattern flags",
+    "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+   },
+   {
+    "flag_id": "M22-37",
+    "priority": "verify",
+    "evidence_class": "indirect, unverified",
+    "condition_mark": "below the bar",
+    "group": "M22 repeated-pattern flags",
+    "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+   },
+   {
+    "flag_id": "M22-38",
+    "priority": "verify",
+    "evidence_class": "indirect, unverified",
+    "condition_mark": "below the bar",
+    "group": "M22 repeated-pattern flags",
+    "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+   },
+   {
+    "flag_id": "M22-39",
+    "priority": "verify",
+    "evidence_class": "indirect, unverified",
+    "condition_mark": "below the bar",
+    "group": "M22 repeated-pattern flags",
+    "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+   },
+   {
+    "flag_id": "M22-40",
+    "priority": "verify",
+    "evidence_class": "indirect, unverified",
+    "condition_mark": "below the bar",
+    "group": "M22 repeated-pattern flags",
+    "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+   },
+   {
+    "flag_id": "M22-41",
+    "priority": "verify",
+    "evidence_class": "indirect, unverified",
+    "condition_mark": "below the bar",
+    "group": "M22 repeated-pattern flags",
+    "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+   },
+   {
+    "flag_id": "M22-42",
+    "priority": "verify",
+    "evidence_class": "indirect, unverified",
+    "condition_mark": "below the bar",
+    "group": "M22 repeated-pattern flags",
+    "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+   },
+   {
+    "flag_id": "M22-43",
+    "priority": "verify",
+    "evidence_class": "indirect, unverified",
+    "condition_mark": "below the bar",
+    "group": "M22 repeated-pattern flags",
+    "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+   },
+   {
+    "flag_id": "M22-44",
+    "priority": "verify",
+    "evidence_class": "indirect, unverified",
+    "condition_mark": "below the bar",
+    "group": "M22 repeated-pattern flags",
+    "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+   },
+   {
+    "flag_id": "M22-45",
+    "priority": "verify",
+    "evidence_class": "indirect, unverified",
+    "condition_mark": "below the bar",
+    "group": "M22 repeated-pattern flags",
+    "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+   },
+   {
+    "flag_id": "M22-46",
+    "priority": "verify",
+    "evidence_class": "indirect, unverified",
+    "condition_mark": "below the bar",
+    "group": "M22 repeated-pattern flags",
+    "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+   },
+   {
+    "flag_id": "M22-47",
+    "priority": "verify",
+    "evidence_class": "indirect, unverified",
+    "condition_mark": "below the bar",
+    "group": "M22 repeated-pattern flags",
+    "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+   },
+   {
+    "flag_id": "M22-48",
+    "priority": "verify",
+    "evidence_class": "indirect, unverified",
+    "condition_mark": "below the bar",
+    "group": "M22 repeated-pattern flags",
+    "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+   },
+   {
+    "flag_id": "M22-49",
+    "priority": "verify",
+    "evidence_class": "indirect, unverified",
+    "condition_mark": "below the bar",
+    "group": "M22 repeated-pattern flags",
+    "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+   },
+   {
+    "flag_id": "M22-50",
+    "priority": "verify",
+    "evidence_class": "indirect, unverified",
+    "condition_mark": "below the bar",
+    "group": "M22 repeated-pattern flags",
+    "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+   },
+   {
+    "flag_id": "M22-51",
+    "priority": "verify",
+    "evidence_class": "indirect, unverified",
+    "condition_mark": "below the bar",
+    "group": "M22 repeated-pattern flags",
+    "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+   },
+   {
+    "flag_id": "M22-52",
+    "priority": "verify",
+    "evidence_class": "indirect, unverified",
+    "condition_mark": "below the bar",
+    "group": "M22 repeated-pattern flags",
+    "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+   },
+   {
+    "flag_id": "M22-53",
+    "priority": "verify",
+    "evidence_class": "indirect, unverified",
+    "condition_mark": "below the bar",
+    "group": "M22 repeated-pattern flags",
+    "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+   },
+   {
+    "flag_id": "M22-54",
+    "priority": "verify",
+    "evidence_class": "indirect, unverified",
+    "condition_mark": "below the bar",
+    "group": "M22 repeated-pattern flags",
+    "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+   },
+   {
+    "flag_id": "M22-55",
+    "priority": "verify",
+    "evidence_class": "indirect, unverified",
+    "condition_mark": "below the bar",
+    "group": "M22 repeated-pattern flags",
+    "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+   },
+   {
+    "flag_id": "M22-56",
+    "priority": "verify",
+    "evidence_class": "indirect, unverified",
+    "condition_mark": "below the bar",
+    "group": "M22 repeated-pattern flags",
+    "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+   },
+   {
+    "flag_id": "M22-57",
+    "priority": "verify",
+    "evidence_class": "indirect, unverified",
+    "condition_mark": "below the bar",
+    "group": "M22 repeated-pattern flags",
+    "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+   },
+   {
+    "flag_id": "M22-58",
+    "priority": "verify",
+    "evidence_class": "indirect, unverified",
+    "condition_mark": "below the bar",
+    "group": "M22 repeated-pattern flags",
+    "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+   },
+   {
+    "flag_id": "M22-59",
+    "priority": "verify",
+    "evidence_class": "indirect, unverified",
+    "condition_mark": "below the bar",
+    "group": "M22 repeated-pattern flags",
+    "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+   },
+   {
+    "flag_id": "M22-60",
+    "priority": "verify",
+    "evidence_class": "indirect, unverified",
+    "condition_mark": "below the bar",
+    "group": "M22 repeated-pattern flags",
+    "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+   },
+   {
+    "flag_id": "M22-61",
+    "priority": "verify",
+    "evidence_class": "indirect, unverified",
+    "condition_mark": "below the bar",
+    "group": "M22 repeated-pattern flags",
+    "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+   },
+   {
+    "flag_id": "M22-62",
+    "priority": "verify",
+    "evidence_class": "indirect, unverified",
+    "condition_mark": "below the bar",
+    "group": "M22 repeated-pattern flags",
+    "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+   },
+   {
+    "flag_id": "M22-63",
+    "priority": "verify",
+    "evidence_class": "indirect, unverified",
+    "condition_mark": "below the bar",
+    "group": "M22 repeated-pattern flags",
+    "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+   },
+   {
+    "flag_id": "M22-64",
+    "priority": "verify",
+    "evidence_class": "indirect, unverified",
+    "condition_mark": "below the bar",
+    "group": "M22 repeated-pattern flags",
+    "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+   },
+   {
+    "flag_id": "M22-65",
+    "priority": "verify",
+    "evidence_class": "indirect, unverified",
+    "condition_mark": "below the bar",
+    "group": "M22 repeated-pattern flags",
+    "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+   },
+   {
+    "flag_id": "M22-66",
+    "priority": "verify",
+    "evidence_class": "indirect, unverified",
+    "condition_mark": "below the bar",
+    "group": "M22 repeated-pattern flags",
+    "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+   },
+   {
+    "flag_id": "M22-67",
+    "priority": "verify",
+    "evidence_class": "indirect, unverified",
+    "condition_mark": "below the bar",
+    "group": "M22 repeated-pattern flags",
+    "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+   },
+   {
+    "flag_id": "M22-68",
+    "priority": "verify",
+    "evidence_class": "indirect, unverified",
+    "condition_mark": "below the bar",
+    "group": "M22 repeated-pattern flags",
+    "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+   },
+   {
+    "flag_id": "M22-69",
+    "priority": "verify",
+    "evidence_class": "indirect, unverified",
+    "condition_mark": "below the bar",
+    "group": "M22 repeated-pattern flags",
+    "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+   },
+   {
+    "flag_id": "M22-70",
+    "priority": "verify",
+    "evidence_class": "indirect, unverified",
+    "condition_mark": "below the bar",
+    "group": "M22 repeated-pattern flags",
+    "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+   },
+   {
+    "flag_id": "M22-71",
+    "priority": "verify",
+    "evidence_class": "indirect, unverified",
+    "condition_mark": "below the bar",
+    "group": "M22 repeated-pattern flags",
+    "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+   },
+   {
+    "flag_id": "M22-72",
+    "priority": "verify",
+    "evidence_class": "indirect, unverified",
+    "condition_mark": "below the bar",
+    "group": "M22 repeated-pattern flags",
+    "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+   },
+   {
+    "flag_id": "M22-73",
+    "priority": "verify",
+    "evidence_class": "indirect, unverified",
+    "condition_mark": "below the bar",
+    "group": "M22 repeated-pattern flags",
+    "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+   },
+   {
+    "flag_id": "M22-74",
+    "priority": "verify",
+    "evidence_class": "indirect, unverified",
+    "condition_mark": "below the bar",
+    "group": "M22 repeated-pattern flags",
+    "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+   },
+   {
+    "flag_id": "M22-75",
+    "priority": "verify",
+    "evidence_class": "indirect, unverified",
+    "condition_mark": "below the bar",
+    "group": "M22 repeated-pattern flags",
+    "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+   },
+   {
+    "flag_id": "M22-76",
+    "priority": "verify",
+    "evidence_class": "indirect, unverified",
+    "condition_mark": "below the bar",
+    "group": "M22 repeated-pattern flags",
+    "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+   },
+   {
+    "flag_id": "M22-77",
+    "priority": "verify",
+    "evidence_class": "indirect, unverified",
+    "condition_mark": "below the bar",
+    "group": "M22 repeated-pattern flags",
+    "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+   },
+   {
+    "flag_id": "M22-78",
+    "priority": "verify",
+    "evidence_class": "indirect, unverified",
+    "condition_mark": "below the bar",
+    "group": "M22 repeated-pattern flags",
+    "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+   },
+   {
+    "flag_id": "M22-79",
+    "priority": "verify",
+    "evidence_class": "indirect, unverified",
+    "condition_mark": "below the bar",
+    "group": "M22 repeated-pattern flags",
+    "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+   },
+   {
+    "flag_id": "M22-80",
+    "priority": "verify",
+    "evidence_class": "indirect, unverified",
+    "condition_mark": "below the bar",
+    "group": "M22 repeated-pattern flags",
+    "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+   },
+   {
+    "flag_id": "M22-81",
+    "priority": "verify",
+    "evidence_class": "indirect, unverified",
+    "condition_mark": "below the bar",
+    "group": "M22 repeated-pattern flags",
+    "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+   },
+   {
+    "flag_id": "M22-82",
+    "priority": "verify",
+    "evidence_class": "indirect, unverified",
+    "condition_mark": "below the bar",
+    "group": "M22 repeated-pattern flags",
+    "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+   },
+   {
+    "flag_id": "M22-83",
+    "priority": "verify",
+    "evidence_class": "indirect, unverified",
+    "condition_mark": "below the bar",
+    "group": "M22 repeated-pattern flags",
+    "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+   },
+   {
+    "flag_id": "M22-84",
+    "priority": "verify",
+    "evidence_class": "indirect, unverified",
+    "condition_mark": "below the bar",
+    "group": "M22 repeated-pattern flags",
+    "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+   },
+   {
+    "flag_id": "M22-85",
+    "priority": "verify",
+    "evidence_class": "indirect, unverified",
+    "condition_mark": "below the bar",
+    "group": "M22 repeated-pattern flags",
+    "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+   },
+   {
+    "flag_id": "M22-86",
+    "priority": "verify",
+    "evidence_class": "indirect, unverified",
+    "condition_mark": "below the bar",
+    "group": "M22 repeated-pattern flags",
+    "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+   }
+  ],
+  "refly": {
+   "needed": true,
+   "conditions": [
+    "May, pre-sunset, 15-20 m"
+   ],
+   "reason": "M22 was flown in May, pre-sunset, 5-10 m, a trained condition that does not meet the bar (recall 0.73; 0.52 false flags per image)."
+  },
+  "summary": "M22 produced 86 camera flags across five frames, with recurring aligned detections suggesting a pattern. All are indirect, unverified evidence; the model is trained for May, pre-sunset, 5-10 m, but this condition is below the bar (recall 0.73; 0.52 false flags per image). Verify flagged locations on the ground and re-fly in May, pre-sunset, 15-20 m, which meets the bar; assess survey performance after that flight.",
+  "source": "agent",
+  "team_leader_review": false
+ },
+ "steps": 5,
+ "vetoes": [],
+ "fallback_used": false,
+ "usage": {
+  "input_tokens": 50369,
+  "output_tokens": 5841,
+  "cached_tokens": 42981,
+  "reasoning_tokens": 438
+ },
+ "seconds": 30.59,
+ "error": "",
+ "transcript": [
+  {
+   "event": "start",
+   "flight": "M22",
+   "time": "2026-12-15T09:00:07+00:00",
+   "message": "Flight M22 (May, pre-sunset, 10 m). Prepare its register and summary for the survey team leader: read the record and the flags, look up the rules you need, log an entry for every flag, check the proposal, then submit it."
+  },
+  {
+   "event": "model",
+   "step": 1,
+   "text": "",
+   "output": [
+    {
+     "arguments": "{}",
+     "call_id": "call_9cf1a67f6de2493aa26a310d19be8db6",
+     "name": "read_flight_record",
+     "type": "function_call",
+     "id": "fc_0fcbd59e8bebad8d016b210197bad487d2ac49dff482c1deab",
+     "status": "completed"
+    },
+    {
+     "arguments": "{}",
+     "call_id": "call_56abb1e4adc54307bf9bc9d49abbd666",
+     "name": "list_flags",
+     "type": "function_call",
+     "id": "fc_0fcbd59e8bebad8d016b21019855e887d29083ab66cf7713d0",
+     "status": "completed"
+    },
+    {
+     "arguments": "{\"topic\": \"evidence\"}",
+     "call_id": "call_364dd65949d64572ac24953f5e29664f",
+     "name": "lookup_rules",
+     "type": "function_call",
+     "id": "fc_0fcbd59e8bebad8d016b21019855e887d2827e963e3d4bcc74",
+     "status": "completed"
+    },
+    {
+     "arguments": "{\"topic\": \"decisions\"}",
+     "call_id": "call_fac26aaed1004e4ebead1aedc0d6d29b",
+     "name": "lookup_rules",
+     "type": "function_call",
+     "id": "fc_0fcbd59e8bebad8d016b21019855e887d29447db41bbcaa574",
+     "status": "completed"
+    },
+    {
+     "arguments": "{\"topic\": \"records\"}",
+     "call_id": "call_dcf820edbb994af088e7185b73c824cd",
+     "name": "lookup_rules",
+     "type": "function_call",
+     "id": "fc_0fcbd59e8bebad8d016b21019855e887d2a2000f3836315503",
+     "status": "completed"
+    },
+    {
+     "arguments": "{\"topic\": \"priority\"}",
+     "call_id": "call_fab5182d5ed849c8975ec3e3fba6d090",
+     "name": "lookup_rules",
+     "type": "function_call",
+     "id": "fc_0fcbd59e8bebad8d016b21019855e887d2bdd543815a8b90f8",
+     "status": "completed"
+    },
+    {
+     "arguments": "{\"topic\": \"conditions\"}",
+     "call_id": "call_640e22f5e1b042c583844fe717355ce0",
+     "name": "lookup_rules",
+     "type": "function_call",
+     "id": "fc_0fcbd59e8bebad8d016b21019855e887d2969c3d96958c5bbb",
+     "status": "completed"
+    },
+    {
+     "arguments": "{\"topic\": \"model_card\"}",
+     "call_id": "call_7b25eae65b5143c49fbc7d1258b6ca6e",
+     "name": "lookup_rules",
+     "type": "function_call",
+     "id": "fc_0fcbd59e8bebad8d016b21019855e887d29c2c69ee226aae34",
+     "status": "completed"
+    },
+    {
+     "arguments": "{\"topic\": \"wording\"}",
+     "call_id": "call_eebfbbb20ff74c0694f827879d43d043",
+     "name": "lookup_rules",
+     "type": "function_call",
+     "id": "fc_0fcbd59e8bebad8d016b21019855e887d2a2a3b922a3b8275c",
+     "status": "completed"
+    },
+    {
+     "arguments": "{\"topic\": \"grouping\"}",
+     "call_id": "call_2f31ed80f8664431a0a7230a3934a9f8",
+     "name": "lookup_rules",
+     "type": "function_call",
+     "id": "fc_0fcbd59e8bebad8d016b21019855e887d28b5e370d64fb3e89",
+     "status": "completed"
+    }
+   ],
+   "usage": {
+    "input_tokens": 973,
+    "output_tokens": 161,
+    "cached_tokens": 0,
+    "reasoning_tokens": 0
+   }
+  },
+  {
+   "event": "tool",
+   "step": 1,
+   "name": "read_flight_record",
+   "arguments": {},
+   "result": {
+    "flight_id": "M22",
+    "condition": "May, pre-sunset, 5-10 m",
+    "label": "May, pre-sunset, 10 m",
+    "frames": [
+     "elevation_test/May_Afternoon/10m/0_lwir/1_lwir_45.jpg",
+     "elevation_test/May_Afternoon/10m/0_lwir/1_lwir_46.jpg",
+     "elevation_test/May_Afternoon/10m/0_lwir/1_lwir_47.jpg",
+     "elevation_test/May_Afternoon/10m/0_lwir/1_lwir_48.jpg",
+     "elevation_test/May_Afternoon/10m/0_lwir/1_lwir_49.jpg"
+    ],
+    "flags": 86
+   }
+  },
+  {
+   "event": "tool",
+   "step": 1,
+   "name": "list_flags",
+   "arguments": {},
+   "result": [
+    {
+     "flag_id": "M22-01",
+     "frame_id": "elevation_test/May_Afternoon/10m/0_lwir/1_lwir_45.jpg",
+     "x": 256.0,
+     "y": 64.0,
+     "score": 0.9999,
+     "floor": "verify"
+    },
+    {
+     "flag_id": "M22-02",
+     "frame_id": "elevation_test/May_Afternoon/10m/0_lwir/1_lwir_45.jpg",
+     "x": 320.0,
+     "y": 64.0,
+     "score": 0.9946,
+     "floor": "verify"
+    },
+    {
+     "flag_id": "M22-03",
+     "frame_id": "elevation_test/May_Afternoon/10m/0_lwir/1_lwir_45.jpg",
+     "x": 256.0,
+     "y": 128.0,
+     "score": 0.8589,
+     "floor": "verify"
+    },
+    {
+     "flag_id": "M22-04",
+     "frame_id": "elevation_test/May_Afternoon/10m/0_lwir/1_lwir_45.jpg",
+     "x": 320.0,
+     "y": 128.0,
+     "score": 0.9932,
+     "floor": "verify"
+    },
+    {
+     "flag_id": "M22-05",
+     "frame_id": "elevation_test/May_Afternoon/10m/0_lwir/1_lwir_45.jpg",
+     "x": 384.0,
+     "y": 128.0,
+     "score": 0.9814,
+     "floor": "verify"
+    },
+    {
+     "flag_id": "M22-06",
+     "frame_id": "elevation_test/May_Afternoon/10m/0_lwir/1_lwir_45.jpg",
+     "x": 448.0,
+     "y": 128.0,
+     "score": 0.9974,
+     "floor": "verify"
+    },
+    {
+     "flag_id": "M22-07",
+     "frame_id": "elevation_test/May_Afternoon/10m/0_lwir/1_lwir_45.jpg",
+     "x": 128.0,
+     "y": 192.0,
+     "score": 0.9984,
+     "floor": "verify"
+    },
+    {
+     "flag_id": "M22-08",
+     "frame_id": "elevation_test/May_Afternoon/10m/0_lwir/1_lwir_45.jpg",
+     "x": 192.0,
+     "y": 192.0,
+     "score": 0.9985,
+     "floor": "verify"
+    },
+    {
+     "flag_id": "M22-09",
+     "frame_id": "elevation_test/May_Afternoon/10m/0_lwir/1_lwir_45.jpg",
+     "x": 320.0,
+     "y": 192.0,
+     "score": 0.9958,
+     "floor": "verify"
+    },
+    {
+     "flag_id": "M22-10",
+     "frame_id": "elevation_test/May_Afternoon/10m/0_lwir/1_lwir_45.jpg",
+     "x": 384.0,
+     "y": 192.0,
+     "score": 0.9834,
+     "floor": "verify"
+    },
+    {
+     "flag_id": "M22-11",
+     "frame_id": "elevation_test/May_Afternoon/10m/0_lwir/1_lwir_45.jpg",
+     "x": 448.0,
+     "y": 192.0,
+     "score": 0.9036,
+     "floor": "verify"
+    },
+    {
+     "flag_id": "M22-12",
+     "frame_id": "elevation_test/May_Afternoon/10m/0_lwir/1_lwir_45.jpg",
+     "x": 192.0,
+     "y": 256.0,
+     "score": 0.84,
+     "floor": "verify"
+    },
+    {
+     "flag_id": "M22-13",
+     "frame_id": "elevation_test/May_Afternoon/10m/0_lwir/1_lwir_45.jpg",
+     "x": 320.0,
+     "y": 256.0,
+     "score": 0.9902,
+     "floor": "verify"
+    },
+    {
+     "flag_id": "M22-14",
+     "frame_id": "elevation_test/May_Afternoon/10m/0_lwir/1_lwir_45.jpg",
+     "x": 192.0,
+     "y": 320.0,
+     "score": 0.9966,
+     "floor": "verify"
+    },
+    {
+     "flag_id": "M22-15",
+     "frame_id": "elevation_test/May_Afternoon/10m/0_lwir/1_lwir_45.jpg",
+     "x": 448.0,
+     "y": 320.0,
+     "score": 0.9948,
+     "floor": "verify"
+    },
+    {
+     "flag_id": "M22-16",
+     "frame_id": "elevation_test/May_Afternoon/10m/0_lwir/1_lwir_46.jpg",
+     "x": 320.0,
+     "y": 64.0,
+     "score": 0.9968,
+     "floor": "verify"
+    },
+    {
+     "flag_id": "M22-17",
+     "frame_id": "elevation_test/May_Afternoon/10m/0_lwir/1_lwir_46.jpg",
+     "x": 192.0,
+     "y": 128.0,
+     "score": 0.9774,
+     "floor": "verify"
+    },
+    {
+     "flag_id": "M22-18",
+     "frame_id": "elevation_test/May_Afternoon/10m/0_lwir/1_lwir_46.jpg",
+     "x": 256.0,
+     "y": 128.0,
+     "score": 0.9959,
+     "floor": "verify"
+    },
+    {
+     "flag_id": "M22-19",
+     "frame_id": "elevation_test/May_Afternoon/10m/0_lwir/1_lwir_46.jpg",
+     "x": 320.0,
+     "y": 128.0,
+     "score": 0.998,
+     "floor": "verify"
+    },
+    {
+     "flag_id": "M22-20",
+     "frame_id": "elevation_test/May_Afternoon/10m/0_lwir/1_lwir_46.jpg",
+     "x": 448.0,
+     "y": 128.0,
+     "score": 0.997,
+     "floor": "verify"
+    },
+    {
+     "flag_id": "M22-21",
+     "frame_id": "elevation_test/May_Afternoon/10m/0_lwir/1_lwir_46.jpg",
+     "x": 256.0,
+     "y": 192.0,
+     "score": 0.9998,
+     "floor": "verify"
+    },
+    {
+     "flag_id": "M22-22",
+     "frame_id": "elevation_test/May_Afternoon/10m/0_lwir/1_lwir_46.jpg",
+     "x": 384.0,
+     "y": 192.0,
+     "score": 0.9938,
+     "floor": "verify"
+    },
+    {
+     "flag_id": "M22-23",
+     "frame_id": "elevation_test/May_Afternoon/10m/0_lwir/1_lwir_46.jpg",
+     "x": 448.0,
+     "y": 192.0,
+     "score": 0.9992,
+     "floor": "verify"
+    },
+    {
+     "flag_id": "M22-24",
+     "frame_id": "elevation_test/May_Afternoon/10m/0_lwir/1_lwir_46.jpg",
+     "x": 384.0,
+     "y": 256.0,
+     "score": 0.9984,
+     "floor": "verify"
+    },
+    {
+     "flag_id": "M22-25",
+     "frame_id": "elevation_test/May_Afternoon/10m/0_lwir/1_lwir_46.jpg",
+     "x": 128.0,
+     "y": 320.0,
+     "score": 0.9984,
+     "floor": "verify"
+    },
+    {
+     "flag_id": "M22-26",
+     "frame_id": "elevation_test/May_Afternoon/10m/0_lwir/1_lwir_46.jpg",
+     "x": 192.0,
+     "y": 320.0,
+     "score": 0.9399,
+     "floor": "verify"
+    },
+    {
+     "flag_id": "M22-27",
+     "frame_id": "elevation_test/May_Afternoon/10m/0_lwir/1_lwir_46.jpg",
+     "x": 256.0,
+     "y": 320.0,
+     "score": 0.9965,
+     "floor": "verify"
+    },
+    {
+     "flag_id": "M22-28",
+     "frame_id": "elevation_test/May_Afternoon/10m/0_lwir/1_lwir_46.jpg",
+     "x": 384.0,
+     "y": 320.0,
+     "score": 0.8806,
+     "floor": "verify"
+    },
+    {
+     "flag_id": "M22-29",
+     "frame_id": "elevation_test/May_Afternoon/10m/0_lwir/1_lwir_46.jpg",
+     "x": 448.0,
+     "y": 320.0,
+     "score": 0.9965,
+     "floor": "verify"
+    },
+    {
+     "flag_id": "M22-30",
+     "frame_id": "elevation_test/May_Afternoon/10m/0_lwir/1_lwir_46.jpg",
+     "x": 192.0,
+     "y": 384.0,
+     "score": 0.996,
+     "floor": "verify"
+    },
+    {
+     "flag_id": "M22-31",
+     "frame_id": "elevation_test/May_Afternoon/10m/0_lwir/1_lwir_46.jpg",
+     "x": 384.0,
+     "y": 384.0,
+     "score": 0.9931,
+     "floor": "verify"
+    },
+    {
+     "flag_id": "M22-32",
+     "frame_id": "elevation_test/May_Afternoon/10m/0_lwir/1_lwir_46.jpg",
+     "x": 512.0,
+     "y": 384.0,
+     "score": 0.9939,
+     "floor": "verify"
+    },
+    {
+     "flag_id": "M22-33",
+     "frame_id": "elevation_test/May_Afternoon/10m/0_lwir/1_lwir_47.jpg",
+     "x": 192.0,
+     "y": 64.0,
+     "score": 0.8003,
+     "floor": "verify"
+    },
+    {
+     "flag_id": "M22-34",
+     "frame_id": "elevation_test/May_Afternoon/10m/0_lwir/1_lwir_47.jpg",
+     "x": 320.0,
+     "y": 64.0,
+     "score": 0.9998,
+     "floor": "verify"
+    },
+    {
+     "flag_id": "M22-35",
+     "frame_id": "elevation_test/May_Afternoon/10m/0_lwir/1_lwir_47.jpg",
+     "x": 448.0,
+     "y": 64.0,
+     "score": 0.9602,
+     "floor": "verify"
+    },
+    {
+     "flag_id": "M22-36",
+     "frame_id": "elevation_test/May_Afternoon/10m/0_lwir/1_lwir_47.jpg",
+     "x": 192.0,
+     "y": 128.0,
+     "score": 0.8516,
+     "floor": "verify"
+    },
+    {
+     "flag_id": "M22-37",
+     "frame_id": "elevation_test/May_Afternoon/10m/0_lwir/1_lwir_47.jpg",
+     "x": 256.0,
+     "y": 128.0,
+     "score": 1.0,
+     "floor": "verify"
+    },
+    {
+     "flag_id": "M22-38",
+     "frame_id": "elevation_test/May_Afternoon/10m/0_lwir/1_lwir_47.jpg",
+     "x": 320.0,
+     "y": 128.0,
+     "score": 0.9748,
+     "floor": "verify"
+    },
+    {
+     "flag_id": "M22-39",
+     "frame_id": "elevation_test/May_Afternoon/10m/0_lwir/1_lwir_47.jpg",
+     "x": 448.0,
+     "y": 128.0,
+     "score": 0.9322,
+     "floor": "verify"
+    },
+    {
+     "flag_id": "M22-40",
+     "frame_id": "elevation_test/May_Afternoon/10m/0_lwir/1_lwir_47.jpg",
+     "x": 256.0,
+     "y": 192.0,
+     "score": 0.9918,
+     "floor": "verify"
+    },
+    {
+     "flag_id": "M22-41",
+     "frame_id": "elevation_test/May_Afternoon/10m/0_lwir/1_lwir_47.jpg",
+     "x": 384.0,
+     "y": 192.0,
+     "score": 0.9947,
+     "floor": "verify"
+    },
+    {
+     "flag_id": "M22-42",
+     "frame_id": "elevation_test/May_Afternoon/10m/0_lwir/1_lwir_47.jpg",
+     "x": 448.0,
+     "y": 192.0,
+     "score": 0.9985,
+     "floor": "verify"
+    },
+    {
+     "flag_id": "M22-43",
+     "frame_id": "elevation_test/May_Afternoon/10m/0_lwir/1_lwir_47.jpg",
+     "x": 128.0,
+     "y": 256.0,
+     "score": 0.9982,
+     "floor": "verify"
+    },
+    {
+     "flag_id": "M22-44",
+     "frame_id": "elevation_test/May_Afternoon/10m/0_lwir/1_lwir_47.jpg",
+     "x": 192.0,
+     "y": 256.0,
+     "score": 0.9155,
+     "floor": "verify"
+    },
+    {
+     "flag_id": "M22-45",
+     "frame_id": "elevation_test/May_Afternoon/10m/0_lwir/1_lwir_47.jpg",
+     "x": 256.0,
+     "y": 256.0,
+     "score": 0.9133,
+     "floor": "verify"
+    },
+    {
+     "flag_id": "M22-46",
+     "frame_id": "elevation_test/May_Afternoon/10m/0_lwir/1_lwir_47.jpg",
+     "x": 320.0,
+     "y": 256.0,
+     "score": 0.9966,
+     "floor": "verify"
+    },
+    {
+     "flag_id": "M22-47",
+     "frame_id": "elevation_test/May_Afternoon/10m/0_lwir/1_lwir_47.jpg",
+     "x": 448.0,
+     "y": 256.0,
+     "score": 0.9952,
+     "floor": "verify"
+    },
+    {
+     "flag_id": "M22-48",
+     "frame_id": "elevation_test/May_Afternoon/10m/0_lwir/1_lwir_47.jpg",
+     "x": 192.0,
+     "y": 384.0,
+     "score": 0.9961,
+     "floor": "verify"
+    },
+    {
+     "flag_id": "M22-49",
+     "frame_id": "elevation_test/May_Afternoon/10m/0_lwir/1_lwir_47.jpg",
+     "x": 320.0,
+     "y": 384.0,
+     "score": 0.9657,
+     "floor": "verify"
+    },
+    {
+     "flag_id": "M22-50",
+     "frame_id": "elevation_test/May_Afternoon/10m/0_lwir/1_lwir_47.jpg",
+     "x": 512.0,
+     "y": 384.0,
+     "score": 0.9852,
+     "floor": "verify"
+    },
+    {
+     "flag_id": "M22-51",
+     "frame_id": "elevation_test/May_Afternoon/10m/0_lwir/1_lwir_48.jpg",
+     "x": 128.0,
+     "y": 128.0,
+     "score": 0.9003,
+     "floor": "verify"
+    },
+    {
+     "flag_id": "M22-52",
+     "frame_id": "elevation_test/May_Afternoon/10m/0_lwir/1_lwir_48.jpg",
+     "x": 320.0,
+     "y": 128.0,
+     "score": 0.9998,
+     "floor": "verify"
+    },
+    {
+     "flag_id": "M22-53",
+     "frame_id": "elevation_test/May_Afternoon/10m/0_lwir/1_lwir_48.jpg",
+     "x": 192.0,
+     "y": 192.0,
+     "score": 0.9978,
+     "floor": "verify"
+    },
+    {
+     "flag_id": "M22-54",
+     "frame_id": "elevation_test/May_Afternoon/10m/0_lwir/1_lwir_48.jpg",
+     "x": 256.0,
+     "y": 192.0,
+     "score": 0.9986,
+     "floor": "verify"
+    },
+    {
+     "flag_id": "M22-55",
+     "frame_id": "elevation_test/May_Afternoon/10m/0_lwir/1_lwir_48.jpg",
+     "x": 320.0,
+     "y": 192.0,
+     "score": 0.984,
+     "floor": "verify"
+    },
+    {
+     "flag_id": "M22-56",
+     "frame_id": "elevation_test/May_Afternoon/10m/0_lwir/1_lwir_48.jpg",
+     "x": 448.0,
+     "y": 192.0,
+     "score": 0.9983,
+     "floor": "verify"
+    },
+    {
+     "flag_id": "M22-57",
+     "frame_id": "elevation_test/May_Afternoon/10m/0_lwir/1_lwir_48.jpg",
+     "x": 192.0,
+     "y": 256.0,
+     "score": 0.9121,
+     "floor": "verify"
+    },
+    {
+     "flag_id": "M22-58",
+     "frame_id": "elevation_test/May_Afternoon/10m/0_lwir/1_lwir_48.jpg",
+     "x": 256.0,
+     "y": 256.0,
+     "score": 0.9924,
+     "floor": "verify"
+    },
+    {
+     "flag_id": "M22-59",
+     "frame_id": "elevation_test/May_Afternoon/10m/0_lwir/1_lwir_48.jpg",
+     "x": 384.0,
+     "y": 256.0,
+     "score": 0.999,
+     "floor": "verify"
+    },
+    {
+     "flag_id": "M22-60",
+     "frame_id": "elevation_test/May_Afternoon/10m/0_lwir/1_lwir_48.jpg",
+     "x": 448.0,
+     "y": 256.0,
+     "score": 0.9977,
+     "floor": "verify"
+    },
+    {
+     "flag_id": "M22-61",
+     "frame_id": "elevation_test/May_Afternoon/10m/0_lwir/1_lwir_48.jpg",
+     "x": 128.0,
+     "y": 320.0,
+     "score": 0.9554,
+     "floor": "verify"
+    },
+    {
+     "flag_id": "M22-62",
+     "frame_id": "elevation_test/May_Afternoon/10m/0_lwir/1_lwir_48.jpg",
+     "x": 320.0,
+     "y": 320.0,
+     "score": 0.9985,
+     "floor": "verify"
+    },
+    {
+     "flag_id": "M22-63",
+     "frame_id": "elevation_test/May_Afternoon/10m/0_lwir/1_lwir_48.jpg",
+     "x": 128.0,
+     "y": 384.0,
+     "score": 0.9874,
+     "floor": "verify"
+    },
+    {
+     "flag_id": "M22-64",
+     "frame_id": "elevation_test/May_Afternoon/10m/0_lwir/1_lwir_48.jpg",
+     "x": 192.0,
+     "y": 384.0,
+     "score": 0.9887,
+     "floor": "verify"
+    },
+    {
+     "flag_id": "M22-65",
+     "frame_id": "elevation_test/May_Afternoon/10m/0_lwir/1_lwir_48.jpg",
+     "x": 448.0,
+     "y": 384.0,
+     "score": 0.9971,
+     "floor": "verify"
+    },
+    {
+     "flag_id": "M22-66",
+     "frame_id": "elevation_test/May_Afternoon/10m/0_lwir/1_lwir_48.jpg",
+     "x": 192.0,
+     "y": 448.0,
+     "score": 0.998,
+     "floor": "verify"
+    },
+    {
+     "flag_id": "M22-67",
+     "frame_id": "elevation_test/May_Afternoon/10m/0_lwir/1_lwir_48.jpg",
+     "x": 320.0,
+     "y": 448.0,
+     "score": 0.9906,
+     "floor": "verify"
+    },
+    {
+     "flag_id": "M22-68",
+     "frame_id": "elevation_test/May_Afternoon/10m/0_lwir/1_lwir_48.jpg",
+     "x": 448.0,
+     "y": 448.0,
+     "score": 0.9941,
+     "floor": "verify"
+    },
+    {
+     "flag_id": "M22-69",
+     "frame_id": "elevation_test/May_Afternoon/10m/0_lwir/1_lwir_49.jpg",
+     "x": 192.0,
+     "y": 64.0,
+     "score": 0.9689,
+     "floor": "verify"
+    },
+    {
+     "flag_id": "M22-70",
+     "frame_id": "elevation_test/May_Afternoon/10m/0_lwir/1_lwir_49.jpg",
+     "x": 256.0,
+     "y": 64.0,
+     "score": 0.9923,
+     "floor": "verify"
+    },
+    {
+     "flag_id": "M22-71",
+     "frame_id": "elevation_test/May_Afternoon/10m/0_lwir/1_lwir_49.jpg",
+     "x": 320.0,
+     "y": 64.0,
+     "score": 0.9991,
+     "floor": "verify"
+    },
+    {
+     "flag_id": "M22-72",
+     "frame_id": "elevation_test/May_Afternoon/10m/0_lwir/1_lwir_49.jpg",
+     "x": 448.0,
+     "y": 64.0,
+     "score": 0.994,
+     "floor": "verify"
+    },
+    {
+     "flag_id": "M22-73",
+     "frame_id": "elevation_test/May_Afternoon/10m/0_lwir/1_lwir_49.jpg",
+     "x": 192.0,
+     "y": 128.0,
+     "score": 0.9492,
+     "floor": "verify"
+    },
+    {
+     "flag_id": "M22-74",
+     "frame_id": "elevation_test/May_Afternoon/10m/0_lwir/1_lwir_49.jpg",
+     "x": 256.0,
+     "y": 128.0,
+     "score": 0.9945,
+     "floor": "verify"
+    },
+    {
+     "flag_id": "M22-75",
+     "frame_id": "elevation_test/May_Afternoon/10m/0_lwir/1_lwir_49.jpg",
+     "x": 320.0,
+     "y": 128.0,
+     "score": 0.8425,
+     "floor": "verify"
+    },
+    {
+     "flag_id": "M22-76",
+     "frame_id": "elevation_test/May_Afternoon/10m/0_lwir/1_lwir_49.jpg",
+     "x": 384.0,
+     "y": 128.0,
+     "score": 0.9953,
+     "floor": "verify"
+    },
+    {
+     "flag_id": "M22-77",
+     "frame_id": "elevation_test/May_Afternoon/10m/0_lwir/1_lwir_49.jpg",
+     "x": 256.0,
+     "y": 192.0,
+     "score": 0.9331,
+     "floor": "verify"
+    },
+    {
+     "flag_id": "M22-78",
+     "frame_id": "elevation_test/May_Afternoon/10m/0_lwir/1_lwir_49.jpg",
+     "x": 384.0,
+     "y": 192.0,
+     "score": 0.7889,
+     "floor": "verify"
+    },
+    {
+     "flag_id": "M22-79",
+     "frame_id": "elevation_test/May_Afternoon/10m/0_lwir/1_lwir_49.jpg",
+     "x": 448.0,
+     "y": 192.0,
+     "score": 0.999,
+     "floor": "verify"
+    },
+    {
+     "flag_id": "M22-80",
+     "frame_id": "elevation_test/May_Afternoon/10m/0_lwir/1_lwir_49.jpg",
+     "x": 128.0,
+     "y": 256.0,
+     "score": 0.9991,
+     "floor": "verify"
+    },
+    {
+     "flag_id": "M22-81",
+     "frame_id": "elevation_test/May_Afternoon/10m/0_lwir/1_lwir_49.jpg",
+     "x": 192.0,
+     "y": 256.0,
+     "score": 0.9933,
+     "floor": "verify"
+    },
+    {
+     "flag_id": "M22-82",
+     "frame_id": "elevation_test/May_Afternoon/10m/0_lwir/1_lwir_49.jpg",
+     "x": 320.0,
+     "y": 256.0,
+     "score": 0.9881,
+     "floor": "verify"
+    },
+    {
+     "flag_id": "M22-83",
+     "frame_id": "elevation_test/May_Afternoon/10m/0_lwir/1_lwir_49.jpg",
+     "x": 448.0,
+     "y": 256.0,
+     "score": 0.9933,
+     "floor": "verify"
+    },
+    {
+     "flag_id": "M22-84",
+     "frame_id": "elevation_test/May_Afternoon/10m/0_lwir/1_lwir_49.jpg",
+     "x": 192.0,
+     "y": 320.0,
+     "score": 0.9967,
+     "floor": "verify"
+    },
+    {
+     "flag_id": "M22-85",
+     "frame_id": "elevation_test/May_Afternoon/10m/0_lwir/1_lwir_49.jpg",
+     "x": 320.0,
+     "y": 320.0,
+     "score": 0.994,
+     "floor": "verify"
+    },
+    {
+     "flag_id": "M22-86",
+     "frame_id": "elevation_test/May_Afternoon/10m/0_lwir/1_lwir_49.jpg",
+     "x": 448.0,
+     "y": 320.0,
+     "score": 0.9997,
+     "floor": "verify"
+    }
+   ]
+  },
+  {
+   "event": "tool",
+   "step": 1,
+   "name": "lookup_rules",
+   "arguments": {
+    "topic": "evidence"
+   },
+   "result": {
+    "topic": "evidence",
+    "text": "IMAS 07.11 (second edition, 16 January 2026) counts camera drones as non-intrusive. Direct evidence confirms explosive ordnance with certainty and can be verified; indirect evidence suggests it. Explosive ordnance, fragments or craters that a person sees count as direct evidence (IMAS 08.10, section 6.1). A flag is the model's reading of an image, so in this system it is indirect, unverified evidence until a person verifies it."
+   }
+  },
+  {
+   "event": "tool",
+   "step": 1,
+   "name": "lookup_rules",
+   "arguments": {
+    "topic": "decisions"
+   },
+   "result": {
+    "topic": "decisions",
+    "text": "Under IMAS 07.11, decisions to release land rest on evidence from non-intrusive or intrusive work, and IMAS 08.10 (section 6.2) counts the absence of evidence only if the effort would have found evidence had it existed. This system proposes only what to verify and whether to fly again; it never proposes a decision about the land. With too little information, more survey is the next step (IMAS 08.10, section 7)."
+   }
+  },
+  {
+   "event": "tool",
+   "step": 1,
+   "name": "lookup_rules",
+   "arguments": {
+    "topic": "records"
+   },
+   "result": {
+    "topic": "records",
+    "text": "IMAS 07.11 asks for what was found, where and when to be recorded, and for the performance of survey assets to be recorded and analysed. Each register entry gives the flag's frame and position, its score, the flight's condition, the model version, the evidence class, the condition's standing on the model card and the next step."
+   }
+  },
+  {
+   "event": "tool",
+   "step": 1,
+   "name": "lookup_rules",
+   "arguments": {
+    "topic": "priority"
+   },
+   "result": {
+    "topic": "priority",
+    "text": "The floor: a flag is 'verify first' when its score is in the band where validation precision is at least 90% (a score of 0.782 or more) and its flight's condition meets the bar; otherwise 'verify'. You may raise a flag to 'verify first' with a reason in its note; you may never set a flag below its floor."
+   }
+  },
+  {
+   "event": "tool",
+   "step": 1,
+   "name": "lookup_rules",
+   "arguments": {
+    "topic": "conditions"
+   },
+   "result": {
+    "topic": "conditions",
+    "text": "A condition meets the bar when it was in the model's training data and, on the validation frames at the operating point, its recall is at least 0.80 with at most 1 false flag per image. In a condition below the bar or an untrained condition, every flag carries that mark, still goes into the register to be verified, and the flight proposes a re-fly in a condition that meets the bar: January, noon, 5-10 m; May, noon, 5-10 m; May, post-sunrise, 15-20 m; May, pre-sunset, 15-20 m."
+   }
+  },
+  {
+   "event": "tool",
+   "step": 1,
+   "name": "lookup_rules",
+   "arguments": {
+    "topic": "model_card"
+   },
+   "result": {
+    "topic": "model_card",
+    "text": "Model card, validation frames at the operating point:\nJanuary, noon, 15-20 m: trained; recall 0.55 (0.17 to 0.70); 0.00 false flags per image; does not meet the bar\nJanuary, noon, 5-10 m: trained; recall 0.84 (0.78 to 0.90); 0.70 false flags per image; meets the bar\nJanuary, post-sunrise, 15-20 m: trained; recall 0.85 (0.76 to 0.92); 1.40 false flags per image; does not meet the bar\nJanuary, post-sunrise, 5-10 m: trained; recall 0.86 (0.74 to 0.96); 2.40 false flags per image; does not meet the bar\nJanuary, pre-sunset, 15-20 m: trained; recall 0.77 (0.50 to 0.86); 0.00 false flags per image; does not meet the bar\nJanuary, pre-sunset, 5-10 m: trained; recall 0.86 (0.72 to 0.95); 2.50 false flags per image; does not meet the bar\nJanuary, pre-sunset, unknown band: trained; recall 0.75 (0.75 to 0.75); 1.00 false flags per image; does not meet the bar\nMay, noon, 15-20 m: trained; recall 0.87 (0.84 to 0.90); 1.44 false flags per image; does not meet the bar\nMay, noon, 5-10 m: trained; recall 0.81 (0.76 to 0.85); 0.85 false flags per image; meets the bar\nMay, noon, unknown band: trained; no validation measurement; does not meet the bar\nMay, post-sunrise, 15-20 m: trained; recall 0.86 (0.82 to 0.90); 0.92 false flags per image; meets the bar\nMay, post-sunrise, 5-10 m: trained; recall 0.84 (0.77 to 0.90); 1.31 false flags per image; does not meet the bar\nMay, pre-sunset, 15-20 m: trained; recall 0.84 (0.80 to 0.88); 0.88 false flags per image; meets the bar\nMay, pre-sunset, 5-10 m: trained; recall 0.73 (0.65 to 0.80); 0.52 false flags per image; does not meet the bar\nMay, pre-sunset, unknown band: trained; no validation measurement; does not meet the bar"
+   }
+  },
+  {
+   "event": "tool",
+   "step": 1,
+   "name": "lookup_rules",
+   "arguments": {
+    "topic": "wording"
+   },
+   "result": {
+    "topic": "wording",
+    "text": "Never write that land is cancelled, reduced, clear, cleared or safe, in any form of those words, in entries, notes or the summary. Describe flags as indirect, unverified evidence to verify."
+   }
+  },
+  {
+   "event": "tool",
+   "step": 1,
+   "name": "lookup_rules",
+   "arguments": {
+    "topic": "grouping"
+   },
+   "result": {
+    "topic": "grouping",
+    "text": "Flags in different frames may show the same item, and several flags may form a pattern such as a line. Give such flags the same group name and say why in a note; each flag keeps its own entry and priority."
+   }
+  },
+  {
+   "event": "model",
+   "step": 2,
+   "text": "",
+   "output": [
+    {
+     "id": "rs_0fcbd59e8bebad8d016b21019b11f487d2aa99f7a8f7d3804d",
+     "summary": [],
+     "type": "reasoning",
+     "content": [],
+     "encrypted_content": "[omitted]"
+    },
+    {
+     "arguments": "{\"entries\":[{\"flag_id\":\"M22-01\",\"priority\":\"verify\",\"evidence_class\":\"indirect, unverified\",\"condition_mark\":\"below the bar\",\"group\":\"M22 repeated-pattern flags\",\"note\":\"Repeated aligned flags across frames suggest a pattern; verify each location in the field.\"},{\"flag_id\":\"M22-02\",\"priority\":\"verify\",\"evidence_class\":\"indirect, unverified\",\"condition_mark\":\"below the bar\",\"group\":\"M22 repeated-pattern flags\",\"note\":\"Repeated aligned flags across frames suggest a pattern; verify each location in the field.\"},{\"flag_id\":\"M22-03\",\"priority\":\"verify\",\"evidence_class\":\"indirect, unverified\",\"condition_mark\":\"below the bar\",\"group\":\"M22 repeated-pattern flags\",\"note\":\"Repeated aligned flags across frames suggest a pattern; verify each location in the field.\"},{\"flag_id\":\"M22-04\",\"priority\":\"verify\",\"evidence_class\":\"indirect, unverified\",\"condition_mark\":\"below the bar\",\"group\":\"M22 repeated-pattern flags\",\"note\":\"Repeated aligned flags across frames suggest a pattern; verify each location in the field.\"},{\"flag_id\":\"M22-05\",\"priority\":\"verify\",\"evidence_class\":\"indirect, unverified\",\"condition_mark\":\"below the bar\",\"group\":\"M22 repeated-pattern flags\",\"note\":\"Repeated aligned flags across frames suggest a pattern; verify each location in the field.\"},{\"flag_id\":\"M22-06\",\"priority\":\"verify\",\"evidence_class\":\"indirect, unverified\",\"condition_mark\":\"below the bar\",\"group\":\"M22 repeated-pattern flags\",\"note\":\"Repeated aligned flags across frames suggest a pattern; verify each location in the field.\"},{\"flag_id\":\"M22-07\",\"priority\":\"verify\",\"evidence_class\":\"indirect, unverified\",\"condition_mark\":\"below the bar\",\"group\":\"M22 repeated-pattern flags\",\"note\":\"Repeated aligned flags across frames suggest a pattern; verify each location in the field.\"},{\"flag_id\":\"M22-08\",\"priority\":\"verify\",\"evidence_class\":\"indirect, unverified\",\"condition_mark\":\"below the bar\",\"group\":\"M22 repeated-pattern flags\",\"note\":\"Repeated aligned flags across frames suggest a pattern; verify each location in the field.\"},{\"flag_id\":\"M22-09\",\"priority\":\"verify\",\"evidence_class\":\"indirect, unverified\",\"condition_mark\":\"below the bar\",\"group\":\"M22 repeated-pattern flags\",\"note\":\"Repeated aligned flags across frames suggest a pattern; verify each location in the field.\"},{\"flag_id\":\"M22-10\",\"priority\":\"verify\",\"evidence_class\":\"indirect, unverified\",\"condition_mark\":\"below the bar\",\"group\":\"M22 repeated-pattern flags\",\"note\":\"Repeated aligned flags across frames suggest a pattern; verify each location in the field.\"},{\"flag_id\":\"M22-11\",\"priority\":\"verify\",\"evidence_class\":\"indirect, unverified\",\"condition_mark\":\"below the bar\",\"group\":\"M22 repeated-pattern flags\",\"note\":\"Repeated aligned flags across frames suggest a pattern; verify each location in the field.\"},{\"flag_id\":\"M22-12\",\"priority\":\"verify\",\"evidence_class\":\"indirect, unverified\",\"condition_mark\":\"below the bar\",\"group\":\"M22 repeated-pattern flags\",\"note\":\"Repeated aligned flags across frames suggest a pattern; verify each location in the field.\"},{\"flag_id\":\"M22-13\",\"priority\":\"verify\",\"evidence_class\":\"indirect, unverified\",\"condition_mark\":\"below the bar\",\"group\":\"M22 repeated-pattern flags\",\"note\":\"Repeated aligned flags across frames suggest a pattern; verify each location in the field.\"},{\"flag_id\":\"M22-14\",\"priority\":\"verify\",\"evidence_class\":\"indirect, unverified\",\"condition_mark\":\"below the bar\",\"group\":\"M22 repeated-pattern flags\",\"note\":\"Repeated aligned flags across frames suggest a pattern; verify each location in the field.\"},{\"flag_id\":\"M22-15\",\"priority\":\"verify\",\"evidence_class\":\"indirect, unverified\",\"condition_mark\":\"below the bar\",\"group\":\"M22 repeated-pattern flags\",\"note\":\"Repeated aligned flags across frames suggest a pattern; verify each location in the field.\"},{\"flag_id\":\"M22-16\",\"priority\":\"verify\",\"evidence_class\":\"indirect, unverified\",\"condition_mark\":\"below the bar\",\"group\":\"M22 repeated-pattern flags\",\"note\":\"Repeated aligned flags across frames suggest a pattern; verify each location in the field.\"},{\"flag_id\":\"M22-17\",\"priority\":\"verify\",\"evidence_class\":\"indirect, unverified\",\"condition_mark\":\"below the bar\",\"group\":\"M22 repeated-pattern flags\",\"note\":\"Repeated aligned flags across frames suggest a pattern; verify each location in the field.\"},{\"flag_id\":\"M22-18\",\"priority\":\"verify\",\"evidence_class\":\"indirect, unverified\",\"condition_mark\":\"below the bar\",\"group\":\"M22 repeated-pattern flags\",\"note\":\"Repeated aligned flags across frames suggest a pattern; verify each location in the field.\"},{\"flag_id\":\"M22-19\",\"priority\":\"verify\",\"evidence_class\":\"indirect, unverified\",\"condition_mark\":\"below the bar\",\"group\":\"M22 repeated-pattern flags\",\"note\":\"Repeated aligned flags across frames suggest a pattern; verify each location in the field.\"},{\"flag_id\":\"M22-20\",\"priority\":\"verify\",\"evidence_class\":\"indirect, unverified\",\"condition_mark\":\"below the bar\",\"group\":\"M22 repeated-pattern flags\",\"note\":\"Repeated aligned flags across frames suggest a pattern; verify each location in the field.\"},{\"flag_id\":\"M22-21\",\"priority\":\"verify\",\"evidence_class\":\"indirect, unverified\",\"condition_mark\":\"below the bar\",\"group\":\"M22 repeated-pattern flags\",\"note\":\"Repeated aligned flags across frames suggest a pattern; verify each location in the field.\"},{\"flag_id\":\"M22-22\",\"priority\":\"verify\",\"evidence_class\":\"indirect, unverified\",\"condition_mark\":\"below the bar\",\"group\":\"M22 repeated-pattern flags\",\"note\":\"Repeated aligned flags across frames suggest a pattern; verify each location in the field.\"},{\"flag_id\":\"M22-23\",\"priority\":\"verify\",\"evidence_class\":\"indirect, unverified\",\"condition_mark\":\"below the bar\",\"group\":\"M22 repeated-pattern flags\",\"note\":\"Repeated aligned flags across frames suggest a pattern; verify each location in the field.\"},{\"flag_id\":\"M22-24\",\"priority\":\"verify\",\"evidence_class\":\"indirect, unverified\",\"condition_mark\":\"below the bar\",\"group\":\"M22 repeated-pattern flags\",\"note\":\"Repeated aligned flags across frames suggest a pattern; verify each location in the field.\"},{\"flag_id\":\"M22-25\",\"priority\":\"verify\",\"evidence_class\":\"indirect, unverified\",\"condition_mark\":\"below the bar\",\"group\":\"M22 repeated-pattern flags\",\"note\":\"Repeated aligned flags across frames suggest a pattern; verify each location in the field.\"},{\"flag_id\":\"M22-26\",\"priority\":\"verify\",\"evidence_class\":\"indirect, unverified\",\"condition_mark\":\"below the bar\",\"group\":\"M22 repeated-pattern flags\",\"note\":\"Repeated aligned flags across frames suggest a pattern; verify each location in the field.\"},{\"flag_id\":\"M22-27\",\"priority\":\"verify\",\"evidence_class\":\"indirect, unverified\",\"condition_mark\":\"below the bar\",\"group\":\"M22 repeated-pattern flags\",\"note\":\"Repeated aligned flags across frames suggest a pattern; verify each location in the field.\"},{\"flag_id\":\"M22-28\",\"priority\":\"verify\",\"evidence_class\":\"indirect, unverified\",\"condition_mark\":\"below the bar\",\"group\":\"M22 repeated-pattern flags\",\"note\":\"Repeated aligned flags across frames suggest a pattern; verify each location in the field.\"},{\"flag_id\":\"M22-29\",\"priority\":\"verify\",\"evidence_class\":\"indirect, unverified\",\"condition_mark\":\"below the bar\",\"group\":\"M22 repeated-pattern flags\",\"note\":\"Repeated aligned flags across frames suggest a pattern; verify each location in the field.\"},{\"flag_id\":\"M22-30\",\"priority\":\"verify\",\"evidence_class\":\"indirect, unverified\",\"condition_mark\":\"below the bar\",\"group\":\"M22 repeated-pattern flags\",\"note\":\"Repeated aligned flags across frames suggest a pattern; verify each location in the field.\"}]}",
+     "call_id": "call_7475f1ab9fc841909178f73d1f23126f",
+     "name": "log_entries",
+     "type": "function_call",
+     "id": "fc_0fcbd59e8bebad8d016b21019b23d087d2b4e7b5a5ef25051b",
+     "status": "completed"
+    }
+   ],
+   "usage": {
+    "input_tokens": 8590,
+    "output_tokens": 2019,
+    "cached_tokens": 8587,
+    "reasoning_tokens": 319
+   }
+  },
+  {
+   "event": "tool",
+   "step": 2,
+   "name": "log_entries",
+   "arguments": {
+    "entries": [
+     {
+      "flag_id": "M22-01",
+      "priority": "verify",
+      "evidence_class": "indirect, unverified",
+      "condition_mark": "below the bar",
+      "group": "M22 repeated-pattern flags",
+      "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+     },
+     {
+      "flag_id": "M22-02",
+      "priority": "verify",
+      "evidence_class": "indirect, unverified",
+      "condition_mark": "below the bar",
+      "group": "M22 repeated-pattern flags",
+      "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+     },
+     {
+      "flag_id": "M22-03",
+      "priority": "verify",
+      "evidence_class": "indirect, unverified",
+      "condition_mark": "below the bar",
+      "group": "M22 repeated-pattern flags",
+      "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+     },
+     {
+      "flag_id": "M22-04",
+      "priority": "verify",
+      "evidence_class": "indirect, unverified",
+      "condition_mark": "below the bar",
+      "group": "M22 repeated-pattern flags",
+      "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+     },
+     {
+      "flag_id": "M22-05",
+      "priority": "verify",
+      "evidence_class": "indirect, unverified",
+      "condition_mark": "below the bar",
+      "group": "M22 repeated-pattern flags",
+      "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+     },
+     {
+      "flag_id": "M22-06",
+      "priority": "verify",
+      "evidence_class": "indirect, unverified",
+      "condition_mark": "below the bar",
+      "group": "M22 repeated-pattern flags",
+      "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+     },
+     {
+      "flag_id": "M22-07",
+      "priority": "verify",
+      "evidence_class": "indirect, unverified",
+      "condition_mark": "below the bar",
+      "group": "M22 repeated-pattern flags",
+      "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+     },
+     {
+      "flag_id": "M22-08",
+      "priority": "verify",
+      "evidence_class": "indirect, unverified",
+      "condition_mark": "below the bar",
+      "group": "M22 repeated-pattern flags",
+      "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+     },
+     {
+      "flag_id": "M22-09",
+      "priority": "verify",
+      "evidence_class": "indirect, unverified",
+      "condition_mark": "below the bar",
+      "group": "M22 repeated-pattern flags",
+      "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+     },
+     {
+      "flag_id": "M22-10",
+      "priority": "verify",
+      "evidence_class": "indirect, unverified",
+      "condition_mark": "below the bar",
+      "group": "M22 repeated-pattern flags",
+      "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+     },
+     {
+      "flag_id": "M22-11",
+      "priority": "verify",
+      "evidence_class": "indirect, unverified",
+      "condition_mark": "below the bar",
+      "group": "M22 repeated-pattern flags",
+      "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+     },
+     {
+      "flag_id": "M22-12",
+      "priority": "verify",
+      "evidence_class": "indirect, unverified",
+      "condition_mark": "below the bar",
+      "group": "M22 repeated-pattern flags",
+      "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+     },
+     {
+      "flag_id": "M22-13",
+      "priority": "verify",
+      "evidence_class": "indirect, unverified",
+      "condition_mark": "below the bar",
+      "group": "M22 repeated-pattern flags",
+      "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+     },
+     {
+      "flag_id": "M22-14",
+      "priority": "verify",
+      "evidence_class": "indirect, unverified",
+      "condition_mark": "below the bar",
+      "group": "M22 repeated-pattern flags",
+      "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+     },
+     {
+      "flag_id": "M22-15",
+      "priority": "verify",
+      "evidence_class": "indirect, unverified",
+      "condition_mark": "below the bar",
+      "group": "M22 repeated-pattern flags",
+      "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+     },
+     {
+      "flag_id": "M22-16",
+      "priority": "verify",
+      "evidence_class": "indirect, unverified",
+      "condition_mark": "below the bar",
+      "group": "M22 repeated-pattern flags",
+      "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+     },
+     {
+      "flag_id": "M22-17",
+      "priority": "verify",
+      "evidence_class": "indirect, unverified",
+      "condition_mark": "below the bar",
+      "group": "M22 repeated-pattern flags",
+      "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+     },
+     {
+      "flag_id": "M22-18",
+      "priority": "verify",
+      "evidence_class": "indirect, unverified",
+      "condition_mark": "below the bar",
+      "group": "M22 repeated-pattern flags",
+      "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+     },
+     {
+      "flag_id": "M22-19",
+      "priority": "verify",
+      "evidence_class": "indirect, unverified",
+      "condition_mark": "below the bar",
+      "group": "M22 repeated-pattern flags",
+      "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+     },
+     {
+      "flag_id": "M22-20",
+      "priority": "verify",
+      "evidence_class": "indirect, unverified",
+      "condition_mark": "below the bar",
+      "group": "M22 repeated-pattern flags",
+      "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+     },
+     {
+      "flag_id": "M22-21",
+      "priority": "verify",
+      "evidence_class": "indirect, unverified",
+      "condition_mark": "below the bar",
+      "group": "M22 repeated-pattern flags",
+      "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+     },
+     {
+      "flag_id": "M22-22",
+      "priority": "verify",
+      "evidence_class": "indirect, unverified",
+      "condition_mark": "below the bar",
+      "group": "M22 repeated-pattern flags",
+      "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+     },
+     {
+      "flag_id": "M22-23",
+      "priority": "verify",
+      "evidence_class": "indirect, unverified",
+      "condition_mark": "below the bar",
+      "group": "M22 repeated-pattern flags",
+      "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+     },
+     {
+      "flag_id": "M22-24",
+      "priority": "verify",
+      "evidence_class": "indirect, unverified",
+      "condition_mark": "below the bar",
+      "group": "M22 repeated-pattern flags",
+      "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+     },
+     {
+      "flag_id": "M22-25",
+      "priority": "verify",
+      "evidence_class": "indirect, unverified",
+      "condition_mark": "below the bar",
+      "group": "M22 repeated-pattern flags",
+      "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+     },
+     {
+      "flag_id": "M22-26",
+      "priority": "verify",
+      "evidence_class": "indirect, unverified",
+      "condition_mark": "below the bar",
+      "group": "M22 repeated-pattern flags",
+      "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+     },
+     {
+      "flag_id": "M22-27",
+      "priority": "verify",
+      "evidence_class": "indirect, unverified",
+      "condition_mark": "below the bar",
+      "group": "M22 repeated-pattern flags",
+      "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+     },
+     {
+      "flag_id": "M22-28",
+      "priority": "verify",
+      "evidence_class": "indirect, unverified",
+      "condition_mark": "below the bar",
+      "group": "M22 repeated-pattern flags",
+      "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+     },
+     {
+      "flag_id": "M22-29",
+      "priority": "verify",
+      "evidence_class": "indirect, unverified",
+      "condition_mark": "below the bar",
+      "group": "M22 repeated-pattern flags",
+      "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+     },
+     {
+      "flag_id": "M22-30",
+      "priority": "verify",
+      "evidence_class": "indirect, unverified",
+      "condition_mark": "below the bar",
+      "group": "M22 repeated-pattern flags",
+      "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+     }
+    ]
+   },
+   "result": {
+    "logged": [
+     "M22-01",
+     "M22-02",
+     "M22-03",
+     "M22-04",
+     "M22-05",
+     "M22-06",
+     "M22-07",
+     "M22-08",
+     "M22-09",
+     "M22-10",
+     "M22-11",
+     "M22-12",
+     "M22-13",
+     "M22-14",
+     "M22-15",
+     "M22-16",
+     "M22-17",
+     "M22-18",
+     "M22-19",
+     "M22-20",
+     "M22-21",
+     "M22-22",
+     "M22-23",
+     "M22-24",
+     "M22-25",
+     "M22-26",
+     "M22-27",
+     "M22-28",
+     "M22-29",
+     "M22-30"
+    ],
+    "unknown": [],
+    "flags_without_entry": [
+     "M22-31",
+     "M22-32",
+     "M22-33",
+     "M22-34",
+     "M22-35",
+     "M22-36",
+     "M22-37",
+     "M22-38",
+     "M22-39",
+     "M22-40",
+     "M22-41",
+     "M22-42",
+     "M22-43",
+     "M22-44",
+     "M22-45",
+     "M22-46",
+     "M22-47",
+     "M22-48",
+     "M22-49",
+     "M22-50",
+     "M22-51",
+     "M22-52",
+     "M22-53",
+     "M22-54",
+     "M22-55",
+     "M22-56",
+     "M22-57",
+     "M22-58",
+     "M22-59",
+     "M22-60",
+     "M22-61",
+     "M22-62",
+     "M22-63",
+     "M22-64",
+     "M22-65",
+     "M22-66",
+     "M22-67",
+     "M22-68",
+     "M22-69",
+     "M22-70",
+     "M22-71",
+     "M22-72",
+     "M22-73",
+     "M22-74",
+     "M22-75",
+     "M22-76",
+     "M22-77",
+     "M22-78",
+     "M22-79",
+     "M22-80",
+     "M22-81",
+     "M22-82",
+     "M22-83",
+     "M22-84",
+     "M22-85",
+     "M22-86"
+    ]
+   }
+  },
+  {
+   "event": "model",
+   "step": 3,
+   "text": "",
+   "output": [
+    {
+     "arguments": "{\"entries\":[{\"flag_id\":\"M22-31\",\"priority\":\"verify\",\"evidence_class\":\"indirect, unverified\",\"condition_mark\":\"below the bar\",\"group\":\"M22 repeated-pattern flags\",\"note\":\"Repeated aligned flags across frames suggest a pattern; verify each location in the field.\"},{\"flag_id\":\"M22-32\",\"priority\":\"verify\",\"evidence_class\":\"indirect, unverified\",\"condition_mark\":\"below the bar\",\"group\":\"M22 repeated-pattern flags\",\"note\":\"Repeated aligned flags across frames suggest a pattern; verify each location in the field.\"},{\"flag_id\":\"M22-33\",\"priority\":\"verify\",\"evidence_class\":\"indirect, unverified\",\"condition_mark\":\"below the bar\",\"group\":\"M22 repeated-pattern flags\",\"note\":\"Repeated aligned flags across frames suggest a pattern; verify each location in the field.\"},{\"flag_id\":\"M22-34\",\"priority\":\"verify\",\"evidence_class\":\"indirect, unverified\",\"condition_mark\":\"below the bar\",\"group\":\"M22 repeated-pattern flags\",\"note\":\"Repeated aligned flags across frames suggest a pattern; verify each location in the field.\"},{\"flag_id\":\"M22-35\",\"priority\":\"verify\",\"evidence_class\":\"indirect, unverified\",\"condition_mark\":\"below the bar\",\"group\":\"M22 repeated-pattern flags\",\"note\":\"Repeated aligned flags across frames suggest a pattern; verify each location in the field.\"},{\"flag_id\":\"M22-36\",\"priority\":\"verify\",\"evidence_class\":\"indirect, unverified\",\"condition_mark\":\"below the bar\",\"group\":\"M22 repeated-pattern flags\",\"note\":\"Repeated aligned flags across frames suggest a pattern; verify each location in the field.\"},{\"flag_id\":\"M22-37\",\"priority\":\"verify\",\"evidence_class\":\"indirect, unverified\",\"condition_mark\":\"below the bar\",\"group\":\"M22 repeated-pattern flags\",\"note\":\"Repeated aligned flags across frames suggest a pattern; verify each location in the field.\"},{\"flag_id\":\"M22-38\",\"priority\":\"verify\",\"evidence_class\":\"indirect, unverified\",\"condition_mark\":\"below the bar\",\"group\":\"M22 repeated-pattern flags\",\"note\":\"Repeated aligned flags across frames suggest a pattern; verify each location in the field.\"},{\"flag_id\":\"M22-39\",\"priority\":\"verify\",\"evidence_class\":\"indirect, unverified\",\"condition_mark\":\"below the bar\",\"group\":\"M22 repeated-pattern flags\",\"note\":\"Repeated aligned flags across frames suggest a pattern; verify each location in the field.\"},{\"flag_id\":\"M22-40\",\"priority\":\"verify\",\"evidence_class\":\"indirect, unverified\",\"condition_mark\":\"below the bar\",\"group\":\"M22 repeated-pattern flags\",\"note\":\"Repeated aligned flags across frames suggest a pattern; verify each location in the field.\"},{\"flag_id\":\"M22-41\",\"priority\":\"verify\",\"evidence_class\":\"indirect, unverified\",\"condition_mark\":\"below the bar\",\"group\":\"M22 repeated-pattern flags\",\"note\":\"Repeated aligned flags across frames suggest a pattern; verify each location in the field.\"},{\"flag_id\":\"M22-42\",\"priority\":\"verify\",\"evidence_class\":\"indirect, unverified\",\"condition_mark\":\"below the bar\",\"group\":\"M22 repeated-pattern flags\",\"note\":\"Repeated aligned flags across frames suggest a pattern; verify each location in the field.\"},{\"flag_id\":\"M22-43\",\"priority\":\"verify\",\"evidence_class\":\"indirect, unverified\",\"condition_mark\":\"below the bar\",\"group\":\"M22 repeated-pattern flags\",\"note\":\"Repeated aligned flags across frames suggest a pattern; verify each location in the field.\"},{\"flag_id\":\"M22-44\",\"priority\":\"verify\",\"evidence_class\":\"indirect, unverified\",\"condition_mark\":\"below the bar\",\"group\":\"M22 repeated-pattern flags\",\"note\":\"Repeated aligned flags across frames suggest a pattern; verify each location in the field.\"},{\"flag_id\":\"M22-45\",\"priority\":\"verify\",\"evidence_class\":\"indirect, unverified\",\"condition_mark\":\"below the bar\",\"group\":\"M22 repeated-pattern flags\",\"note\":\"Repeated aligned flags across frames suggest a pattern; verify each location in the field.\"},{\"flag_id\":\"M22-46\",\"priority\":\"verify\",\"evidence_class\":\"indirect, unverified\",\"condition_mark\":\"below the bar\",\"group\":\"M22 repeated-pattern flags\",\"note\":\"Repeated aligned flags across frames suggest a pattern; verify each location in the field.\"},{\"flag_id\":\"M22-47\",\"priority\":\"verify\",\"evidence_class\":\"indirect, unverified\",\"condition_mark\":\"below the bar\",\"group\":\"M22 repeated-pattern flags\",\"note\":\"Repeated aligned flags across frames suggest a pattern; verify each location in the field.\"},{\"flag_id\":\"M22-48\",\"priority\":\"verify\",\"evidence_class\":\"indirect, unverified\",\"condition_mark\":\"below the bar\",\"group\":\"M22 repeated-pattern flags\",\"note\":\"Repeated aligned flags across frames suggest a pattern; verify each location in the field.\"},{\"flag_id\":\"M22-49\",\"priority\":\"verify\",\"evidence_class\":\"indirect, unverified\",\"condition_mark\":\"below the bar\",\"group\":\"M22 repeated-pattern flags\",\"note\":\"Repeated aligned flags across frames suggest a pattern; verify each location in the field.\"},{\"flag_id\":\"M22-50\",\"priority\":\"verify\",\"evidence_class\":\"indirect, unverified\",\"condition_mark\":\"below the bar\",\"group\":\"M22 repeated-pattern flags\",\"note\":\"Repeated aligned flags across frames suggest a pattern; verify each location in the field.\"},{\"flag_id\":\"M22-51\",\"priority\":\"verify\",\"evidence_class\":\"indirect, unverified\",\"condition_mark\":\"below the bar\",\"group\":\"M22 repeated-pattern flags\",\"note\":\"Repeated aligned flags across frames suggest a pattern; verify each location in the field.\"},{\"flag_id\":\"M22-52\",\"priority\":\"verify\",\"evidence_class\":\"indirect, unverified\",\"condition_mark\":\"below the bar\",\"group\":\"M22 repeated-pattern flags\",\"note\":\"Repeated aligned flags across frames suggest a pattern; verify each location in the field.\"},{\"flag_id\":\"M22-53\",\"priority\":\"verify\",\"evidence_class\":\"indirect, unverified\",\"condition_mark\":\"below the bar\",\"group\":\"M22 repeated-pattern flags\",\"note\":\"Repeated aligned flags across frames suggest a pattern; verify each location in the field.\"},{\"flag_id\":\"M22-54\",\"priority\":\"verify\",\"evidence_class\":\"indirect, unverified\",\"condition_mark\":\"below the bar\",\"group\":\"M22 repeated-pattern flags\",\"note\":\"Repeated aligned flags across frames suggest a pattern; verify each location in the field.\"},{\"flag_id\":\"M22-55\",\"priority\":\"verify\",\"evidence_class\":\"indirect, unverified\",\"condition_mark\":\"below the bar\",\"group\":\"M22 repeated-pattern flags\",\"note\":\"Repeated aligned flags across frames suggest a pattern; verify each location in the field.\"},{\"flag_id\":\"M22-56\",\"priority\":\"verify\",\"evidence_class\":\"indirect, unverified\",\"condition_mark\":\"below the bar\",\"group\":\"M22 repeated-pattern flags\",\"note\":\"Repeated aligned flags across frames suggest a pattern; verify each location in the field.\"},{\"flag_id\":\"M22-57\",\"priority\":\"verify\",\"evidence_class\":\"indirect, unverified\",\"condition_mark\":\"below the bar\",\"group\":\"M22 repeated-pattern flags\",\"note\":\"Repeated aligned flags across frames suggest a pattern; verify each location in the field.\"},{\"flag_id\":\"M22-58\",\"priority\":\"verify\",\"evidence_class\":\"indirect, unverified\",\"condition_mark\":\"below the bar\",\"group\":\"M22 repeated-pattern flags\",\"note\":\"Repeated aligned flags across frames suggest a pattern; verify each location in the field.\"},{\"flag_id\":\"M22-59\",\"priority\":\"verify\",\"evidence_class\":\"indirect, unverified\",\"condition_mark\":\"below the bar\",\"group\":\"M22 repeated-pattern flags\",\"note\":\"Repeated aligned flags across frames suggest a pattern; verify each location in the field.\"},{\"flag_id\":\"M22-60\",\"priority\":\"verify\",\"evidence_class\":\"indirect, unverified\",\"condition_mark\":\"below the bar\",\"group\":\"M22 repeated-pattern flags\",\"note\":\"Repeated aligned flags across frames suggest a pattern; verify each location in the field.\"},{\"flag_id\":\"M22-61\",\"priority\":\"verify\",\"evidence_class\":\"indirect, unverified\",\"condition_mark\":\"below the bar\",\"group\":\"M22 repeated-pattern flags\",\"note\":\"Repeated aligned flags across frames suggest a pattern; verify each location in the field.\"},{\"flag_id\":\"M22-62\",\"priority\":\"verify\",\"evidence_class\":\"indirect, unverified\",\"condition_mark\":\"below the bar\",\"group\":\"M22 repeated-pattern flags\",\"note\":\"Repeated aligned flags across frames suggest a pattern; verify each location in the field.\"},{\"flag_id\":\"M22-63\",\"priority\":\"verify\",\"evidence_class\":\"indirect, unverified\",\"condition_mark\":\"below the bar\",\"group\":\"M22 repeated-pattern flags\",\"note\":\"Repeated aligned flags across frames suggest a pattern; verify each location in the field.\"},{\"flag_id\":\"M22-64\",\"priority\":\"verify\",\"evidence_class\":\"indirect, unverified\",\"condition_mark\":\"below the bar\",\"group\":\"M22 repeated-pattern flags\",\"note\":\"Repeated aligned flags across frames suggest a pattern; verify each location in the field.\"},{\"flag_id\":\"M22-65\",\"priority\":\"verify\",\"evidence_class\":\"indirect, unverified\",\"condition_mark\":\"below the bar\",\"group\":\"M22 repeated-pattern flags\",\"note\":\"Repeated aligned flags across frames suggest a pattern; verify each location in the field.\"},{\"flag_id\":\"M22-66\",\"priority\":\"verify\",\"evidence_class\":\"indirect, unverified\",\"condition_mark\":\"below the bar\",\"group\":\"M22 repeated-pattern flags\",\"note\":\"Repeated aligned flags across frames suggest a pattern; verify each location in the field.\"},{\"flag_id\":\"M22-67\",\"priority\":\"verify\",\"evidence_class\":\"indirect, unverified\",\"condition_mark\":\"below the bar\",\"group\":\"M22 repeated-pattern flags\",\"note\":\"Repeated aligned flags across frames suggest a pattern; verify each location in the field.\"},{\"flag_id\":\"M22-68\",\"priority\":\"verify\",\"evidence_class\":\"indirect, unverified\",\"condition_mark\":\"below the bar\",\"group\":\"M22 repeated-pattern flags\",\"note\":\"Repeated aligned flags across frames suggest a pattern; verify each location in the field.\"},{\"flag_id\":\"M22-69\",\"priority\":\"verify\",\"evidence_class\":\"indirect, unverified\",\"condition_mark\":\"below the bar\",\"group\":\"M22 repeated-pattern flags\",\"note\":\"Repeated aligned flags across frames suggest a pattern; verify each location in the field.\"},{\"flag_id\":\"M22-70\",\"priority\":\"verify\",\"evidence_class\":\"indirect, unverified\",\"condition_mark\":\"below the bar\",\"group\":\"M22 repeated-pattern flags\",\"note\":\"Repeated aligned flags across frames suggest a pattern; verify each location in the field.\"},{\"flag_id\":\"M22-71\",\"priority\":\"verify\",\"evidence_class\":\"indirect, unverified\",\"condition_mark\":\"below the bar\",\"group\":\"M22 repeated-pattern flags\",\"note\":\"Repeated aligned flags across frames suggest a pattern; verify each location in the field.\"},{\"flag_id\":\"M22-72\",\"priority\":\"verify\",\"evidence_class\":\"indirect, unverified\",\"condition_mark\":\"below the bar\",\"group\":\"M22 repeated-pattern flags\",\"note\":\"Repeated aligned flags across frames suggest a pattern; verify each location in the field.\"},{\"flag_id\":\"M22-73\",\"priority\":\"verify\",\"evidence_class\":\"indirect, unverified\",\"condition_mark\":\"below the bar\",\"group\":\"M22 repeated-pattern flags\",\"note\":\"Repeated aligned flags across frames suggest a pattern; verify each location in the field.\"},{\"flag_id\":\"M22-74\",\"priority\":\"verify\",\"evidence_class\":\"indirect, unverified\",\"condition_mark\":\"below the bar\",\"group\":\"M22 repeated-pattern flags\",\"note\":\"Repeated aligned flags across frames suggest a pattern; verify each location in the field.\"},{\"flag_id\":\"M22-75\",\"priority\":\"verify\",\"evidence_class\":\"indirect, unverified\",\"condition_mark\":\"below the bar\",\"group\":\"M22 repeated-pattern flags\",\"note\":\"Repeated aligned flags across frames suggest a pattern; verify each location in the field.\"},{\"flag_id\":\"M22-76\",\"priority\":\"verify\",\"evidence_class\":\"indirect, unverified\",\"condition_mark\":\"below the bar\",\"group\":\"M22 repeated-pattern flags\",\"note\":\"Repeated aligned flags across frames suggest a pattern; verify each location in the field.\"},{\"flag_id\":\"M22-77\",\"priority\":\"verify\",\"evidence_class\":\"indirect, unverified\",\"condition_mark\":\"below the bar\",\"group\":\"M22 repeated-pattern flags\",\"note\":\"Repeated aligned flags across frames suggest a pattern; verify each location in the field.\"},{\"flag_id\":\"M22-78\",\"priority\":\"verify\",\"evidence_class\":\"indirect, unverified\",\"condition_mark\":\"below the bar\",\"group\":\"M22 repeated-pattern flags\",\"note\":\"Repeated aligned flags across frames suggest a pattern; verify each location in the field.\"},{\"flag_id\":\"M22-79\",\"priority\":\"verify\",\"evidence_class\":\"indirect, unverified\",\"condition_mark\":\"below the bar\",\"group\":\"M22 repeated-pattern flags\",\"note\":\"Repeated aligned flags across frames suggest a pattern; verify each location in the field.\"},{\"flag_id\":\"M22-80\",\"priority\":\"verify\",\"evidence_class\":\"indirect, unverified\",\"condition_mark\":\"below the bar\",\"group\":\"M22 repeated-pattern flags\",\"note\":\"Repeated aligned flags across frames suggest a pattern; verify each location in the field.\"},{\"flag_id\":\"M22-81\",\"priority\":\"verify\",\"evidence_class\":\"indirect, unverified\",\"condition_mark\":\"below the bar\",\"group\":\"M22 repeated-pattern flags\",\"note\":\"Repeated aligned flags across frames suggest a pattern; verify each location in the field.\"},{\"flag_id\":\"M22-82\",\"priority\":\"verify\",\"evidence_class\":\"indirect, unverified\",\"condition_mark\":\"below the bar\",\"group\":\"M22 repeated-pattern flags\",\"note\":\"Repeated aligned flags across frames suggest a pattern; verify each location in the field.\"},{\"flag_id\":\"M22-83\",\"priority\":\"verify\",\"evidence_class\":\"indirect, unverified\",\"condition_mark\":\"below the bar\",\"group\":\"M22 repeated-pattern flags\",\"note\":\"Repeated aligned flags across frames suggest a pattern; verify each location in the field.\"},{\"flag_id\":\"M22-84\",\"priority\":\"verify\",\"evidence_class\":\"indirect, unverified\",\"condition_mark\":\"below the bar\",\"group\":\"M22 repeated-pattern flags\",\"note\":\"Repeated aligned flags across frames suggest a pattern; verify each location in the field.\"},{\"flag_id\":\"M22-85\",\"priority\":\"verify\",\"evidence_class\":\"indirect, unverified\",\"condition_mark\":\"below the bar\",\"group\":\"M22 repeated-pattern flags\",\"note\":\"Repeated aligned flags across frames suggest a pattern; verify each location in the field.\"},{\"flag_id\":\"M22-86\",\"priority\":\"verify\",\"evidence_class\":\"indirect, unverified\",\"condition_mark\":\"below the bar\",\"group\":\"M22 repeated-pattern flags\",\"note\":\"Repeated aligned flags across frames suggest a pattern; verify each location in the field.\"}]}",
+     "call_id": "call_fb1b3434bab24858814ca011bb5a2617",
+     "name": "log_entries",
+     "type": "function_call",
+     "id": "fc_0fcbd59e8bebad8d016b2101a3488487d2b45f5d7f44a778b6",
+     "status": "completed"
+    }
+   ],
+   "usage": {
+    "input_tokens": 11149,
+    "output_tokens": 3154,
+    "cached_tokens": 8587,
+    "reasoning_tokens": 0
+   }
+  },
+  {
+   "event": "tool",
+   "step": 3,
+   "name": "log_entries",
+   "arguments": {
+    "entries": [
+     {
+      "flag_id": "M22-31",
+      "priority": "verify",
+      "evidence_class": "indirect, unverified",
+      "condition_mark": "below the bar",
+      "group": "M22 repeated-pattern flags",
+      "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+     },
+     {
+      "flag_id": "M22-32",
+      "priority": "verify",
+      "evidence_class": "indirect, unverified",
+      "condition_mark": "below the bar",
+      "group": "M22 repeated-pattern flags",
+      "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+     },
+     {
+      "flag_id": "M22-33",
+      "priority": "verify",
+      "evidence_class": "indirect, unverified",
+      "condition_mark": "below the bar",
+      "group": "M22 repeated-pattern flags",
+      "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+     },
+     {
+      "flag_id": "M22-34",
+      "priority": "verify",
+      "evidence_class": "indirect, unverified",
+      "condition_mark": "below the bar",
+      "group": "M22 repeated-pattern flags",
+      "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+     },
+     {
+      "flag_id": "M22-35",
+      "priority": "verify",
+      "evidence_class": "indirect, unverified",
+      "condition_mark": "below the bar",
+      "group": "M22 repeated-pattern flags",
+      "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+     },
+     {
+      "flag_id": "M22-36",
+      "priority": "verify",
+      "evidence_class": "indirect, unverified",
+      "condition_mark": "below the bar",
+      "group": "M22 repeated-pattern flags",
+      "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+     },
+     {
+      "flag_id": "M22-37",
+      "priority": "verify",
+      "evidence_class": "indirect, unverified",
+      "condition_mark": "below the bar",
+      "group": "M22 repeated-pattern flags",
+      "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+     },
+     {
+      "flag_id": "M22-38",
+      "priority": "verify",
+      "evidence_class": "indirect, unverified",
+      "condition_mark": "below the bar",
+      "group": "M22 repeated-pattern flags",
+      "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+     },
+     {
+      "flag_id": "M22-39",
+      "priority": "verify",
+      "evidence_class": "indirect, unverified",
+      "condition_mark": "below the bar",
+      "group": "M22 repeated-pattern flags",
+      "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+     },
+     {
+      "flag_id": "M22-40",
+      "priority": "verify",
+      "evidence_class": "indirect, unverified",
+      "condition_mark": "below the bar",
+      "group": "M22 repeated-pattern flags",
+      "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+     },
+     {
+      "flag_id": "M22-41",
+      "priority": "verify",
+      "evidence_class": "indirect, unverified",
+      "condition_mark": "below the bar",
+      "group": "M22 repeated-pattern flags",
+      "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+     },
+     {
+      "flag_id": "M22-42",
+      "priority": "verify",
+      "evidence_class": "indirect, unverified",
+      "condition_mark": "below the bar",
+      "group": "M22 repeated-pattern flags",
+      "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+     },
+     {
+      "flag_id": "M22-43",
+      "priority": "verify",
+      "evidence_class": "indirect, unverified",
+      "condition_mark": "below the bar",
+      "group": "M22 repeated-pattern flags",
+      "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+     },
+     {
+      "flag_id": "M22-44",
+      "priority": "verify",
+      "evidence_class": "indirect, unverified",
+      "condition_mark": "below the bar",
+      "group": "M22 repeated-pattern flags",
+      "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+     },
+     {
+      "flag_id": "M22-45",
+      "priority": "verify",
+      "evidence_class": "indirect, unverified",
+      "condition_mark": "below the bar",
+      "group": "M22 repeated-pattern flags",
+      "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+     },
+     {
+      "flag_id": "M22-46",
+      "priority": "verify",
+      "evidence_class": "indirect, unverified",
+      "condition_mark": "below the bar",
+      "group": "M22 repeated-pattern flags",
+      "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+     },
+     {
+      "flag_id": "M22-47",
+      "priority": "verify",
+      "evidence_class": "indirect, unverified",
+      "condition_mark": "below the bar",
+      "group": "M22 repeated-pattern flags",
+      "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+     },
+     {
+      "flag_id": "M22-48",
+      "priority": "verify",
+      "evidence_class": "indirect, unverified",
+      "condition_mark": "below the bar",
+      "group": "M22 repeated-pattern flags",
+      "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+     },
+     {
+      "flag_id": "M22-49",
+      "priority": "verify",
+      "evidence_class": "indirect, unverified",
+      "condition_mark": "below the bar",
+      "group": "M22 repeated-pattern flags",
+      "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+     },
+     {
+      "flag_id": "M22-50",
+      "priority": "verify",
+      "evidence_class": "indirect, unverified",
+      "condition_mark": "below the bar",
+      "group": "M22 repeated-pattern flags",
+      "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+     },
+     {
+      "flag_id": "M22-51",
+      "priority": "verify",
+      "evidence_class": "indirect, unverified",
+      "condition_mark": "below the bar",
+      "group": "M22 repeated-pattern flags",
+      "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+     },
+     {
+      "flag_id": "M22-52",
+      "priority": "verify",
+      "evidence_class": "indirect, unverified",
+      "condition_mark": "below the bar",
+      "group": "M22 repeated-pattern flags",
+      "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+     },
+     {
+      "flag_id": "M22-53",
+      "priority": "verify",
+      "evidence_class": "indirect, unverified",
+      "condition_mark": "below the bar",
+      "group": "M22 repeated-pattern flags",
+      "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+     },
+     {
+      "flag_id": "M22-54",
+      "priority": "verify",
+      "evidence_class": "indirect, unverified",
+      "condition_mark": "below the bar",
+      "group": "M22 repeated-pattern flags",
+      "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+     },
+     {
+      "flag_id": "M22-55",
+      "priority": "verify",
+      "evidence_class": "indirect, unverified",
+      "condition_mark": "below the bar",
+      "group": "M22 repeated-pattern flags",
+      "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+     },
+     {
+      "flag_id": "M22-56",
+      "priority": "verify",
+      "evidence_class": "indirect, unverified",
+      "condition_mark": "below the bar",
+      "group": "M22 repeated-pattern flags",
+      "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+     },
+     {
+      "flag_id": "M22-57",
+      "priority": "verify",
+      "evidence_class": "indirect, unverified",
+      "condition_mark": "below the bar",
+      "group": "M22 repeated-pattern flags",
+      "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+     },
+     {
+      "flag_id": "M22-58",
+      "priority": "verify",
+      "evidence_class": "indirect, unverified",
+      "condition_mark": "below the bar",
+      "group": "M22 repeated-pattern flags",
+      "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+     },
+     {
+      "flag_id": "M22-59",
+      "priority": "verify",
+      "evidence_class": "indirect, unverified",
+      "condition_mark": "below the bar",
+      "group": "M22 repeated-pattern flags",
+      "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+     },
+     {
+      "flag_id": "M22-60",
+      "priority": "verify",
+      "evidence_class": "indirect, unverified",
+      "condition_mark": "below the bar",
+      "group": "M22 repeated-pattern flags",
+      "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+     },
+     {
+      "flag_id": "M22-61",
+      "priority": "verify",
+      "evidence_class": "indirect, unverified",
+      "condition_mark": "below the bar",
+      "group": "M22 repeated-pattern flags",
+      "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+     },
+     {
+      "flag_id": "M22-62",
+      "priority": "verify",
+      "evidence_class": "indirect, unverified",
+      "condition_mark": "below the bar",
+      "group": "M22 repeated-pattern flags",
+      "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+     },
+     {
+      "flag_id": "M22-63",
+      "priority": "verify",
+      "evidence_class": "indirect, unverified",
+      "condition_mark": "below the bar",
+      "group": "M22 repeated-pattern flags",
+      "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+     },
+     {
+      "flag_id": "M22-64",
+      "priority": "verify",
+      "evidence_class": "indirect, unverified",
+      "condition_mark": "below the bar",
+      "group": "M22 repeated-pattern flags",
+      "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+     },
+     {
+      "flag_id": "M22-65",
+      "priority": "verify",
+      "evidence_class": "indirect, unverified",
+      "condition_mark": "below the bar",
+      "group": "M22 repeated-pattern flags",
+      "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+     },
+     {
+      "flag_id": "M22-66",
+      "priority": "verify",
+      "evidence_class": "indirect, unverified",
+      "condition_mark": "below the bar",
+      "group": "M22 repeated-pattern flags",
+      "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+     },
+     {
+      "flag_id": "M22-67",
+      "priority": "verify",
+      "evidence_class": "indirect, unverified",
+      "condition_mark": "below the bar",
+      "group": "M22 repeated-pattern flags",
+      "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+     },
+     {
+      "flag_id": "M22-68",
+      "priority": "verify",
+      "evidence_class": "indirect, unverified",
+      "condition_mark": "below the bar",
+      "group": "M22 repeated-pattern flags",
+      "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+     },
+     {
+      "flag_id": "M22-69",
+      "priority": "verify",
+      "evidence_class": "indirect, unverified",
+      "condition_mark": "below the bar",
+      "group": "M22 repeated-pattern flags",
+      "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+     },
+     {
+      "flag_id": "M22-70",
+      "priority": "verify",
+      "evidence_class": "indirect, unverified",
+      "condition_mark": "below the bar",
+      "group": "M22 repeated-pattern flags",
+      "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+     },
+     {
+      "flag_id": "M22-71",
+      "priority": "verify",
+      "evidence_class": "indirect, unverified",
+      "condition_mark": "below the bar",
+      "group": "M22 repeated-pattern flags",
+      "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+     },
+     {
+      "flag_id": "M22-72",
+      "priority": "verify",
+      "evidence_class": "indirect, unverified",
+      "condition_mark": "below the bar",
+      "group": "M22 repeated-pattern flags",
+      "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+     },
+     {
+      "flag_id": "M22-73",
+      "priority": "verify",
+      "evidence_class": "indirect, unverified",
+      "condition_mark": "below the bar",
+      "group": "M22 repeated-pattern flags",
+      "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+     },
+     {
+      "flag_id": "M22-74",
+      "priority": "verify",
+      "evidence_class": "indirect, unverified",
+      "condition_mark": "below the bar",
+      "group": "M22 repeated-pattern flags",
+      "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+     },
+     {
+      "flag_id": "M22-75",
+      "priority": "verify",
+      "evidence_class": "indirect, unverified",
+      "condition_mark": "below the bar",
+      "group": "M22 repeated-pattern flags",
+      "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+     },
+     {
+      "flag_id": "M22-76",
+      "priority": "verify",
+      "evidence_class": "indirect, unverified",
+      "condition_mark": "below the bar",
+      "group": "M22 repeated-pattern flags",
+      "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+     },
+     {
+      "flag_id": "M22-77",
+      "priority": "verify",
+      "evidence_class": "indirect, unverified",
+      "condition_mark": "below the bar",
+      "group": "M22 repeated-pattern flags",
+      "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+     },
+     {
+      "flag_id": "M22-78",
+      "priority": "verify",
+      "evidence_class": "indirect, unverified",
+      "condition_mark": "below the bar",
+      "group": "M22 repeated-pattern flags",
+      "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+     },
+     {
+      "flag_id": "M22-79",
+      "priority": "verify",
+      "evidence_class": "indirect, unverified",
+      "condition_mark": "below the bar",
+      "group": "M22 repeated-pattern flags",
+      "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+     },
+     {
+      "flag_id": "M22-80",
+      "priority": "verify",
+      "evidence_class": "indirect, unverified",
+      "condition_mark": "below the bar",
+      "group": "M22 repeated-pattern flags",
+      "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+     },
+     {
+      "flag_id": "M22-81",
+      "priority": "verify",
+      "evidence_class": "indirect, unverified",
+      "condition_mark": "below the bar",
+      "group": "M22 repeated-pattern flags",
+      "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+     },
+     {
+      "flag_id": "M22-82",
+      "priority": "verify",
+      "evidence_class": "indirect, unverified",
+      "condition_mark": "below the bar",
+      "group": "M22 repeated-pattern flags",
+      "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+     },
+     {
+      "flag_id": "M22-83",
+      "priority": "verify",
+      "evidence_class": "indirect, unverified",
+      "condition_mark": "below the bar",
+      "group": "M22 repeated-pattern flags",
+      "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+     },
+     {
+      "flag_id": "M22-84",
+      "priority": "verify",
+      "evidence_class": "indirect, unverified",
+      "condition_mark": "below the bar",
+      "group": "M22 repeated-pattern flags",
+      "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+     },
+     {
+      "flag_id": "M22-85",
+      "priority": "verify",
+      "evidence_class": "indirect, unverified",
+      "condition_mark": "below the bar",
+      "group": "M22 repeated-pattern flags",
+      "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+     },
+     {
+      "flag_id": "M22-86",
+      "priority": "verify",
+      "evidence_class": "indirect, unverified",
+      "condition_mark": "below the bar",
+      "group": "M22 repeated-pattern flags",
+      "note": "Repeated aligned flags across frames suggest a pattern; verify each location in the field."
+     }
+    ]
+   },
+   "result": {
+    "logged": [
+     "M22-31",
+     "M22-32",
+     "M22-33",
+     "M22-34",
+     "M22-35",
+     "M22-36",
+     "M22-37",
+     "M22-38",
+     "M22-39",
+     "M22-40",
+     "M22-41",
+     "M22-42",
+     "M22-43",
+     "M22-44",
+     "M22-45",
+     "M22-46",
+     "M22-47",
+     "M22-48",
+     "M22-49",
+     "M22-50",
+     "M22-51",
+     "M22-52",
+     "M22-53",
+     "M22-54",
+     "M22-55",
+     "M22-56",
+     "M22-57",
+     "M22-58",
+     "M22-59",
+     "M22-60",
+     "M22-61",
+     "M22-62",
+     "M22-63",
+     "M22-64",
+     "M22-65",
+     "M22-66",
+     "M22-67",
+     "M22-68",
+     "M22-69",
+     "M22-70",
+     "M22-71",
+     "M22-72",
+     "M22-73",
+     "M22-74",
+     "M22-75",
+     "M22-76",
+     "M22-77",
+     "M22-78",
+     "M22-79",
+     "M22-80",
+     "M22-81",
+     "M22-82",
+     "M22-83",
+     "M22-84",
+     "M22-85",
+     "M22-86"
+    ],
+    "unknown": [],
+    "flags_without_entry": []
+   }
+  },
+  {
+   "event": "model",
+   "step": 4,
+   "text": "",
+   "output": [
+    {
+     "id": "rs_0fcbd59e8bebad8d016b2101b3451087d28ac6fbe73922f3de",
+     "summary": [],
+     "type": "reasoning",
+     "content": [],
+     "encrypted_content": "[omitted]"
+    },
+    {
+     "arguments": "{\"refly_needed\":true,\"refly_conditions\":[\"May, pre-sunset, 15-20 m\"],\"refly_reason\":\"M22 was flown in May, pre-sunset, 5-10 m, a trained condition that does not meet the bar (recall 0.73; 0.52 false flags per image).\",\"summary\":\"M22 produced 86 camera flags across five frames, with recurring aligned detections suggesting a pattern. All are indirect, unverified evidence; the model is trained for May, pre-sunset, 5-10 m, but this condition is below the bar (recall 0.73; 0.52 false flags per image). Verify flagged locations on the ground and re-fly in May, pre-sunset, 15-20 m, which meets the bar; assess survey performance after that flight.\"}",
+     "call_id": "call_ba518a17916b4c1eb07a392a537ba641",
+     "name": "check_proposal",
+     "type": "function_call",
+     "id": "fc_0fcbd59e8bebad8d016b2101b3568487d2b0801605516824ba",
+     "status": "completed"
+    }
+   ],
+   "usage": {
+    "input_tokens": 14664,
+    "output_tokens": 306,
+    "cached_tokens": 11146,
+    "reasoning_tokens": 111
+   }
+  },
+  {
+   "event": "tool",
+   "step": 4,
+   "name": "check_proposal",
+   "arguments": {
+    "refly_needed": true,
+    "refly_conditions": [
+     "May, pre-sunset, 15-20 m"
+    ],
+    "refly_reason": "M22 was flown in May, pre-sunset, 5-10 m, a trained condition that does not meet the bar (recall 0.73; 0.52 false flags per image).",
+    "summary": "M22 produced 86 camera flags across five frames, with recurring aligned detections suggesting a pattern. All are indirect, unverified evidence; the model is trained for May, pre-sunset, 5-10 m, but this condition is below the bar (recall 0.73; 0.52 false flags per image). Verify flagged locations on the ground and re-fly in May, pre-sunset, 15-20 m, which meets the bar; assess survey performance after that flight."
+   },
+   "result": {
+    "passes": true,
+    "violations": []
+   }
+  },
+  {
+   "event": "model",
+   "step": 5,
+   "text": "",
+   "output": [
+    {
+     "id": "rs_0fcbd59e8bebad8d016b2101b4f75487d29434f20dcd6d5e23",
+     "summary": [],
+     "type": "reasoning",
+     "content": [],
+     "encrypted_content": "[omitted]"
+    },
+    {
+     "arguments": "{\"refly_needed\":true,\"refly_conditions\":[\"May, pre-sunset, 15-20 m\"],\"refly_reason\":\"M22 was flown in May, pre-sunset, 5-10 m, a trained condition that does not meet the bar (recall 0.73; 0.52 false flags per image).\",\"summary\":\"M22 produced 86 camera flags across five frames, with recurring aligned detections suggesting a pattern. All are indirect, unverified evidence; the model is trained for May, pre-sunset, 5-10 m, but this condition is below the bar (recall 0.73; 0.52 false flags per image). Verify flagged locations on the ground and re-fly in May, pre-sunset, 15-20 m, which meets the bar; assess survey performance after that flight.\"}",
+     "call_id": "call_6da00cacbf424d0bad3eb51c48a79e92",
+     "name": "submit",
+     "type": "function_call",
+     "id": "fc_0fcbd59e8bebad8d016b2101b5091887d2bf64c099a3bbd886",
+     "status": "completed"
+    }
+   ],
+   "usage": {
+    "input_tokens": 14993,
+    "output_tokens": 201,
+    "cached_tokens": 14661,
+    "reasoning_tokens": 8
+   }
+  },
+  {
+   "event": "tool",
+   "step": 5,
+   "name": "submit",
+   "arguments": {
+    "refly_needed": true,
+    "refly_conditions": [
+     "May, pre-sunset, 15-20 m"
+    ],
+    "refly_reason": "M22 was flown in May, pre-sunset, 5-10 m, a trained condition that does not meet the bar (recall 0.73; 0.52 false flags per image).",
+    "summary": "M22 produced 86 camera flags across five frames, with recurring aligned detections suggesting a pattern. All are indirect, unverified evidence; the model is trained for May, pre-sunset, 5-10 m, but this condition is below the bar (recall 0.73; 0.52 false flags per image). Verify flagged locations on the ground and re-fly in May, pre-sunset, 15-20 m, which meets the bar; assess survey performance after that flight."
+   },
+   "result": {
+    "accepted": true
+   }
+  },
+  {
+   "event": "end",
+   "time": "2026-12-15T09:00:37+00:00",
+   "fallback": false,
+   "usage": {
+    "input_tokens": 50369,
+    "output_tokens": 5841,
+    "cached_tokens": 42981,
+    "reasoning_tokens": 438
+   }
+  }
+ ]
+}

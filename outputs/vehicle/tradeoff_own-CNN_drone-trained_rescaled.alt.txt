@@ -1,0 +1,1 @@
+Scatter plot, own CNN, drone-trained, rescaled: Italian validation sequences: the share of item encounters with a STOP against false stops per 1,000 frames, one point per threshold and k-of-n setting, marked by k, with the cap at 1. The chosen setting (threshold 1.000, 1 of 3) reaches 0.00 at 0.00 false stops per 1,000 frames.
