@@ -92,8 +92,8 @@ threshold frozen at one false flag per validation image, given as the mean and r
 | Survey model card | 4 of 12 conditions meet the bar | [`survey/model_card_survey.csv`](outputs/survey/model_card_survey.csv) |
 | Survey agent (gpt-6-luna) | 108 runs, three for each of 36 flights; $0.42 in all; no veto, no fallback; the next step agrees with the reference answers for 22% of flights, as with the rules alone | [`survey/agent_summary.json`](outputs/survey/agent_summary.json), [`survey/runs/`](outputs/survey/runs) |
 
-The figures are in [`outputs/figures/`](outputs/figures) and [`outputs/vehicle/`](outputs/vehicle), each
-with a written description beside it (`.alt.txt`). The flight sheets, the evidence register and a sign-off
+The figures are in [`outputs/figures/`](outputs/figures) and [`outputs/vehicle/`](outputs/vehicle); each
+chart has a written description beside it (`.alt.txt`). The flight sheets, the evidence register and a sign-off
 sheet for each flight are in [`outputs/survey/`](outputs/survey).
 
 ## How to run
@@ -153,7 +153,7 @@ runs notebook 06 (Windows, Python 3.13.5); install that one outside Colab.
 
 ```bash
 python -m pip install -r requirements-local.txt  # the environment that runs notebook 06
-python -m pytest -q                            # the package's tests
+python -m pytest                               # the package's tests (pyproject.toml adds -q)
 SMOKE=1 python tools/run_smoke.py              # every notebook on a few real frames, one epoch, on CPU
 python tools/build_notebooks.py                # rebuild notebooks/*.ipynb from notebooks/src/*.py
 jupyter nbconvert --to notebook --execute notebooks/08_results.ipynb --output-dir notebooks/executed
@@ -193,7 +193,7 @@ The datasets, tiles and checkpoints are not in this repository.
 ## The comparison: YOLO26
 
 YOLO26 (Ultralytics) is a disclosed external comparison, not part of the system. It lives in its own
-public repository, `camera-mine-detection-yolo26`, under AGPL-3.0 as Ultralytics requires; this
+public repository, [`camera-mine-detection-yolo26`](https://github.com/travisrcarlson/camera-mine-detection-yolo26), under AGPL-3.0 as Ultralytics requires; this
 repository never imports Ultralytics and only reads YOLO26's exported predictions, scored with the same
 flags, halo and thresholds rule as the CNN. The comparison is asymmetric, and says so: YOLO26 starts from
 COCO-pretrained weights, the CNN from scratch.

@@ -2,7 +2,7 @@
 # # 08 Results: the committed outputs, read back (CPU, seconds)
 #
 # This notebook trains nothing and downloads nothing. It reads the files that Travis's runs of
-# notebooks 02 to 07 wrote, which are committed in this repository's `outputs/`, and shows the tables
+# notebooks 05 to 07 wrote, which are committed in this repository's `outputs/`, and shows the tables
 # and figures that the paper and its supplement quote. Recall is the share of test items found at the
 # threshold frozen at one false flag per validation image; three seeds give the mean and, in
 # brackets, the range. Set the environment variable `MINESPOT_OUT` to read another outputs folder;
