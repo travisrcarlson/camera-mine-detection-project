@@ -15,6 +15,9 @@ tags:
 
 # P7x Design
 
+> [!note] This copy
+> The design as it stood on 2026-12-02, before the build. What was then done, and by whom, is in the README's "Who did what": every graded run used Travis's own accounts and was started at his word, most of them by Claude in his browser.
+
 > [!note] Project 7x
 > This is the design of Project 7x, an option for P7, defended by Project 8x ([[P7 Industry-Integrated AI Systems Synthesis#Options]]). Its drafts are in `03-outputs/p7-ai-systems-synthesis/drafts/project-7x/`, with Travis's answers in `P7x interview.md`. The research behind it is on [[P7x Research]].
 

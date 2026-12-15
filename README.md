@@ -201,10 +201,11 @@ COCO-pretrained weights, the CNN from scratch.
 ## Who did what
 
 Claude (Anthropic) wrote the package, the notebooks and the tests from Travis Carlson's approved design,
-and ran them on small samples on CPU (the smoke runs). Travis ran every GPU notebook in his own Colab and
-the agent with his own key on his computer; Claude copied the outputs of his runs into `outputs/` and ran
-notebook 08 on them. His runs are the ones committed and reported. The paper's statement on the use of AI
-tools says the same.
+and ran them on small samples on CPU (the smoke runs). Every graded run used Travis's own Colab account and
+GPU budget and was started at his word, most of them by Claude in his browser; the agent ran with his own key
+on his computer. Claude copied the outputs of his runs into `outputs/` and ran notebook 08 on them. Claude
+also drafted the paper and its supplement from his approved outline and decisions. His runs are the ones
+committed and reported, and the paper's statement on the use of AI tools says the same.
 
 ## Limits
 
