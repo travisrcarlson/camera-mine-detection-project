@@ -17,20 +17,33 @@ Neither use ever says that ground is clear or safe. A flag is indirect evidence 
 it, and the absence of flags is not evidence of absence. Scores on these public datasets are not field
 performance.
 
+**Start here.** The paper is [`module_summary.pdf`](module_summary.pdf), with its supplement in
+[`module_summary_supplement.pdf`](module_summary_supplement.pdf). [Results](#results) gives the headline
+numbers, each with the file it comes from, and notebook 08 reads those files and shows their tables and
+figures: [`notebooks/executed/08_results.ipynb`](notebooks/executed/08_results.ipynb) is a copy run on the
+committed outputs.
+
+```bash
+git clone https://github.com/travisrcarlson/camera-mine-detection-project
+cd camera-mine-detection-project
+python -m pip install pandas
+python notebooks/src/08_results.py   # the results from the committed outputs/, in seconds, on CPU
+```
+
 ## The earlier projects in this one
 
 All six earlier projects of the capstone contribute; P4, P6 and P2 shape the system most (the paper's
 Integration Rationale). The code here is written for this project; what each earlier project gives is a
-method, a check or a lesson.
+method, a check or a lesson. Each project's number links to its own repository.
 
 | Project | Udacity title | What 7x takes | Where it is here |
 |---|---|---|---|
-| P1 | AI Programming Foundations Project | Checked data: checksums, manifests and counts before any model | `minespot/data/checks.py`; `01_data_checks` |
-| P2 | Conduct a Statistical Analysis Using Python | Comparisons, tests and intervals fixed before the runs | `minespot/stats.py`; `05_evaluate` |
-| P3 | Applied Machine Learning: Model Design, Training, and Performance Evaluation | The baseline floor, baseline-first practice and group splits | `minespot/baseline.py`; `03_baseline` |
-| P4 | Deep Learning Systems | The tile classifier: a CNN written in full in PyTorch, its training practice, resampled intervals and the near-duplicate check | `minespot/model.py`, `minespot/train.py`; `02_train` |
-| P5 | Generative AI Applications | The GAN for rare anti-personnel tiles, and the check that a classifier can tell generated tiles from real ones | `minespot/gan.py`; `04_gan` |
-| P6 | Design of Autonomous and Semi-Autonomous Agentic Workflows | The agent, its tools, the evidence register, the coded veto and the sign-off sheet; and where an agent does not belong, so the vehicle runs a coded rule | `minespot/survey/`; `06_survey` |
+| [P1](https://github.com/travisrcarlson/ai-programming-foundations-project) | AI Programming Foundations Project | Checked data: checksums, manifests and counts before any model | `minespot/data/checks.py`; `01_data_checks` |
+| [P2](https://github.com/travisrcarlson/statistical-analysis-project) | Conduct a Statistical Analysis Using Python | Comparisons, tests and intervals fixed before the runs | `minespot/stats.py`; `05_evaluate` |
+| [P3](https://github.com/travisrcarlson/applied-machine-learning-project) | Applied Machine Learning: Model Design, Training, and Performance Evaluation | The baseline floor, baseline-first practice and group splits | `minespot/baseline.py`; `03_baseline` |
+| [P4](https://github.com/travisrcarlson/deep-learning-systems-project) | Deep Learning Systems | The tile classifier: a CNN written in full in PyTorch, its training practice, resampled intervals and the near-duplicate check | `minespot/model.py`, `minespot/train.py`; `02_train` |
+| [P5](https://github.com/travisrcarlson/generative-ai-applications-project) | Generative AI Applications | The GAN for rare anti-personnel tiles, and the check that a classifier can tell generated tiles from real ones | `minespot/gan.py`; `04_gan` |
+| [P6](https://github.com/travisrcarlson/agentic-ai-systems-project) | Design of Autonomous and Semi-Autonomous Agentic Workflows | The agent, its tools, the evidence register, the coded veto and the sign-off sheet; and where an agent does not belong, so the vehicle runs a coded rule | `minespot/survey/`; `06_survey` |
 
 ## How it works
 
@@ -60,9 +73,32 @@ Figure 1 of the paper, [`figures/architecture.png`](figures/architecture.png), s
 A baseline floor (logistic regression and boosted trees on simple tile features), a class-conditional
 GAN for extra anti-personnel tiles, and RGB, 20% and thermal inputs complete the comparisons.
 
+## Results
+
+From Travis's runs, as committed in [`outputs/`](outputs/). Recall is the share of test items found at the
+threshold frozen at one false flag per validation image, given as the mean and range of three seeds. Notebook
+08 prints every row of these tables; the supplement has every test.
+
+| Result | Number | File |
+|---|---|---|
+| Survey: the CNN on AMLID's test frames (RGB) | recall 0.860 (0.855–0.866), 1.59 false flags per image | [`tables/blends.csv`](outputs/tables/blends.csv) |
+| Survey: the two baselines | 0.094 (boosted trees) and 0.027 (logistic regression) | [`tables/baselines.csv`](outputs/tables/baselines.csv) |
+| Survey: YOLO26s, pretrained (the comparison) | 0.990, 1.44 false flags per image | [`tables/blends.csv`](outputs/tables/blends.csv) |
+| Guard band: training frames within two frame numbers of a test or validation frame left out | 0.823 (0.810–0.841) | [`tables/guard_band.csv`](outputs/tables/guard_band.csv) |
+| Camera move, drone to ground: the AMLID model on SULAND's Italian test frames | as filmed 0.857 with 82.3 false flags per image; rescaled 0.460 with 4.68 | [`tables/camera_move.csv`](outputs/tables/camera_move.csv) |
+| Camera move, ground to drone | 0.011 | [`tables/camera_move.csv`](outputs/tables/camera_move.csv) |
+| Vehicle STOP rule with the CNN | one seed never stopped; the two others stopped for 11 of Italy's 157 test encounters, and three of their four test runs broke the cap of one false stop per 1,000 frames | [`vehicle/vehicle_results.csv`](outputs/vehicle/vehicle_results.csv) |
+| Vehicle STOP rule with YOLO26s | within the cap for every seed; 76 to 78 of Italy's 157 encounters | [`vehicle/vehicle_results.csv`](outputs/vehicle/vehicle_results.csv) |
+| Survey model card | 4 of 12 conditions meet the bar | [`survey/model_card_survey.csv`](outputs/survey/model_card_survey.csv) |
+| Survey agent (gpt-6-luna) | 108 runs, three for each of 36 flights; $0.42 in all; no veto, no fallback; the next step agrees with the reference answers for 22% of flights, as with the rules alone | [`survey/agent_summary.json`](outputs/survey/agent_summary.json), [`survey/runs/`](outputs/survey/runs) |
+
+The figures are in [`outputs/figures/`](outputs/figures) and [`outputs/vehicle/`](outputs/vehicle), each
+with a written description beside it (`.alt.txt`). The flight sheets, the evidence register and a sign-off
+sheet for each flight are in [`outputs/survey/`](outputs/survey).
+
 ## How to run
 
-Run the notebooks in order. Each one starts by cloning this repository in Colab (or finding it locally),
+Run notebooks 01 to 07 in order. Each one starts by cloning this repository in Colab (or finding it locally),
 printing the versions it uses, and mounting Google Drive in Colab: data are unpacked to the runtime's own
 disk each session, and every output goes to `MyDrive/camera-mine-detection/outputs`, so a run resumes
 after a disconnect.
@@ -76,6 +112,7 @@ after a disconnect.
 | `05_evaluate` | CPU | Every table and figure: the camera move, blends, shifts, GAN, baselines, the survey model's breakdown, paired differences with YOLO26, results without near-duplicates |
 | `06_survey` | Travis's computer | Model cards, flights and sheets, the reference form (the notebook stops until it is filled), three agent runs per flight, the rules alone, registers, sign-off sheets and agreement |
 | `07_vehicle` | CPU | The STOP rule's operating point and its results on Italy, the US sequences and the drone-trained model |
+| `08_results` | CPU, seconds | Reads the committed `outputs/` and shows the tables and figures under [Results](#results); it trains and downloads nothing |
 
 - **GPU check.** Notebook 02 prints the GPU and PyTorch's CUDA build, and asserts that this PyTorch has
   kernels for the GPU's architecture (sm_120 for the RTX PRO 6000 Blackwell). Packages are never
@@ -119,7 +156,10 @@ python -m pip install -r requirements-local.txt  # the environment that runs not
 python -m pytest -q                            # the package's tests
 SMOKE=1 python tools/run_smoke.py              # every notebook on a few real frames, one epoch, on CPU
 python tools/build_notebooks.py                # rebuild notebooks/*.ipynb from notebooks/src/*.py
+jupyter nbconvert --to notebook --execute notebooks/08_results.ipynb --output-dir notebooks/executed
 ```
+
+The last line makes the executed copy of notebook 08 (it needs Jupyter, as in Colab).
 
 Smoke mode reads AMLID from `data/` (or the folder in `MINESPOT_DATA`), reads a few SULAND frames from
 Hugging Face by HTTP range requests, and writes to `outputs/smoke/`. It uses stand-ins where a full run
@@ -161,9 +201,10 @@ COCO-pretrained weights, the CNN from scratch.
 ## Who did what
 
 Claude (Anthropic) wrote the package, the notebooks and the tests from Travis Carlson's approved design,
-and ran them on small samples on CPU (the smoke runs). Travis runs every GPU notebook in his own Colab and
-the agent with his own key on his computer; his runs are the ones committed and reported. The paper's
-statement on the use of AI tools says the same.
+and ran them on small samples on CPU (the smoke runs). Travis ran every GPU notebook in his own Colab and
+the agent with his own key on his computer; Claude copied the outputs of his runs into `outputs/` and ran
+notebook 08 on them. His runs are the ones committed and reported. The paper's statement on the use of AI
+tools says the same.
 
 ## Limits
 
