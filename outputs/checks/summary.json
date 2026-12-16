@@ -1,0 +1,136 @@
+{
+  "versions": {
+    "python": "3.13.18",
+    "torch": "2.14.1+cpu",
+    "cuda_build": null,
+    "gpu": "none",
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "scipy": "1.16.3",
+    "sklearn": "1.6.1",
+    "PIL": "11.3.0",
+    "matplotlib": "3.10.0",
+    "openai": "2.54.0"
+  },
+  "amlid_structure": {
+    "images": 12067,
+    "base_frames": 1097,
+    "blends_per_base_frame": {
+      "11": 1097
+    },
+    "all_blends_present": true,
+    "duplicate_images": 0,
+    "base_frames_by_split": {
+      "test": 120,
+      "train": 781,
+      "val": 196
+    },
+    "base_frames_in_two_splits": 0
+  },
+  "amlid_left_out": {
+    "images_without_labels": [
+      "May/May_Noon/40_lwir/2_lwir_72(1).jpg",
+      "May/May_Noon/40_lwir/2_lwir_9(1).jpg",
+      "May/May_Noon/40_lwir/3_lwir_1(1).jpg",
+      "May/May_Noon/40_lwir/3_lwir_10(1).jpg",
+      "May/May_Noon/40_lwir/3_lwir_100(1).jpg",
+      "May/May_Noon/40_lwir/3_lwir_101(1).jpg",
+      "May/May_Noon/40_lwir/3_lwir_102(1).jpg",
+      "May/May_Noon/40_lwir/3_lwir_103(1).jpg",
+      "May/May_Noon/40_lwir/3_lwir_104(1).jpg"
+    ],
+    "labels_without_images": [
+      "Jan/Jan_Afternoon/1.xml"
+    ],
+    "ignored": [
+      "Jan/Jan_Afternoon/.DS_Store",
+      "Jan/Jan_Afternoon/0_lwir/.DS_Store",
+      "Jan/Jan_Afternoon/0_lwir/classes.txt",
+      "Jan/Jan_Morning/.DS_Store",
+      "Jan/Jan_Noon/.DS_Store",
+      "May/May_Afternoon/.DS_Store",
+      "May/May_Morning/.DS_Store",
+      "May/May_Noon/.DS_Store",
+      "desktop.ini",
+      "elevation_test/Jan_Afternoon/.DS_Store",
+      "elevation_test/Jan_Afternoon/10m/.DS_Store",
+      "elevation_test/Jan_Afternoon/20m/.DS_Store",
+      "elevation_test/Jan_Afternoon/5m/.DS_Store",
+      "elevation_test/Jan_Morning/.DS_Store",
+      "elevation_test/Jan_Morning/10m/.DS_Store",
+      "elevation_test/Jan_Morning/15m/.DS_Store",
+      "elevation_test/Jan_Morning/20m/.DS_Store",
+      "elevation_test/Jan_Morning/5m/.DS_Store",
+      "elevation_test/Jan_Noon/.DS_Store",
+      "elevation_test/Jan_Noon/10m/.DS_Store",
+      "elevation_test/Jan_Noon/15m/.DS_Store",
+      "elevation_test/Jan_Noon/20m/.DS_Store",
+      "elevation_test/Jan_Noon/5m/.DS_Store",
+      "elevation_test/May_Afternoon/.DS_Store",
+      "elevation_test/May_Afternoon/10m/.DS_Store",
+      "elevation_test/May_Afternoon/5m/.DS_Store",
+      "elevation_test/May_Morning/.DS_Store",
+      "elevation_test/May_Morning/10m/.DS_Store",
+      "elevation_test/May_Morning/15m/.DS_Store",
+      "elevation_test/May_Morning/20m/.DS_Store",
+      "elevation_test/May_Morning/5m/.DS_Store",
+      "elevation_test/May_Noon/.DS_Store",
+      "elevation_test/May_Noon/10m/.DS_Store",
+      "elevation_test/May_Noon/15m/.DS_Store",
+      "elevation_test/May_Noon/20m/.DS_Store",
+      "elevation_test/May_Noon/5m/.DS_Store"
+    ]
+  },
+  "suland_frames": {
+    "test": 3743,
+    "train": 22756,
+    "usa": 4436,
+    "val": 2836
+  },
+  "stack4_ok": true,
+  "alignment": {
+    "aligned": 36,
+    "checked": 40,
+    "offset_sequences": [
+      "May_Afternoon/1"
+    ]
+  },
+  "altitude_inference": {
+    "exact": 0.9083333333333333,
+    "band": 0.9666666666666667,
+    "test_frames": 120
+  },
+  "near_duplicates": {
+    "amlid/test": {
+      "near_duplicates": 9,
+      "frames": 120
+    },
+    "amlid/val": {
+      "near_duplicates": 27,
+      "frames": 196
+    },
+    "suland/test": {
+      "near_duplicates": 270,
+      "frames": 3743
+    },
+    "suland/usa": {
+      "near_duplicates": 733,
+      "frames": 4436
+    },
+    "suland/val": {
+      "near_duplicates": 158,
+      "frames": 2836
+    }
+  },
+  "frame_lag": {
+    "test/1": 70,
+    "test/2": 26,
+    "test/3-5": 17,
+    "test/6+": 7,
+    "val/1": 56,
+    "val/2": 53,
+    "val/3-5": 69,
+    "val/6+": 18
+  },
+  "guard_band_training_frames_left_out": 220
+}

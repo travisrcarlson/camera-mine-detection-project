@@ -137,7 +137,8 @@ after a disconnect.
   `histories/`, `runs.csv`, `baseline_runs.csv`, `timing.json`, `checks/`, `tile_specs.json`,
   `survey_blend.json`, `gan_summary.json`, `survey/` (model cards, sheets, the reference answers, agent
   runs, registers and sign-off sheets) and `vehicle/`. The CNN's weights (`models/`, 39 files of 18.8 MB,
-  733 MB in all) stay on Drive, as do the checkpoints, the tile scores and the datasets.
+  733 MB in all) stay on Drive, as do the checkpoints, the tile scores and the datasets. Everything else on
+  this list is committed here, from Travis's runs.
 - **YOLO26's predictions** come from the comparison repository as gzipped CSV files (`.csv.gz`, one per
   run and head); in Colab its notebook 02 writes them to Drive's `outputs/yolo/`, which notebooks 05 and
   07 read. Elsewhere, put them in `outputs/yolo/` before those notebooks.
