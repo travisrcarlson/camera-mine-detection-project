@@ -1,0 +1,9 @@
+run,config,model,train_tiles,positives
+logreg-amlid-rgb-seed0,amlid-rgb,logreg,49203,6421
+hgb-amlid-rgb-seed0,amlid-rgb,hgb,49203,6421
+logreg-amlid-b20-seed0,amlid-b20,logreg,49203,6421
+hgb-amlid-b20-seed0,amlid-b20,hgb,49203,6421
+logreg-amlid-thermal-seed0,amlid-thermal,logreg,49203,6421
+hgb-amlid-thermal-seed0,amlid-thermal,hgb,49203,6421
+logreg-suland-rgb-seed0,suland-rgb,logreg,93497,6595
+hgb-suland-rgb-seed0,suland-rgb,hgb,93497,6595

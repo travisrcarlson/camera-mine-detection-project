@@ -1,0 +1,33 @@
+{
+  "survey_blend": 0,
+  "real_ap_tiles": 1603,
+  "generated_tiles": 1603,
+  "jpeg_quality": 81,
+  "real_vs_generated_accuracy": 0.9787234042553191,
+  "runs": [
+    {
+      "run": "amlid-gan-seed0",
+      "epochs": 32,
+      "steps": 4032,
+      "real_only_steps": 4040,
+      "generated_tiles": 1603,
+      "best_epoch": 32
+    },
+    {
+      "run": "amlid-gan-seed1",
+      "epochs": 32,
+      "steps": 4032,
+      "real_only_steps": 4040,
+      "generated_tiles": 1603,
+      "best_epoch": 29
+    },
+    {
+      "run": "amlid-gan-seed2",
+      "epochs": 32,
+      "steps": 4032,
+      "real_only_steps": 4040,
+      "generated_tiles": 1603,
+      "best_epoch": 30
+    }
+  ]
+}
