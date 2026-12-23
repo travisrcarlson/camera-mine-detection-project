@@ -57,7 +57,8 @@ Figure 1 of the paper, [`figures/architecture.png`](figures/architecture.png), s
    with class-weighted loss, a cosine schedule and fixed seeds (0, 1, 2).
 3. **Flags.** Every tile at or above a threshold is one flag at its centre, scored by the tile. Tiles
    are not joined: on AMLID's crowded frames, joining touching tiles merged neighbouring items, so that a
-   classifier right on every tile would have found about a quarter of the test items.
+   classifier right on every tile would have found about a quarter of the test items
+   ([`extras/flag_rule_check.py`](extras/flag_rule_check.py)).
 4. **Scoring.** One measure for every system: an item is found when a flag falls within its halo
    (1.5 times its half-diagonal, never less than the tile stride), at most once; other flags are false
    flags. Recall is reported at 0.1 and 1 false flag per image, with thresholds frozen on validation data
@@ -86,13 +87,13 @@ threshold frozen at one false flag per validation image, given as the mean and r
 | Survey: YOLO26s, pretrained (the comparison) | 0.990, 1.44 false flags per image | [`tables/blends.csv`](outputs/tables/blends.csv) |
 | Guard band: training frames within two frame numbers of a test or validation frame left out | 0.823 (0.810–0.841) | [`tables/guard_band.csv`](outputs/tables/guard_band.csv) |
 | Camera move, drone to ground: the AMLID model on SULAND's Italian test frames | as filmed 0.857 with 82.3 false flags per image; rescaled 0.460 with 4.68 | [`tables/camera_move.csv`](outputs/tables/camera_move.csv) |
-| Camera move, ground to drone | 0.011 | [`tables/camera_move.csv`](outputs/tables/camera_move.csv) |
+| Camera move, ground to drone: the SULAND Italy model on AMLID's test frames | as filmed 0.011; rescaled 0.434 with 19.3 false flags per image | [`tables/camera_move.csv`](outputs/tables/camera_move.csv) |
 | Vehicle STOP rule with the CNN | one seed never stopped; the two others stopped for 11 of Italy's 157 test encounters, and three of their four test runs broke the cap of one false stop per 1,000 frames | [`vehicle/vehicle_results.csv`](outputs/vehicle/vehicle_results.csv) |
 | Vehicle STOP rule with YOLO26s | within the cap for every seed; 76 to 78 of Italy's 157 encounters | [`vehicle/vehicle_results.csv`](outputs/vehicle/vehicle_results.csv) |
 | Survey model card | 4 of 12 conditions meet the bar | [`survey/model_card_survey.csv`](outputs/survey/model_card_survey.csv) |
 | Survey agent (gpt-6-luna) | 108 runs, three for each of 36 flights; $0.42 in all; no veto, no fallback; the next step agrees with the reference answers for 22% of flights, as with the rules alone | [`survey/agent_summary.json`](outputs/survey/agent_summary.json), [`survey/runs/`](outputs/survey/runs) |
 
-Two later additions, made after these results were known and outside the comparisons fixed in the design:
+Three later additions, made on December 23 with these results known and outside the comparisons fixed in the design:
 
 - **Thermal.** [`extras/thermal_check.py`](extras/thermal_check.py) sets thermal beside RGB by time of day and joins
   the two, on the saved tile scores. Thermal alone found 0.563 of the items after sunrise and 0.147 at noon; joined
@@ -104,6 +105,10 @@ Two later additions, made after these results were known and outside the compari
   had the two altitude models tested in both height bands. In each band the model trained there found more than the
   other, by 0.066 at 5–10 m and 0.085 at 15–20 m; the survey model, trained at every height, found at least as much in
   both (supplement, S8).
+- **The flag rule.** [`extras/flag_rule_check.py`](extras/flag_rule_check.py) makes again the check on AMLID's labels
+  that led, during the build, to one flag per tile. A classifier right on every tile finds 0.898 of the test items
+  that way, and 0.263 with touching tiles joined into one flag (supplement, S1, and
+  [`extras/flag_rule_check.csv`](extras/flag_rule_check.csv)).
 
 The figures are in [`outputs/figures/`](outputs/figures) and [`outputs/vehicle/`](outputs/vehicle); each
 chart has a written description beside it (`.alt.txt`). The flight sheets, the evidence register and a sign-off

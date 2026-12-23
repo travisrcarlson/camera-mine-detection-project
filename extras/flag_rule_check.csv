@@ -1,0 +1,3 @@
+rule,frames,items,flags,recall,false_flags_per_image
+one flag per tile,120,1355,1225,0.8982,0.0667
+touching tiles joined,120,1355,362,0.2635,0.0417

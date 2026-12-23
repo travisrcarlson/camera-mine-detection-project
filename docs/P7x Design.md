@@ -16,7 +16,11 @@ tags:
 # P7x Design
 
 > [!note] This copy
-> The design as it stood on 2026-12-02, before the build. What was then done, and by whom, is in the README's "Who did what": every graded run used Travis's own accounts and was started at his word, most of them by Claude in his browser.
+> The design as it stood on 2026-12-02, before the build, with one line added later: the finer threshold grid of the vehicle's stop rule (2026-12-09).
+>
+> The build changed three things, each accepted or confirmed by Travis on 2026-12-05. Each tile at or above the threshold is a flag of its own, since joined tiles merged neighbouring items (`extras/flag_rule_check.py`), and tiles that hold an item off-centre are trained as "no item" rather than left out. The model card has 12 conditions, with the altitude in two bands inferred from item size, since AMLID's training frames carry no altitude. And YOLO26 reads AMLID's frames at their own width, `imgsz=640`; its ablations were left out later, at his word, to fit the runs on one L4. Two of its statements were corrected later: P6's saved runs average 32 seconds, not 37, and a few of the largest items lie whole in no tile. The paper and its supplement describe the system as built.
+>
+> What was then done, and by whom, is in the README's "Who did what": every graded run used Travis's own accounts and was started at his word, most of them by Claude in his browser.
 
 > [!note] Project 7x
 > This is the design of Project 7x, an option for P7, defended by Project 8x ([[P7 Industry-Integrated AI Systems Synthesis#Options]]). Its drafts are in `03-outputs/p7-ai-systems-synthesis/drafts/project-7x/`, with Travis's answers in `P7x interview.md`. The research behind it is on [[P7x Research]].
