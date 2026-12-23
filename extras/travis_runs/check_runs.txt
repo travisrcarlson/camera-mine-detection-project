@@ -1,0 +1,17 @@
+51 of 51 rows rebuilt from the tile scores
+trained on all heights: 781 pictures with 7281 items
+trained on low flights, 5-10 m: 488 pictures with 3600 items
+trained on high flights, 15-20 m: 290 pictures with 3673 items
+median diagonal of an item in the test pictures, in pixels: {'5 m': 48.9, '10 m': 30.4, '15 m': 24.1, '20 m': 19.8}
+the rerun: all 59724 tile scores of its three models are the same as December 5's
+                                                      recall               recall_low false_flags
+                                                        mean    min    max        min        mean
+tested_at model                 minus_model
+5-10 m    low flights, 5-10 m   high flights, 15-20 m  0.066  0.058  0.076      0.022      -0.439
+15-20 m   high flights, 15-20 m low flights, 5-10 m    0.085  0.082  0.089      0.054       0.050
+5 m       low flights, 5-10 m   high flights, 15-20 m  0.122  0.106  0.139      0.029      -1.400
+10 m      low flights, 5-10 m   high flights, 15-20 m  0.036  0.023  0.060     -0.018       0.522
+15 m      high flights, 15-20 m low flights, 5-10 m    0.060  0.047  0.066      0.010       0.144
+20 m      high flights, 15-20 m low flights, 5-10 m    0.110  0.101  0.117      0.055      -0.044
+5-10 m    all heights           low flights, 5-10 m    0.030  0.022  0.042      0.003      -0.089
+15-20 m   all heights           high flights, 15-20 m  0.005  0.001  0.009     -0.012      -0.117

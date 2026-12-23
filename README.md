@@ -92,11 +92,18 @@ threshold frozen at one false flag per validation image, given as the mean and r
 | Survey model card | 4 of 12 conditions meet the bar | [`survey/model_card_survey.csv`](outputs/survey/model_card_survey.csv) |
 | Survey agent (gpt-6-luna) | 108 runs, three for each of 36 flights; $0.42 in all; no veto, no fallback; the next step agrees with the reference answers for 22% of flights, as with the rules alone | [`survey/agent_summary.json`](outputs/survey/agent_summary.json), [`survey/runs/`](outputs/survey/runs) |
 
-One later look, made after these results were known and outside the comparisons fixed in the design:
-[`extras/thermal_check.py`](extras/thermal_check.py) sets thermal beside RGB by time of day and joins the two, on
-the saved tile scores. Thermal alone found 0.563 of the items after sunrise and 0.147 at noon; joined to RGB it
-found no more than RGB alone (0.861 against 0.860; supplement, S2, and
-[`extras/thermal_check.csv`](extras/thermal_check.csv)).
+Two later additions, made after these results were known and outside the comparisons fixed in the design:
+
+- **Thermal.** [`extras/thermal_check.py`](extras/thermal_check.py) sets thermal beside RGB by time of day and joins
+  the two, on the saved tile scores. Thermal alone found 0.563 of the items after sunrise and 0.147 at noon; joined
+  to RGB it found no more than RGB alone (0.861 against 0.860; supplement, S2, and
+  [`extras/thermal_check.csv`](extras/thermal_check.csv)).
+- **Travis's own runs of December 23.** [`extras/travis_runs/`](extras/travis_runs) holds the notebook he ran, with
+  its output, the results and a script that checks them. He trained the survey model again with December 5's settings
+  and seeds, and all three models came back exactly, with the same score for every validation and test tile. He also
+  had the two altitude models tested in both height bands. In each band the model trained there found more than the
+  other, by 0.066 at 5–10 m and 0.085 at 15–20 m; the survey model, trained at every height, found at least as much in
+  both (supplement, S8).
 
 The figures are in [`outputs/figures/`](outputs/figures) and [`outputs/vehicle/`](outputs/vehicle); each
 chart has a written description beside it (`.alt.txt`). The flight sheets, the evidence register and a sign-off
@@ -213,15 +220,17 @@ disposal and combat engineering: a survey drone over ground already suspected of
 and a person who checks every flag. From options that Claude set out, he chose a CNN trained for the project as the
 system, with YOLO26 as a disclosed comparison; what makes a flag "verify first"; the 80% recall bar for a re-fly; and
 the vehicle's cap of about one false stop every three minutes. He approved the design, its three changes during the
-build, the paper's outline and every push; gave the reference answers for the survey's 36 flights and 72 flags; and
-ran the agent on his computer with his own key.
+build, the paper's outline and every push; gave the reference answers for the survey's 36 flights and 72 flags; ran
+the agent on his computer with his own key; and on December 23 trained the survey model again himself, with a test of
+camera height that he asked for.
 
 Claude (Anthropic) wrote the package, the notebooks and the tests from that design, and ran them on small samples on
 CPU (the smoke runs). Every graded run used Travis's own Colab account and GPU budget and was started at his word,
 most of them by Claude in his browser. Claude copied the outputs of his runs into `outputs/`, ran notebook 08 on
-them, and made the later look at thermal in `extras/` at his request. Claude also drafted the paper and its
-supplement from his approved outline, his decisions and his answers. His runs are the ones committed and reported,
-and the paper's statement on the use of AI tools says the same.
+them, made the later look at thermal in `extras/` at his request, and wrote the notebook for his runs of December 23
+and checked their results. Claude also drafted the paper and its supplement from his approved outline, his decisions
+and his answers. His runs are the ones committed and reported, and the paper's statement on the use of AI tools says
+the same.
 
 ## Limits
 

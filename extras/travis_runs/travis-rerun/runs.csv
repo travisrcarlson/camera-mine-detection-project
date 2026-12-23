@@ -1,0 +1,4 @@
+run,seed,epochs,best_epoch,best_val_loss,train_seconds,train_tiles,same_tiles_as_december_5,gpu,started_utc
+amlid-rgb-seed0,0,40,37,0.15608950745607605,420.42,49203,True,NVIDIA RTX PRO 6000 Blackwell Server Edition,2026-12-23 20:11:31
+amlid-rgb-seed1,1,40,36,0.1579576774364851,419.04,49203,True,NVIDIA RTX PRO 6000 Blackwell Server Edition,2026-12-23 20:18:40
+amlid-rgb-seed2,2,40,40,0.1547849103398102,418.95000000000005,49203,True,NVIDIA RTX PRO 6000 Blackwell Server Edition,2026-12-23 20:25:44

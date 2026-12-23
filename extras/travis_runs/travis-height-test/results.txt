@@ -1,0 +1,18 @@
+THE HEIGHT TEST: share of the mines found, mean of three models (range), and false flags per picture
+trained on              tested at 5-10 m                  tested at 15-20 m                 
+low flights, 5-10 m     0.853 (0.841-0.866), 2.11 false   0.751 (0.745-0.759), 1.23 false   
+high flights, 15-20 m   0.787 (0.775-0.809), 2.55 false   0.836 (0.827-0.843), 1.28 false   
+
+The right-hand column was already tested on December 5:
+ trained on low flights
+  model 1: 0.750 on December 5, 0.750 now
+  model 2: 0.745 on December 5, 0.745 now
+  model 3: 0.759 on December 5, 0.759 now
+  mean:    0.751 on December 5, 0.751 now
+ trained on high flights
+  model 1: 0.839 on December 5, 0.839 now
+  model 2: 0.827 on December 5, 0.827 now
+  model 3: 0.843 on December 5, 0.843 now
+  mean:    0.836 on December 5, 0.836 now
+
+6 models, 21 minutes of training on NVIDIA RTX PRO 6000 Blackwell Server Edition; the same training tiles as on December 5: True

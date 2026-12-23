@@ -1,0 +1,7 @@
+THE RERUN: share of the test mines found by the survey model
+  model 1: 0.859 on December 5, 0.859 now
+  model 2: 0.855 on December 5, 0.855 now
+  model 3: 0.866 on December 5, 0.866 now
+  mean:    0.860 on December 5, 0.860 now
+
+3 models, 21 minutes of training on NVIDIA RTX PRO 6000 Blackwell Server Edition; the same training tiles as on December 5: True
