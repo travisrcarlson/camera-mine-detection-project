@@ -92,6 +92,12 @@ threshold frozen at one false flag per validation image, given as the mean and r
 | Survey model card | 4 of 12 conditions meet the bar | [`survey/model_card_survey.csv`](outputs/survey/model_card_survey.csv) |
 | Survey agent (gpt-6-luna) | 108 runs, three for each of 36 flights; $0.42 in all; no veto, no fallback; the next step agrees with the reference answers for 22% of flights, as with the rules alone | [`survey/agent_summary.json`](outputs/survey/agent_summary.json), [`survey/runs/`](outputs/survey/runs) |
 
+One later look, made after these results were known and outside the comparisons fixed in the design:
+[`extras/thermal_check.py`](extras/thermal_check.py) sets thermal beside RGB by time of day and joins the two, on
+the saved tile scores. Thermal alone found 0.563 of the items after sunrise and 0.147 at noon; joined to RGB it
+found no more than RGB alone (0.861 against 0.860; supplement, S2, and
+[`extras/thermal_check.csv`](extras/thermal_check.csv)).
+
 The figures are in [`outputs/figures/`](outputs/figures) and [`outputs/vehicle/`](outputs/vehicle); each
 chart has a written description beside it (`.alt.txt`). The flight sheets, the evidence register and a sign-off
 sheet for each flight are in [`outputs/survey/`](outputs/survey).
@@ -202,16 +208,27 @@ COCO-pretrained weights, the CNN from scratch.
 
 ## Who did what
 
-Claude (Anthropic) wrote the package, the notebooks and the tests from Travis Carlson's approved design,
-and ran them on small samples on CPU (the smoke runs). Every graded run used Travis's own Colab account and
-GPU budget and was started at his word, most of them by Claude in his browser; the agent ran with his own key
-on his computer. Claude copied the outputs of his runs into `outputs/` and ran notebook 08 on them. Claude
-also drafted the paper and its supplement from his approved outline and decisions. His runs are the ones
-committed and reported, and the paper's statement on the use of AI tools says the same.
+Travis Carlson decided what was built and why. The concept is his, from his field background in explosive ordnance
+disposal and combat engineering: a survey drone over ground already suspected of mines, a camera ahead of a vehicle,
+and a person who checks every flag. From options that Claude set out, he chose a CNN trained for the project as the
+system, with YOLO26 as a disclosed comparison; what makes a flag "verify first"; the 80% recall bar for a re-fly; and
+the vehicle's cap of about one false stop every three minutes. He approved the design, its three changes during the
+build, the paper's outline and every push; gave the reference answers for the survey's 36 flights and 72 flags; and
+ran the agent on his computer with his own key.
+
+Claude (Anthropic) wrote the package, the notebooks and the tests from that design, and ran them on small samples on
+CPU (the smoke runs). Every graded run used Travis's own Colab account and GPU budget and was started at his word,
+most of them by Claude in his browser. Claude copied the outputs of his runs into `outputs/`, ran notebook 08 on
+them, and made the later look at thermal in `extras/` at his request. Claude also drafted the paper and its
+supplement from his approved outline, his decisions and his answers. His runs are the ones committed and reported,
+and the paper's statement on the use of AI tools says the same.
 
 ## Limits
 
-- Seeded inert items at one site (AMLID) and two surrogate types (SULAND); surface items only.
+- Seeded inert items at one site (AMLID) and two surrogate types (SULAND); surface items only, and AMLID's frames were
+  all taken in daylight.
+- The two datasets differ in ground and mine types as well as in the camera, so the camera move measures the whole
+  move, not the camera's height and angle alone.
 - The vehicle use is emulated on ground-level video, not filmed from a vehicle.
 - The altitude band of AMLID's training frames is inferred, not labelled; the model card's conditions are
   season, time of day and altitude band.
