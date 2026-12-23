@@ -217,20 +217,17 @@ COCO-pretrained weights, the CNN from scratch.
 
 Travis Carlson decided what was built and why. The concept is his, from his field background in explosive ordnance
 disposal and combat engineering: a survey drone over ground already suspected of mines, a camera ahead of a vehicle,
-and a person who checks every flag. From options that Claude set out, he chose a CNN trained for the project as the
+and a person who checks every flag. From the options set out for him, he chose a CNN trained for the project as the
 system, with YOLO26 as a disclosed comparison; what makes a flag "verify first"; the 80% recall bar for a re-fly; and
 the vehicle's cap of about one false stop every three minutes. He approved the design, its three changes during the
 build, the paper's outline and every push; gave the reference answers for the survey's 36 flights and 72 flags; ran
 the agent on his computer with his own key; and on December 23 trained the survey model again himself, with a test of
-camera height that he asked for.
+camera height that was his idea.
 
-Claude (Anthropic) wrote the package, the notebooks and the tests from that design, and ran them on small samples on
-CPU (the smoke runs). Every graded run used Travis's own Colab account and GPU budget and was started at his word,
-most of them by Claude in his browser. Claude copied the outputs of his runs into `outputs/`, ran notebook 08 on
-them, made the later look at thermal in `extras/` at his request, and wrote the notebook for his runs of December 23
-and checked their results. Claude also drafted the paper and its supplement from his approved outline, his decisions
-and his answers. His runs are the ones committed and reported, and the paper's statement on the use of AI tools says
-the same.
+He worked with an AI assistant, Claude (Anthropic), which set out the options, wrote the package, the notebooks and the
+tests from that design, and drafted the paper and its supplement from his outline, decisions and answers. Every graded
+run used Travis's own Colab account and GPU budget and was started at his word, most of them by Claude in his browser.
+His runs are the ones committed and reported.
 
 ## Limits
 
